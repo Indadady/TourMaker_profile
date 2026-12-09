@@ -7,27 +7,26 @@
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
-      gtag('config', 'G-JLH9GD9SVR', { 
+      gtag('config', 'G-JLH9GD9SVR', {
           send_page_view: true,
-          // 기본 스크롤 트래킹 비활성화 (맞춤 스크롤로 50%, 90% 정밀 추적하기 위함)
-          scroll_tracker: false 
+          scroll_tracker: false
       });
     </script>
 
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>(주)투어메이커 - 종합여행사 | 국내·해외 · 디지털 운영</title>
+    <title>(주)투어메이커 | 학교·관공서 연수 · 디지털 운영</title>
 
     <!-- ✅ SEO -->
-    <meta name="description" content="S2B·G2B 등록 종합여행사. 학교·관공서·일반단체 국내·해외 여행. 스마트 가이드북과 단계별 행정·정산 증빙을 지원하는 (주)투어메이커." />
+    <meta name="description" content="S2B·G2B 등록 종합여행사. 학교·관공서 연수를 스마트 가이드북과 단계별 행정·정산 증빙으로 운영하는 (주)투어메이커." />
     <meta name="robots" content="index,follow" />
     <link rel="canonical" href="https://tourmaker.kr/" />
 
     <!-- ✅ Open Graph -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="(주)투어메이커" />
-    <meta property="og:title" content="(주)투어메이커 - 종합여행사 · 국내·해외" />
-    <meta property="og:description" content="학교·관공서·단체 여행. 스마트 가이드와 단계별 행정·정산 증빙을 지원하는 디지털 여행사." />
+    <meta property="og:title" content="(주)투어메이커 | 학교·관공서 연수 · 디지털 운영" />
+    <meta property="og:description" content="학교·관공서 연수, 기획부터 정산 증빙까지. 스마트 가이드북과 단계별 행정으로 운영합니다." />
     <meta property="og:url" content="https://tourmaker.kr/" />
     <meta property="og:image" id="og-image" content="https://tourmaker.kr/logo_paper.jpg" />
     <meta property="og:image:width" id="og-image-width" content="727" />
@@ -35,8 +34,8 @@
 
     <!-- ✅ Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="(주)투어메이커 - 종합여행사 · 국내·해외" />
-    <meta name="twitter:description" content="학교·관공서·단체. 스마트 가이드와 단계별 행정·정산 증빙." />
+    <meta name="twitter:title" content="(주)투어메이커 | 학교·관공서 연수 · 디지털 운영" />
+    <meta name="twitter:description" content="학교·관공서 연수. 스마트 가이드북과 단계별 행정·정산 증빙." />
     <meta name="twitter:image" id="twitter-image" content="https://tourmaker.kr/logo_paper.jpg" />
 
     <!-- 카톡/OG 썸네일: 사진로고 3종 랜덤 (paper / building / bag) -->
@@ -159,7 +158,7 @@
             display:flex; align-items:center; justify-content:center; color:white; font-size:1.25rem; transition: all 0.3s ease; z-index: 10;
         }
         .video-container:hover .play-btn{ background:white; color:#1e40af; transform: translate(-50%, -50%) scale(1.1); }
-        
+
         /* Phone Mockup Style */
         .phone-mockup {
             border: 8px solid #1e293b; border-radius: 2.5rem; overflow: hidden; position: relative;
@@ -195,12 +194,11 @@
 
             <div class="flex items-center gap-6">
                 <div class="hidden lg:flex gap-6 text-sm font-bold text-slate-600">
-                    <a href="#about" class="hover:text-blue-600 transition" data-ga="nav_about">소개</a>
-                    <a href="#demo" class="hover:text-blue-600 transition" data-ga="nav_demo">가이드데모</a>
-                    <a href="#portfolio" class="hover:text-blue-600 transition" data-ga="nav_portfolio">수행실적</a>
+                    <a href="#trust" class="hover:text-blue-600 transition" data-ga="nav_trust">운영기준</a>
                     <a href="#digital" class="hover:text-blue-600 transition" data-ga="nav_digital">운영방식</a>
-                    <a href="#copyright" class="hover:text-blue-600 transition" data-ga="nav_copyright">저작권</a>
-                    <a href="#guidebook-biz" class="hover:text-blue-600 transition" data-ga="nav_guidebook_biz">가이드북제작</a>
+                    <a href="#portfolio" class="hover:text-blue-600 transition" data-ga="nav_portfolio">수행실적</a>
+                    <a href="#destinations" class="hover:text-blue-600 transition" data-ga="nav_destinations">연수목적지</a>
+                    <a href="#copyright" class="hover:text-blue-600 transition" data-ga="nav_copyright">가이드북</a>
                     <a href="#contact" class="hover:text-blue-600 transition" data-ga="nav_contact">문의</a>
                 </div>
 
@@ -216,7 +214,7 @@
         </div>
     </nav>
 
-    <!-- Hero -->
+    <!-- 1. Hero -->
     <header class="hero-bg text-white pt-40 pb-24 px-4 min-h-screen flex items-center justify-center text-center relative">
         <div class="max-w-5xl mx-auto animate-fade-up">
             <div class="inline-flex items-center gap-2 bg-white/10 border border-white/20 rounded-full px-5 py-2 mb-8 text-yellow-400 text-xs font-bold tracking-widest backdrop-blur-sm">
@@ -224,133 +222,249 @@
             </div>
 
             <h1 class="text-4xl md:text-6xl font-black mb-8 leading-tight drop-shadow-2xl">
-                학교·관공서·단체 여행을<br class="hidden md:block"/>
-                <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-300 to-cyan-300">디지털로 운영</span>합니다
+                학교·관공서 연수,<br class="hidden md:block"/>
+                기획부터 <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-300 to-cyan-300">정산 증빙</span>까지 한 번에
             </h1>
 
             <p class="text-slate-100 text-lg md:text-xl max-w-3xl mx-auto leading-relaxed mb-12 font-medium drop-shadow-md">
-                해외문화탐방·테마학습·공공 연수부터 가족·친목·국내 패키지까지.<br>
-                (주)투어메이커는 <strong>스마트 가이드 · 단계별 행정 · 정산 증빙</strong>을 체계적으로 지원합니다.
+                해외문화탐방·테마학습·공공 연수를,<br class="hidden sm:block">
+                <strong>스마트 가이드북</strong>과 <strong>단계별 행정</strong>으로 운영합니다.
             </p>
 
             <div class="flex flex-col sm:flex-row justify-center gap-4">
-                <a href="#demo" class="bg-white text-blue-900 px-10 py-5 rounded-2xl font-black transition hover:bg-blue-50 shadow-2xl flex items-center justify-center gap-3" data-ga="cta_hero_demo">
-                    <i class="fas fa-mobile-screen-button"></i> 스마트 가이드 데모 보기
+                <a href="#contact" class="bg-yellow-400 hover:bg-yellow-500 text-slate-900 px-10 py-5 rounded-2xl font-black transition shadow-2xl flex items-center justify-center gap-3" data-ga="cta_hero_consult">
+                    <i class="fas fa-comments"></i> 기관 상담 문의
                 </a>
-                <a href="./투어메이커_회사소개서.pdf" download="투어메이커_회사소개서.pdf" class="bg-white/10 border border-white/30 text-white px-8 py-5 rounded-2xl font-bold transition hover:bg-white/20 shadow-xl flex items-center justify-center gap-3" data-ga="cta_hero_download">
-                    <i class="fas fa-file-pdf"></i> 회사소개서
-                </a>
-                <a href="https://pf.kakao.com/_fxjxiQn/chat" target="_blank" rel="noopener" class="bg-yellow-400 hover:bg-yellow-500 text-slate-900 px-10 py-5 rounded-2xl font-black transition shadow-2xl flex items-center justify-center gap-3" data-ga="cta_hero_kakao">
-                    <i class="fas fa-comment"></i> 견적·제안 상담
+                <a href="#portfolio" class="bg-white text-blue-900 px-10 py-5 rounded-2xl font-black transition hover:bg-blue-50 shadow-2xl flex items-center justify-center gap-3" data-ga="cta_hero_portfolio">
+                    <i class="fas fa-list-check"></i> 수행 실적 보기
                 </a>
             </div>
 
-            <div class="mt-10 flex flex-wrap justify-center gap-3 md:gap-6 opacity-90 text-sm font-bold">
-                <div class="flex items-center gap-2 bg-white/10 px-4 py-2 rounded-xl border border-white/10 backdrop-blur-sm"><i class="fas fa-globe-asia text-emerald-300"></i> 국내·해외</div>
-                <div class="flex items-center gap-2 bg-white/10 px-4 py-2 rounded-xl border border-white/10 backdrop-blur-sm"><i class="fas fa-mobile-alt text-cyan-300"></i> 스마트 가이드북</div>
-                <div class="flex items-center gap-2 bg-white/10 px-4 py-2 rounded-xl border border-white/10 backdrop-blur-sm"><i class="fas fa-file-invoice text-yellow-300"></i> 단계별 정산 증빙</div>
-                <div class="flex items-center gap-2 bg-white/10 px-4 py-2 rounded-xl border border-white/10 backdrop-blur-sm"><i class="fas fa-landmark text-blue-300"></i> S2B / 나라장터</div>
-                <div class="flex items-center gap-2 bg-white/10 px-4 py-2 rounded-xl border border-white/10 backdrop-blur-sm"><i class="fas fa-shield-alt text-green-400"></i> 서울보증보험</div>
-            </div>
+            <p class="mt-10 text-sm text-white/70 font-medium">
+                <a href="./vip.html" class="underline underline-offset-2 hover:text-white" data-ga="click_hero_vip_link">가족·친목·VIP 맞춤 여행 안내 →</a>
+            </p>
         </div>
     </header>
 
     <main>
-        <!-- About / CEO Message -->
-        <section id="about" class="py-24 px-4 bg-white relative -mt-16 z-10 rounded-t-[3rem]">
-            <div class="max-w-4xl mx-auto flex flex-col items-center">
-                <div class="w-32 h-32 rounded-3xl bg-blue-50 overflow-hidden border-4 border-white shadow-xl mb-8 transform -rotate-3 hover:rotate-0 transition-transform">
-                    <img src="https://cdn-icons-png.flaticon.com/512/4042/4042356.png" class="w-full h-full object-cover p-4 opacity-80" alt="CEO Avatar" loading="lazy" decoding="async">
-                </div>
-                <div class="text-center">
-                    <h2 class="text-3xl md:text-4xl font-black text-slate-900 mb-8 leading-snug">
-                        "기존 여행사가 감성을 팔 때,<br>
-                        투어메이커는 <span class="text-blue-700">전문성</span>과 <span class="text-blue-700">신뢰</span>를 제안합니다."
-                    </h2>
-                    <div class="bg-slate-50 p-8 rounded-[2rem] border border-slate-100 text-left">
-                        <p class="text-slate-600 leading-relaxed text-base md:text-lg">
-                            안녕하세요, <strong>대표이사 이재명</strong>입니다.<br><br>
-                            저는 강원대학교 데이터사이언스 대학원 과정을 통해 습득한 <strong>데이터 분석 역량</strong>을 여행업에 접목했습니다.
-                            <strong>종합여행업</strong>으로 학교·관공서·일반단체의 국내·해외 여행을 함께하며, 기획·현장·정산을 <strong>단계별 디지털 프로세스</strong>로 지원합니다.
-                        </p>
+        <!-- 2. 증거 3줄 -->
+        <section id="proof" class="py-10 px-4 bg-white relative -mt-16 z-10 rounded-t-[3rem]">
+            <div class="max-w-6xl mx-auto">
+                <div class="grid md:grid-cols-3 gap-4 md:gap-6">
+                    <div class="bg-slate-50 border border-slate-100 rounded-2xl p-6 text-center md:text-left">
+                        <p class="text-[11px] font-bold text-blue-600 tracking-widest uppercase mb-2">Track Record</p>
+                        <p class="font-black text-slate-900 text-base leading-snug">2024–2026 공공·학교·단체 용역 <span class="text-blue-700">50건 이상</span> 수행</p>
+                    </div>
+                    <div class="bg-slate-50 border border-slate-100 rounded-2xl p-6 text-center md:text-left">
+                        <p class="text-[11px] font-bold text-blue-600 tracking-widest uppercase mb-2">IP Registered</p>
+                        <p class="font-black text-slate-900 text-base leading-snug">스마트 가이드북 — 한국저작권위원회 컴퓨터프로그램 등록 <span class="text-blue-700">C-2026-059022</span></p>
+                    </div>
+                    <div class="bg-slate-50 border border-slate-100 rounded-2xl p-6 text-center md:text-left">
+                        <p class="text-[11px] font-bold text-blue-600 tracking-widest uppercase mb-2">Public Procurement</p>
+                        <p class="font-black text-slate-900 text-base leading-snug">S2B·G2B 계약, <span class="text-blue-700">정산 서류 일괄 대응</span></p>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- 기관 담당자 신뢰 섹션 -->
-        <section class="py-16 px-4 bg-white border-t border-slate-50">
+        <!-- 3. 공공기관 기준으로 운영합니다 -->
+        <section id="trust" class="py-16 px-4 bg-white border-t border-slate-50">
             <div class="max-w-6xl mx-auto">
                 <div class="text-center mb-10">
                     <span class="text-blue-600 font-bold text-xs tracking-widest uppercase">Public-Grade Reliability</span>
-                    <h3 class="text-2xl md:text-3xl font-black text-slate-900 mt-4">공공기관 기준으로 운영합니다</h3>
+                    <h2 class="text-2xl md:text-3xl font-black text-slate-900 mt-4">공공기관 기준으로 운영합니다</h2>
                     <p class="text-slate-500 mt-2">계약·정산·증빙까지, 행정 담당자 관점에서 가장 깔끔하게.</p>
                 </div>
                 <div class="grid md:grid-cols-3 gap-6">
                     <div class="bg-slate-50 p-8 rounded-3xl border border-slate-100 card-shadow">
                         <div class="w-14 h-14 bg-blue-100 rounded-2xl flex items-center justify-center text-blue-600 text-2xl mb-5"><i class="fa-solid fa-folder-open"></i></div>
-                        <h4 class="font-black text-slate-900 text-lg mb-2">정산 서류 패키지</h4>
+                        <h3 class="font-black text-slate-900 text-lg mb-2">정산 서류 패키지</h3>
                         <p class="text-sm text-slate-500 leading-relaxed">선금·착수·완료·최종 등 <strong>행정 단계에 맞춰</strong> 공문·견적·계약·정산·증빙을 순차 제공하고, 학교 제출 시에는 한 권으로 정리해 드립니다.</p>
                     </div>
                     <div class="bg-slate-50 p-8 rounded-3xl border border-slate-100 card-shadow">
                         <div class="w-14 h-14 bg-green-100 rounded-2xl flex items-center justify-center text-green-600 text-2xl mb-5"><i class="fa-solid fa-shield-halved"></i></div>
-                        <h4 class="font-black text-slate-900 text-lg mb-2">안전·리스크 관리</h4>
+                        <h3 class="font-black text-slate-900 text-lg mb-2">안전·리스크 관리</h3>
                         <p class="text-sm text-slate-500 leading-relaxed">일정 변경/현장 이슈를 대비한 운영 플랜과 커뮤니케이션 체계를 갖추고 있습니다.</p>
                     </div>
                     <div class="bg-slate-50 p-8 rounded-3xl border border-slate-100 card-shadow">
                         <div class="w-14 h-14 bg-yellow-100 rounded-2xl flex items-center justify-center text-yellow-700 text-2xl mb-5"><i class="fa-solid fa-mobile-screen-button"></i></div>
-                        <h4 class="font-black text-slate-900 text-lg mb-2">스마트 가이드북</h4>
-                        <p class="text-sm text-slate-500 leading-relaxed">모바일로 일정·공지·동선을 공유해 현장 문의를 줄이고 만족도를 높입니다. <a href="#copyright" class="text-blue-600 font-bold hover:underline" data-ga="click_trust_copyright">저작권 등록 확인 →</a></p>
+                        <h3 class="font-black text-slate-900 text-lg mb-2">스마트 가이드북</h3>
+                        <p class="text-sm text-slate-500 leading-relaxed">모바일로 일정·공지·동선을 공유해 현장 문의를 줄이고 만족도를 높입니다. <a href="#copyright" class="text-blue-600 font-bold hover:underline" data-ga="click_trust_copyright">등록 정보 확인 →</a></p>
                     </div>
                 </div>
             </div>
         </section>
 
-
-        <!-- Digital Operation Stack -->
+        <!-- 4. 3단계 디지털 운영 -->
         <section id="digital" class="py-20 px-4 bg-gradient-to-b from-slate-50 to-white border-t border-slate-100">
             <div class="max-w-6xl mx-auto">
                 <div class="text-center mb-12">
                     <span class="text-blue-600 font-bold text-xs tracking-widest uppercase">Digital Operation</span>
-                    <h3 class="text-2xl md:text-3xl font-black text-slate-900 mt-4">제안부터 정산까지, <span class="text-blue-600">3단계 디지털 운영</span></h3>
+                    <h2 class="text-2xl md:text-3xl font-black text-slate-900 mt-4">제안부터 정산까지, <span class="text-blue-600">3단계 디지털 운영</span></h2>
                     <p class="text-slate-500 mt-2 max-w-2xl mx-auto">종이 일정표 대신 URL로 공유하고, 행정·정산은 투어메이커 자체 디지털 프로세스로 체계적으로 관리합니다.</p>
                 </div>
                 <div class="grid md:grid-cols-3 gap-6 mb-10">
                     <div class="bg-white p-8 rounded-3xl border border-slate-100 card-shadow">
                         <span class="text-[10px] font-black text-blue-600 bg-blue-50 px-2 py-1 rounded-md inline-block mb-4">STEP 01</span>
-                        <h4 class="font-black text-slate-900 text-lg mb-2"><i class="fas fa-file-alt text-blue-600 mr-2"></i>디지털 제안·견적</h4>
+                        <h3 class="font-black text-slate-900 text-lg mb-2"><i class="fas fa-file-alt text-blue-600 mr-2"></i>디지털 제안·견적</h3>
                         <p class="text-sm text-slate-500 leading-relaxed">학교·기관 맞춤 제안서와 일정표를 웹으로 제공. 입찰·수의계약 제출용 PDF도 함께 생성합니다.</p>
                     </div>
                     <div class="bg-white p-8 rounded-3xl border border-slate-100 card-shadow ring-2 ring-blue-100">
                         <span class="text-[10px] font-black text-cyan-600 bg-cyan-50 px-2 py-1 rounded-md inline-block mb-4">STEP 02</span>
-                        <h4 class="font-black text-slate-900 text-lg mb-2"><i class="fas fa-mobile-screen text-cyan-600 mr-2"></i>스마트 가이드북</h4>
+                        <h3 class="font-black text-slate-900 text-lg mb-2"><i class="fas fa-mobile-screen text-cyan-600 mr-2"></i>스마트 가이드북</h3>
                         <p class="text-sm text-slate-500 leading-relaxed">항공·호텔·일정·입국카드·실시간 정보를 모바일 한 페이지에. 학부모·학생·인솔교사가 동일 정보를 공유합니다.</p>
                     </div>
                     <div class="bg-white p-8 rounded-3xl border border-slate-100 card-shadow">
                         <span class="text-[10px] font-black text-green-600 bg-green-50 px-2 py-1 rounded-md inline-block mb-4">STEP 03</span>
-                        <h4 class="font-black text-slate-900 text-lg mb-2"><i class="fas fa-receipt text-green-600 mr-2"></i>디지털 행정·정산</h4>
+                        <h3 class="font-black text-slate-900 text-lg mb-2"><i class="fas fa-receipt text-green-600 mr-2"></i>디지털 행정·정산</h3>
                         <p class="text-sm text-slate-500 leading-relaxed">선금·착수·완료·최종 등 계약 단계에 맞춰 정산 서류와 증빙을 준비. 항공·현지·국내 별첨을 학교·기관 제출 형식으로 통합합니다.</p>
                     </div>
                 </div>
-                <p class="text-center text-sm text-slate-500 mb-6 max-w-xl mx-auto"><i class="fas fa-lock text-slate-400 mr-1"></i> 행정·정산은 투어메이커 내부 디지털 시스템으로 운영합니다. 대외 공개 데모는 <strong>스마트 가이드북</strong>을 확인해 주세요.</p>
+                <p class="text-center text-sm text-slate-500 mb-6 max-w-xl mx-auto"><i class="fas fa-lock text-slate-400 mr-1"></i> 행정·정산은 투어메이커 내부 디지털 시스템으로 운영합니다. 대외 공개 데모는 <strong>하단 샘플</strong>을 확인해 주세요.</p>
                 <div class="flex flex-col sm:flex-row justify-center gap-4">
-                    <a href="#demo" class="inline-flex items-center justify-center gap-2 bg-blue-700 text-white px-8 py-4 rounded-2xl font-black hover:bg-blue-800 transition shadow-lg" data-ga="click_demo_cta">
-                        <i class="fas fa-mobile-screen-button"></i> 스마트 가이드북 보기
-                    </a>
-                    <a href="#portfolio" class="inline-flex items-center justify-center gap-2 bg-white border border-slate-200 text-slate-700 px-8 py-4 rounded-2xl font-black hover:bg-slate-50 transition shadow-sm" data-ga="click_portfolio_cta">
+                    <a href="#portfolio" class="inline-flex items-center justify-center gap-2 bg-blue-700 text-white px-8 py-4 rounded-2xl font-black hover:bg-blue-800 transition shadow-lg" data-ga="click_portfolio_cta">
                         <i class="fas fa-list-check"></i> 수행 실적 보기
+                    </a>
+                    <a href="#copyright" class="inline-flex items-center justify-center gap-2 bg-white border border-slate-200 text-slate-700 px-8 py-4 rounded-2xl font-black hover:bg-slate-50 transition shadow-sm" data-ga="click_copyright_cta">
+                        <i class="fas fa-certificate"></i> 가이드북·저작권 보기
                     </a>
                 </div>
             </div>
         </section>
 
-        <!-- ✅ Copyright Certificate (IP Trust) -->
+        <!-- 5. 수행 실적 -->
+        <section id="portfolio" class="py-24 px-4 bg-slate-50 border-t border-slate-100">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center mb-12">
+                    <span class="text-blue-600 font-bold text-xs tracking-widest uppercase">Portfolio</span>
+                    <h2 class="text-3xl font-black text-slate-900 mt-4 mb-4 italic leading-tight">주요 수행 실적<br><span class="text-blue-600 not-italic">데이터로 증명하는 수행 실적</span></h2>
+                    <p class="text-slate-500">투어메이커의 발자취는 곧 고객의 신뢰입니다. (스마트 가이드북·현장 핸드링 완수 실적 중심 · 최신순)</p>
+                    <p class="text-slate-400 text-xs mt-2">기본 화면은 최근 수행부터 표시합니다. 가이드북 원문은 공개하지 않으며, 체험은 <a href="#guidebook-biz" class="text-blue-600 font-bold underline">하단 샘플 3건</a>만 가능합니다.</p>
+                </div>
+
+                <div class="flex justify-center flex-wrap gap-2 mb-10" id="filter-container"></div>
+                <div id="portfolio-list" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+                <div class="mt-12 text-center" id="load-more-container">
+                    <button onclick="showAllPortfolio()" class="bg-white border border-slate-200 text-slate-600 px-8 py-4 rounded-2xl font-bold hover:bg-slate-50 transition shadow-sm" data-ga="click_portfolio_more">
+                        실적 전체보기 (+20건 이상)
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. 글로컬 패스파인더 -->
+        <section id="flagship" class="py-24 px-4 bg-white border-t border-slate-50">
+            <div class="max-w-6xl mx-auto">
+                <div class="bg-gradient-to-br from-indigo-950 via-slate-900 to-blue-950 rounded-[3rem] p-10 md:p-16 text-white relative overflow-hidden shadow-2xl border border-white/5">
+                    <div class="absolute top-0 right-0 w-96 h-96 bg-blue-500 opacity-10 rounded-full blur-[100px] -mr-48 -mt-48"></div>
+                    <div class="relative z-10 flex flex-col lg:flex-row gap-16 items-center">
+                        <div class="flex-1 text-center lg:text-left">
+                            <span class="inline-block bg-blue-500/20 border border-blue-400/30 rounded-full px-4 py-1 mb-6 text-blue-300 text-xs font-bold tracking-widest uppercase">대표 수행 사례</span>
+                            <h2 class="text-4xl md:text-5xl font-black mb-6 leading-tight">
+                                2026 강원대학교<br>
+                                <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-300 to-cyan-300 italic">글로컬 패스파인더</span>
+                            </h2>
+                            <p class="text-slate-300 text-lg mb-8 leading-relaxed">
+                                상해·항주 AI 첨단 기업 탐방부터 글로벌 해커톤까지, 대학의 교육 목표를 현장에서 구현하는 투어메이커 연수 기획 모델입니다.
+                            </p>
+                            <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                                <a href="https://www.youtube.com/watch?v=1E-Vp61P_Sk" target="_blank" rel="noopener" class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-red-600/90 text-white border border-red-500/50 px-8 py-4 rounded-2xl font-black hover:bg-red-600 transition transform hover:-translate-y-1 shadow-lg backdrop-blur-sm" data-ga="click_flagship_promo_video">
+                                    <i class="fab fa-youtube text-lg"></i> <span>홍보영상 보기</span>
+                                </a>
+                                <a href="#contact" class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-white/10 text-white border border-white/30 px-8 py-4 rounded-2xl font-black hover:bg-white/20 transition" data-ga="click_flagship_contact">
+                                    <span>해당 가이드북 상담</span>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="w-full lg:w-5/12 max-w-sm shrink-0">
+                            <div class="relative mx-auto border-slate-800 bg-slate-800 border-[10px] rounded-[3rem] h-[550px] w-[280px] shadow-2xl overflow-hidden">
+                                <img src="./shanghai-lenovo-future-center.jpg" class="w-full h-full object-cover object-left" alt="상해 레노버 미래센터 · 상해·항주 연수" loading="lazy">
+                                <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-900/40 to-transparent flex flex-col items-center justify-end p-6 text-center">
+                                    <span class="text-[10px] font-black tracking-widest uppercase text-cyan-300 mb-2">Private · 상담 전용</span>
+                                    <p class="text-white font-black text-sm leading-snug mb-3">강원대 글로컬 패스파인더<br>본 가이드북은 비공개</p>
+                                    <a href="#contact" class="inline-flex items-center gap-2 bg-white text-indigo-900 text-xs font-black px-4 py-2.5 rounded-full" data-ga="click_flagship_locked">상담으로 안내받기</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. 연수 목적지 가이드 (4그룹) -->
+        <section id="destinations" class="py-24 px-4 bg-slate-900 text-white overflow-hidden">
+            <div class="max-w-6xl mx-auto text-center mb-14">
+                <span class="text-blue-400 font-bold text-xs tracking-widest uppercase mb-4 block">Training Destinations</span>
+                <h2 class="text-3xl md:text-4xl font-black">연수 목적지 가이드</h2>
+                <p class="text-slate-400 mt-4 max-w-2xl mx-auto">상품 목록이 아니라, 실제로 기획·수행한 학교·공공 연수 목적지의 예시입니다.</p>
+            </div>
+            <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-8 md:gap-10">
+                <!-- 중국 -->
+                <div class="bg-white/5 border border-white/10 rounded-3xl p-6 md:p-8">
+                    <div class="flex items-center justify-between gap-3 mb-4">
+                        <h3 class="font-black text-xl text-red-300">중국</h3>
+                        <span class="text-[11px] font-bold text-slate-400">상하이 · 항주 · 마카오</span>
+                    </div>
+                    <div class="video-container shadow-2xl mb-5" onclick="loadVideo(this, 'Ly6Botr2638')" role="button" data-ga="play_video_china">
+                        <img src="https://img.youtube.com/vi/Ly6Botr2638/hqdefault.jpg" alt="상하이 연수 참고 영상" class="video-thumbnail" loading="lazy" decoding="async">
+                        <div class="play-btn"><i class="fas fa-play ml-1"></i></div>
+                    </div>
+                    <p class="text-sm text-slate-300 leading-relaxed mb-3">AI·첨단기업·복합리조트 시찰 중심의 공공·대학 연수 목적지입니다.</p>
+                    <p class="text-xs font-bold text-cyan-300"><i class="fas fa-building-columns mr-1"></i> 수행 예: 강원대 글로컬 패스파인더(상해·항주) · 강원랜드 협력사 마카오 연수</p>
+                </div>
+
+                <!-- 일본 -->
+                <div class="bg-white/5 border border-white/10 rounded-3xl p-6 md:p-8">
+                    <div class="flex items-center justify-between gap-3 mb-4">
+                        <h3 class="font-black text-xl text-purple-300">일본</h3>
+                        <span class="text-[11px] font-bold text-slate-400">오사카 · 교토 · USJ</span>
+                    </div>
+                    <div class="video-container shadow-2xl mb-5" onclick="loadVideo(this, 'Xg2aoWcLiFU')" role="button" data-ga="play_video_japan">
+                        <img src="https://img.youtube.com/vi/Xg2aoWcLiFU/hqdefault.jpg" alt="오사카 연수 참고 영상" class="video-thumbnail" loading="lazy" decoding="async">
+                        <div class="play-btn"><i class="fas fa-play ml-1"></i></div>
+                    </div>
+                    <p class="text-sm text-slate-300 leading-relaxed mb-3">짧은 비행과 밀도 높은 문화·산업 탐방으로 학교 해외문화탐방에 자주 쓰입니다.</p>
+                    <p class="text-xs font-bold text-cyan-300"><i class="fas fa-building-columns mr-1"></i> 수행 예: 고한중·사북중·문곡중 오사카·교토·USJ 탐방</p>
+                </div>
+
+                <!-- 대만 -->
+                <div class="bg-white/5 border border-white/10 rounded-3xl p-6 md:p-8">
+                    <div class="flex items-center justify-between gap-3 mb-4">
+                        <h3 class="font-black text-xl text-emerald-300">대만</h3>
+                        <span class="text-[11px] font-bold text-slate-400">타이베이</span>
+                    </div>
+                    <div class="video-container shadow-2xl mb-5" onclick="loadVideo(this, 'X2iPm7GITyM')" role="button" data-ga="play_video_taiwan">
+                        <img src="https://img.youtube.com/vi/X2iPm7GITyM/hqdefault.jpg" alt="대만 연수 참고 영상" class="video-thumbnail" loading="lazy" decoding="async">
+                        <div class="play-btn"><i class="fas fa-play ml-1"></i></div>
+                    </div>
+                    <p class="text-sm text-slate-300 leading-relaxed mb-3">역사·문화탐방과 도시 관찰이 균형 잡힌 중·고등 연수 목적지입니다.</p>
+                    <p class="text-xs font-bold text-cyan-300"><i class="fas fa-building-columns mr-1"></i> 수행 예: 사북고등학교 대만 역사문화탐방</p>
+                </div>
+
+                <!-- 싱가포르 -->
+                <div class="bg-white/5 border border-white/10 rounded-3xl p-6 md:p-8">
+                    <div class="flex items-center justify-between gap-3 mb-4">
+                        <h3 class="font-black text-xl text-blue-300">싱가포르</h3>
+                        <span class="text-[11px] font-bold text-slate-400">싱가포르</span>
+                    </div>
+                    <div class="video-container shadow-2xl mb-5" onclick="loadVideo(this, '7ipKUSzPHt8')" role="button" data-ga="play_video_singapore">
+                        <img src="https://img.youtube.com/vi/7ipKUSzPHt8/hqdefault.jpg" alt="싱가포르 연수 참고 영상" class="video-thumbnail" loading="lazy" decoding="async">
+                        <div class="play-btn"><i class="fas fa-play ml-1"></i></div>
+                    </div>
+                    <p class="text-sm text-slate-300 leading-relaxed mb-3">스마트시티·데이터·보안 기술 연수에 맞는 공공·대학 목적 연수 허브입니다.</p>
+                    <p class="text-xs font-bold text-cyan-300"><i class="fas fa-building-columns mr-1"></i> 수행 예: 대학 연합 데이터보안·활용 혁신융합 기술연수</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. 스마트 가이드북 + 저작권 (한 번만) -->
         <section id="copyright" class="py-20 px-4 bg-white border-t border-slate-100">
             <div class="max-w-6xl mx-auto">
                 <div class="grid lg:grid-cols-2 gap-10 lg:gap-14 items-center">
                     <div>
                         <span class="inline-flex items-center gap-2 text-blue-600 font-bold text-xs tracking-widest uppercase">
-                            <i class="fas fa-shield-halved"></i> Intellectual Property
+                            <i class="fas fa-mobile-screen-button"></i> Smart Guidebook
                         </span>
                         <h2 class="text-3xl md:text-4xl font-black text-slate-900 mt-4 leading-tight tracking-tight">
                             스마트 가이드북,<br>
@@ -381,14 +495,13 @@
                             </div>
                         </dl>
 
-                        <p class="mt-5 text-xs text-slate-400 leading-relaxed">
+                        <p class="mt-5 text-sm text-slate-600 leading-relaxed bg-blue-50 border border-blue-100 rounded-2xl p-4">
+                            <i class="fas fa-file-circle-check text-blue-600 mr-1"></i>
+                            타 기관 납품 이력과 저작권 등록증은 요청 시 첨부해 드립니다.
+                        </p>
+                        <p class="mt-4 text-xs text-slate-400 leading-relaxed">
                             <i class="fas fa-user-shield mr-1"></i>
                             등록증 이미지에는 저작자 성명만 공개하며, 생년월일·주소 등 개인정보는 마스킹 처리했습니다.
-                        </p>
-                        <p class="mt-4">
-                            <a href="#guidebook-biz" class="inline-flex items-center gap-2 text-sm font-black text-blue-700 hover:text-blue-800 hover:underline" data-ga="click_copyright_to_biz">
-                                타사·기획사 정식 제작문의 <i class="fas fa-arrow-right text-xs"></i>
-                            </a>
                         </p>
                     </div>
 
@@ -432,275 +545,25 @@
             />
         </div>
 
-        <!-- ✅ B2B Smart Guidebook Production -->
-        <section id="guidebook-biz" class="py-20 px-4 bg-slate-50 border-t border-slate-100">
-            <div class="max-w-6xl mx-auto">
-                <div class="text-center mb-10 md:mb-12">
-                    <span class="inline-flex items-center gap-2 text-blue-700 font-bold text-xs tracking-widest uppercase">
-                        <i class="fas fa-handshake"></i> B2B · Smart Guidebook Production
-                    </span>
-                    <h2 class="text-3xl md:text-4xl font-black text-slate-900 mt-4 leading-tight tracking-tight">
-                        무단 복제·모방 대신,<br class="sm:hidden">
-                        <span class="text-blue-700">정식으로 제작 의뢰</span>하세요
-                    </h2>
-                    <p class="text-slate-500 mt-4 leading-relaxed text-base md:text-lg max-w-3xl mx-auto">
-                        투어메이커 스마트 가이드북 플랫폼은 한국저작권위원회 등록 저작물
-                        (<strong class="text-slate-700">C-2026-059022</strong>입니다.
-                        여행사·기획사·행사 주관사의 상품·일정·행사에 얹는 <strong class="text-slate-700">제작·납품·라이선스</strong>를 정식으로 상담합니다.
-                    </p>
-                </div>
-
-                <div class="bg-rose-50 border border-rose-200 rounded-2xl p-5 md:p-6 mb-8 md:mb-10 max-w-4xl mx-auto">
-                    <p class="text-rose-900 font-black text-sm md:text-base flex items-start gap-2 leading-relaxed">
-                        <i class="fas fa-ban mt-0.5 shrink-0"></i>
-                        <span>스마트 가이드북의 UI·구조·기능·표현을 무단 복제·유사 구현·상업적 도용하는 행위를 금지합니다. 등록 저작물을 침해할 경우 민·형사상 조치가 가능합니다.</span>
-                    </p>
-                    <p class="mt-3 text-xs text-rose-800/80 leading-relaxed pl-6">
-                        <a href="#copyright" class="font-bold underline underline-offset-2 hover:text-rose-950" data-ga="click_biz_to_copyright">저작권 등록증 확인 →</a>
-                    </p>
-                </div>
-
-                <div class="grid md:grid-cols-3 gap-4 md:gap-5 mb-10 max-w-4xl mx-auto">
-                    <div class="bg-white rounded-2xl border border-slate-200 p-5 text-center">
-                        <div class="w-11 h-11 mx-auto mb-3 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center"><i class="fas fa-plane"></i></div>
-                        <h3 class="font-black text-slate-900 text-sm">여행사</h3>
-                        <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">자체 상품·단체 일정용<br>스마트 가이드북 제작</p>
-                    </div>
-                    <div class="bg-white rounded-2xl border border-slate-200 p-5 text-center">
-                        <div class="w-11 h-11 mx-auto mb-3 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center"><i class="fas fa-school"></i></div>
-                        <h3 class="font-black text-slate-900 text-sm">학교여행 기획사</h3>
-                        <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">수학여행·체험학습용<br>디지털 가이드북 납품</p>
-                    </div>
-                    <div class="bg-white rounded-2xl border border-slate-200 p-5 text-center">
-                        <div class="w-11 h-11 mx-auto mb-3 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center"><i class="fas fa-clipboard-list"></i></div>
-                        <h3 class="font-black text-slate-900 text-sm">현장·행사 운영</h3>
-                        <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">연수·협회·축제·동문회 등<br>참가자용 스마트 안내서 제작</p>
-                    </div>
-                </div>
-
-                <div class="max-w-4xl mx-auto bg-white rounded-[2rem] border border-slate-200 shadow-sm p-6 md:p-8">
-                    <h3 class="font-black text-slate-900 text-lg mb-2 text-center">스마트 가이드북 B2B 제작문의</h3>
-                    <p class="text-slate-500 text-sm text-center mb-6">전담: 조혁 이사 · 견적은 상담 후 안내드립니다.</p>
-                    <div class="grid sm:grid-cols-3 gap-3">
-                        <a href="https://pf.kakao.com/_fxjxiQn/chat" target="_blank" rel="noopener"
-                           class="flex flex-col items-center justify-center gap-2 rounded-2xl bg-yellow-400 hover:bg-yellow-500 text-slate-900 font-black py-4 px-3 transition shadow-sm"
-                           data-ga="cta_guidebook_biz_kakao">
-                            <i class="fas fa-comment text-xl"></i>
-                            <span class="text-sm">카카오톡 상담</span>
-                            <span class="text-[10px] font-bold opacity-70">조혁 이사 전담</span>
-                        </a>
-                        <a href="#" id="guidebook-biz-sms"
-                           class="flex flex-col items-center justify-center gap-2 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-black py-4 px-3 transition shadow-sm"
-                           data-ga="cta_guidebook_biz_sms">
-                            <i class="fas fa-sms text-xl"></i>
-                            <span class="text-sm">문자 간편 문의</span>
-                            <span class="text-[10px] font-bold opacity-70">010-4249-4026</span>
-                        </a>
-                        <a href="tel:01042494026"
-                           class="flex flex-col items-center justify-center gap-2 rounded-2xl bg-blue-700 hover:bg-blue-800 text-white font-black py-4 px-3 transition shadow-sm"
-                           data-ga="cta_guidebook_biz_call">
-                            <i class="fas fa-phone-alt text-xl"></i>
-                            <span class="text-sm">전화 상담</span>
-                            <span class="text-[10px] font-bold opacity-70">조혁 · 이재명 · 사무실</span>
-                        </a>
-                    </div>
-                    <div class="mt-5 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs text-slate-500 font-medium">
-                        <a href="tel:01042494026" class="hover:text-blue-700" data-ga="cta_guidebook_biz_call_jh">조혁 이사 010-4249-4026</a>
-                        <span class="hidden sm:inline text-slate-300">|</span>
-                        <a href="tel:01094437881" class="hover:text-blue-700" data-ga="cta_guidebook_biz_call_jm">이재명 대표 010-9443-7881</a>
-                        <span class="hidden sm:inline text-slate-300">|</span>
-                        <a href="tel:0335622551" class="hover:text-blue-700" data-ga="cta_guidebook_biz_call_office">사무실 033-562-2551</a>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ✅ Smart Guidebook Showcase -->
-        <section id="demo" class="py-24 px-4 bg-slate-900 relative overflow-hidden">
-            <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-blue-600/10 rounded-full blur-[100px] pointer-events-none"></div>
-            <div class="absolute bottom-0 left-0 w-[400px] h-[400px] bg-cyan-500/10 rounded-full blur-[100px] pointer-events-none"></div>
-            
-            <div class="max-w-6xl mx-auto relative z-10">
-                <div class="text-center mb-16">
-                    <span class="inline-block border border-blue-400/30 bg-blue-500/10 text-blue-300 font-bold text-xs tracking-widest uppercase px-4 py-1.5 rounded-full mb-4">
-                        <i class="fas fa-mobile-alt mr-1"></i> Travel Tech Showcase
-                    </span>
-                    <h2 class="text-3xl md:text-4xl font-black text-white mb-4">2026 최신 <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-300">스마트 가이드북</span> 라인업</h2>
-                    <p class="text-slate-400 max-w-2xl mx-auto text-base md:text-lg">
-                        투어메이커는 잃어버리기 쉬운 종이 일정표를 쓰지 않습니다.<br>
-                        아래는 <strong>공개 체험용 샘플 3건</strong>입니다. 실제 수행 가이드북 전체는 상담·계약 고객에게만 안내합니다.
-                    </p>
-                    <p class="text-slate-500 text-xs md:text-sm mt-3 max-w-xl mx-auto leading-relaxed">
-                        ※ 무단 복제·모방을 금지합니다. 홈페이지에는 샘플만 공개하며, 여행사·기획사·행사 주관사 정식 제작은
-                        <a href="#guidebook-biz" class="text-cyan-300 font-bold underline underline-offset-2 hover:text-cyan-200" data-ga="click_demo_to_biz">가이드북 제작문의</a>로 연락해 주세요.
-                    </p>
-                </div>
-
-                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-10">
-
-                    <!-- Sample 0: 황지정보산업고 제주 -->
-                    <div class="flex flex-col items-center group">
-                        <div class="phone-mockup w-full max-w-[280px] mb-6 cursor-pointer ring-2 ring-cyan-400/50" onclick="window.open('https://indadady.github.io/260908_Jeju/','_blank')" data-ga="click_demo_hwangji_jeju">
-                            <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?q=80&w=474&auto=format&fit=crop" class="w-full h-48 object-cover" alt="Jeju" loading="lazy">
-                            <div class="p-5 text-center relative">
-                                <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-cyan-500 text-white text-[10px] font-black px-3 py-1 rounded-full shadow-lg whitespace-nowrap"><i class="fas fa-bolt text-yellow-200 mr-1"></i> 2026.09 최신</div>
-                                <span class="text-[10px] font-black text-cyan-600 bg-cyan-50 px-2 py-1 rounded-md mb-3 inline-block mt-3">학교 제주문화탐방</span>
-                                <h4 class="font-black text-slate-900 text-lg mb-2">황지정보산업고<br>제주 3박 4일 문화탐방</h4>
-                                <p class="text-xs text-slate-500 line-clamp-2 mb-4">9.81파크·아르떼·스누피가든. 제주 3박 4일 운영용 최신 가이드</p>
-                                <button class="w-full bg-slate-900 text-white text-sm font-bold py-3 rounded-xl hover:bg-cyan-600 transition flex items-center justify-center gap-2"><i class="fas fa-hand-pointer"></i> 시스템 체험하기</button>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Sample 1: 고한중 오사카 -->
-                    <div class="flex flex-col items-center group">
-                        <div class="phone-mockup w-full max-w-[280px] mb-6 cursor-pointer" onclick="window.open('https://indadady.github.io/260908_Osaka/', '_blank')" data-ga="click_demo_gohan_osaka">
-                            <img src="https://tse1.mm.bing.net/th/id/OIP.vIFl9r9QMSporw7YRCA6_wHaE8?w=474&h=379&c=7&p=0" class="w-full h-48 object-cover" alt="Osaka" loading="lazy">
-                            <div class="p-5 text-center relative">
-                                <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-blue-600 text-white text-[10px] font-black px-3 py-1 rounded-full shadow-lg whitespace-nowrap"><i class="fas fa-star text-yellow-300 mr-1"></i> 2026.09 수행</div>
-                                <span class="text-[10px] font-black text-blue-600 bg-blue-50 px-2 py-1 rounded-md mb-3 inline-block mt-3">학교 해외문화탐방</span>
-                                <h4 class="font-black text-slate-900 text-lg mb-2">고한중학교<br>오사카·교토·USJ 탐방</h4>
-                                <p class="text-xs text-slate-500 line-clamp-2 mb-4">도시샤·이총·USJ 전일. 청주 직항 3박 4일 스마트 가이드</p>
-                                <button class="w-full bg-slate-900 text-white text-sm font-bold py-3 rounded-xl hover:bg-blue-600 transition flex items-center justify-center gap-2">
-                                    <i class="fas fa-hand-pointer"></i> 시스템 체험하기
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Sample 2: 태백해설사 심화교육 -->
-                    <div class="flex flex-col items-center group">
-                        <div class="phone-mockup w-full max-w-[280px] mb-6 cursor-pointer transform md:-translate-y-6" onclick="window.open('https://indadady.github.io/260903_Taebaek/', '_blank')" data-ga="click_demo_taebaek">
-                            <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?q=80&w=474&auto=format&fit=crop" class="w-full h-48 object-cover" alt="Taebaek" loading="lazy">
-                            <div class="p-5 text-center relative">
-                                <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-emerald-600 text-white text-[10px] font-black px-3 py-1 rounded-full shadow-lg whitespace-nowrap"><i class="fas fa-landmark text-white mr-1"></i> 2026.09 수행</div>
-                                <span class="text-[10px] font-black text-emerald-700 bg-emerald-50 px-2 py-1 rounded-md mb-3 inline-block mt-3">공공·지질공원 교육</span>
-                                <h4 class="font-black text-slate-900 text-lg mb-2">태백해설사<br>1박 2일 심화교육</h4>
-                                <p class="text-xs text-slate-500 line-clamp-2 mb-4">용연·고씨·백룡동굴 현장답사. 지질공원 해설 역량 가이드</p>
-                                <button class="w-full bg-slate-900 text-white text-sm font-bold py-3 rounded-xl hover:bg-emerald-600 transition flex items-center justify-center gap-2">
-                                    <i class="fas fa-hand-pointer"></i> 시스템 체험하기
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-        </section>
-
-        <!-- ✅ Portfolio -->
-        <section id="portfolio" class="py-24 px-4 bg-slate-50">
-            <div class="max-w-6xl mx-auto">
-                <div class="text-center mb-12">
-                    <h2 class="text-3xl font-black text-slate-900 mb-4 italic leading-tight">주요 수행 실적<br><span class="text-blue-600 not-italic">데이터로 증명하는 수행 실적</span></h2>
-                    <p class="text-slate-500">투어메이커의 발자취는 곧 고객의 신뢰입니다. (스마트 가이드북·현장 핸드링 완수 실적 중심 · 최신순)</p>
-                    <p class="text-slate-400 text-xs mt-2">기본 화면은 최근 수행부터 표시합니다. 가이드북 원문은 공개하지 않으며, 체험은 상단 <a href="#demo" class="text-blue-600 font-bold underline">샘플 3건</a>만 가능합니다.</p>
-                </div>
-                
-                <div class="flex justify-center flex-wrap gap-2 mb-10" id="filter-container"></div>
-                <div id="portfolio-list" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
-                
-                <div class="mt-12 text-center" id="load-more-container">
-                    <button onclick="showAllPortfolio()" class="bg-white border border-slate-200 text-slate-600 px-8 py-4 rounded-2xl font-bold hover:bg-slate-50 transition shadow-sm" data-ga="click_portfolio_more">
-                        실적 전체보기 (+20건 이상)
-                    </button>
-                </div>
-            </div>
-        </section>
-
-        <!-- Flagship Project (홍보영상 추가) -->
-        <section id="flagship" class="py-24 px-4 bg-white border-t border-slate-50">
-            <div class="max-w-6xl mx-auto">
-                <div class="bg-gradient-to-br from-indigo-950 via-slate-900 to-blue-950 rounded-[3rem] p-10 md:p-16 text-white relative overflow-hidden shadow-2xl border border-white/5">
-                    <div class="absolute top-0 right-0 w-96 h-96 bg-blue-500 opacity-10 rounded-full blur-[100px] -mr-48 -mt-48"></div>
-                    <div class="relative z-10 flex flex-col lg:flex-row gap-16 items-center">
-                        <div class="flex-1 text-center lg:text-left">
-                            <span class="inline-block bg-blue-500/20 border border-blue-400/30 rounded-full px-4 py-1 mb-6 text-blue-300 text-xs font-bold tracking-widest uppercase">Global Project</span>
-                            <h2 class="text-4xl md:text-5xl font-black mb-6 leading-tight">
-                                2026 강원대학교<br>
-                                <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-300 to-cyan-300 italic">글로컬 패스파인더</span>
-                            </h2>
-                            <p class="text-slate-300 text-lg mb-8 leading-relaxed">
-                                상해·항주 AI 첨단 기업 탐방부터 글로벌 해커톤까지, 대학의 교육 목표를 현장에서 완벽히 구현하는 투어메이커만의 독점 기획 모델입니다.
-                            </p>
-                            <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
-                                <a href="#demo" class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-white text-indigo-900 px-8 py-4 rounded-2xl font-black hover:bg-blue-50 transition transform hover:-translate-y-1 shadow-lg" data-ga="click_flagship_to_demo">
-                                    <span>다른 공개 샘플 체험하기</span> <i class="fas fa-mobile-alt text-sm"></i>
-                                </a>
-                                <a href="https://www.youtube.com/watch?v=1E-Vp61P_Sk" target="_blank" rel="noopener" class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-red-600/90 text-white border border-red-500/50 px-8 py-4 rounded-2xl font-black hover:bg-red-600 transition transform hover:-translate-y-1 shadow-lg backdrop-blur-sm" data-ga="click_flagship_promo_video">
-                                    <i class="fab fa-youtube text-lg"></i> <span>홍보영상 보기</span>
-                                </a>
-                                <a href="#contact" class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-white/10 text-white border border-white/30 px-8 py-4 rounded-2xl font-black hover:bg-white/20 transition" data-ga="click_flagship_contact">
-                                    <span>해당 가이드북 상담</span>
-                                </a>
-                            </div>
-                        </div>
-                        <div class="w-full lg:w-5/12 max-w-sm shrink-0">
-                            <div class="relative mx-auto border-slate-800 bg-slate-800 border-[10px] rounded-[3rem] h-[550px] w-[280px] shadow-2xl overflow-hidden">
-                                <img src="./shanghai-lenovo-future-center.jpg" class="w-full h-full object-cover object-left" alt="상해 레노버 미래센터 · 상해·항주 연수" loading="lazy">
-                                <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-900/40 to-transparent flex flex-col items-center justify-end p-6 text-center">
-                                    <span class="text-[10px] font-black tracking-widest uppercase text-cyan-300 mb-2">Private · 상담 전용</span>
-                                    <p class="text-white font-black text-sm leading-snug mb-3">강원대 글로컬 패스파인더<br>본 가이드북은 비공개</p>
-                                    <a href="#contact" class="inline-flex items-center gap-2 bg-white text-indigo-900 text-xs font-black px-4 py-2.5 rounded-full" data-ga="click_flagship_locked">상담으로 안내받기</a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Competitiveness -->
-        <section id="competitiveness" class="py-24 px-4 bg-slate-50">
-            <div class="max-w-6xl mx-auto">
-                <div class="text-center mb-16">
-                    <span class="text-blue-600 font-bold text-xs tracking-widest uppercase">Our Strength</span>
-                    <h2 class="text-3xl font-black text-slate-900 mt-4">투어메이커만의 <span class="text-blue-600">핵심 경쟁력</span></h2>
-                </div>
-                <div class="grid md:grid-cols-4 gap-6 text-center">
-                    <div class="bg-white p-8 rounded-3xl border border-slate-100 card-shadow">
-                        <div class="w-16 h-16 bg-blue-100 rounded-2xl flex items-center justify-center text-blue-600 text-2xl mb-6 mx-auto"><i class="fas fa-rocket"></i></div>
-                        <h3 class="font-black text-slate-900 mb-3 text-lg">검증된 실행력</h3>
-                        <p class="text-sm text-slate-500 leading-relaxed">최근 50건 이상의 공공·학교 용역 완수. 공공기관 행정 요구에 유연하고 신속하게 대응합니다.</p>
-                    </div>
-                    <div class="bg-white p-8 rounded-3xl border border-slate-100 card-shadow">
-                        <div class="w-16 h-16 bg-indigo-100 rounded-2xl flex items-center justify-center text-indigo-600 text-2xl mb-6 mx-auto"><i class="fas fa-network-wired"></i></div>
-                        <h3 class="font-black text-slate-900 mb-3 text-lg">데이터 기반 기획</h3>
-                        <p class="text-sm text-slate-500 leading-relaxed">데이터 사이언스 역량을 바탕으로 고객 취향과 연수 목적에 최적화된 동선을 설계합니다.</p>
-                    </div>
-                    <div class="bg-white p-8 rounded-3xl border border-slate-100 card-shadow">
-                        <div class="w-16 h-16 bg-green-100 rounded-2xl flex items-center justify-center text-green-600 text-2xl mb-6 mx-auto"><i class="fas fa-map-marked-alt"></i></div>
-                        <h3 class="font-black text-slate-900 mb-3 text-lg">지역 전문성</h3>
-                        <p class="text-sm text-slate-500 leading-relaxed">강원 지역을 포함한 국내외 파트너십을 통해 검증된 국내외 파트너 네트워크를 확보하고 있습니다.</p>
-                    </div>
-                    <div class="bg-gradient-to-b from-slate-800 to-slate-900 p-8 rounded-3xl border border-slate-700 card-shadow text-white">
-                        <div class="w-16 h-16 bg-white/10 rounded-2xl flex items-center justify-center text-yellow-400 text-2xl mb-6 mx-auto"><i class="fas fa-mobile-alt"></i></div>
-                        <h3 class="font-black text-white mb-3 text-lg">스마트 가이드북</h3>
-                        <p class="text-sm text-slate-300 leading-relaxed">모바일 일정표 및 디지털 시스템을 통해 실시간 일정 확인 및 밀착 소통이 가능합니다.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Leadership -->
-        <section class="py-24 px-4 bg-white">
+        <!-- 9. 팀 -->
+        <section id="team" class="py-24 px-4 bg-slate-50 border-t border-slate-100">
             <div class="max-w-6xl mx-auto">
                 <div class="text-center mb-16">
                     <span class="text-blue-600 font-bold text-xs tracking-widest uppercase">TOURMAKER LEADERSHIP</span>
                     <h2 class="text-3xl font-black text-slate-900 mt-4 tracking-tight">책임 있는 운영으로 신뢰를 약속합니다</h2>
                 </div>
                 <div class="grid md:grid-cols-3 gap-8">
-                    <div class="bg-slate-50 p-10 rounded-[2.5rem] border border-slate-100 group transition-all duration-300 hover:bg-blue-50 text-center">
-                        <div class="w-24 h-24 mx-auto rounded-3xl bg-white overflow-hidden mb-8 border-2 border-white shadow-md transform group-hover:rotate-6 transition">
+                    <div class="bg-white p-10 rounded-[2.5rem] border border-slate-100 group transition-all duration-300 hover:bg-blue-50 text-center">
+                        <div class="w-24 h-24 mx-auto rounded-3xl bg-slate-50 overflow-hidden mb-8 border-2 border-white shadow-md transform group-hover:rotate-6 transition">
                             <img src="https://cdn-icons-png.flaticon.com/512/4042/4042356.png" class="w-full h-full object-cover p-3 opacity-80" alt="Leadership" loading="lazy" decoding="async">
                         </div>
                         <span class="bg-blue-600 text-white text-[10px] font-black px-3 py-1 rounded-full mb-3 inline-block uppercase">PM / Strategy</span>
                         <h3 class="font-black text-2xl text-slate-900 mb-2">이재명 대표</h3>
                         <p class="text-xs text-blue-600 font-bold mb-6">데이터 사이언티스트 / 총괄 기획</p>
-                        <p class="text-xs text-slate-500 leading-relaxed">VIP 맞춤 인솔 및 공공기관 정밀 일정 설계를 총괄합니다.</p>
+                        <p class="text-xs text-slate-500 leading-relaxed">공공기관·학교 연수의 정밀 일정 설계와 디지털 운영을 총괄합니다.</p>
                     </div>
-                    <div class="bg-slate-50 p-10 rounded-[2.5rem] border border-slate-100 group transition-all duration-300 hover:bg-green-50 text-center">
-                        <div class="w-24 h-24 mx-auto rounded-3xl bg-white overflow-hidden mb-8 border-2 border-white shadow-md transform group-hover:-rotate-6 transition">
+                    <div class="bg-white p-10 rounded-[2.5rem] border border-slate-100 group transition-all duration-300 hover:bg-green-50 text-center">
+                        <div class="w-24 h-24 mx-auto rounded-3xl bg-slate-50 overflow-hidden mb-8 border-2 border-white shadow-md transform group-hover:-rotate-6 transition">
                             <img src="https://cdn-icons-png.flaticon.com/512/4042/4042422.png" class="w-full h-full object-cover p-3 opacity-80" alt="Admin" loading="lazy" decoding="async">
                         </div>
                         <span class="bg-green-600 text-white text-[10px] font-black px-3 py-1 rounded-full mb-3 inline-block uppercase">Admin / Finance</span>
@@ -708,185 +571,26 @@
                         <p class="text-xs text-green-600 font-bold mb-6">계약 행정 / 예약 관리 총괄</p>
                         <p class="text-xs text-slate-500 leading-relaxed">S2B, G2B 계약 및 투명한 행정 집행을 담당합니다.</p>
                     </div>
-                    <div class="bg-slate-50 p-10 rounded-[2.5rem] border border-slate-100 group transition-all duration-300 hover:bg-purple-50 text-center">
-                        <div class="w-24 h-24 mx-auto rounded-3xl bg-white overflow-hidden mb-8 border-2 border-white shadow-md transform group-hover:rotate-6 transition">
+                    <div class="bg-white p-10 rounded-[2.5rem] border border-slate-100 group transition-all duration-300 hover:bg-indigo-50 text-center">
+                        <div class="w-24 h-24 mx-auto rounded-3xl bg-slate-50 overflow-hidden mb-8 border-2 border-white shadow-md transform group-hover:rotate-6 transition">
                             <img src="https://cdn-icons-png.flaticon.com/512/4042/4042356.png" class="w-full h-full object-cover p-3 opacity-80" alt="Field" loading="lazy" decoding="async">
                         </div>
-                        <span class="bg-purple-600 text-white text-[10px] font-black px-3 py-1 rounded-full mb-3 inline-block uppercase">Partnership / Field</span>
+                        <span class="bg-indigo-600 text-white text-[10px] font-black px-3 py-1 rounded-full mb-3 inline-block uppercase">Partnership / Field</span>
                         <h3 class="font-black text-2xl text-slate-900 mb-2">조 혁 이사</h3>
-                        <p class="text-xs text-purple-600 font-bold mb-6">대외 협력 / 현장 운영 총괄</p>
+                        <p class="text-xs text-indigo-600 font-bold mb-6">대외 협력 / 현장 운영 총괄</p>
                         <p class="text-xs text-slate-500 leading-relaxed">국내외 로컬 파트너십 구축과 현장 관리를 전담합니다.</p>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Video Curation -->
-        <section id="visuals" class="py-24 px-4 bg-slate-900 text-white overflow-hidden">
-            <div class="max-w-6xl mx-auto text-center mb-16">
-                <span class="text-blue-400 font-bold text-xs tracking-widest uppercase mb-4 block">Destination Inspiration · 참고</span>
-                <h2 class="text-3xl md:text-4xl font-black">관광청이 보증하는 여행 영감</h2>
-                <p class="text-slate-400 mt-4">투어메이커의 기획력과 관광청의 공신력이 만납니다.</p>
-            </div>
-            <div class="max-w-6xl mx-auto grid md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-10">
-                <div class="group">
-                    <div class="video-container shadow-2xl" onclick="loadVideo(this, '7ipKUSzPHt8')" role="button" data-ga="play_video_singapore">
-                        <img src="https://img.youtube.com/vi/7ipKUSzPHt8/hqdefault.jpg" alt="Singapore Thumbnail" class="video-thumbnail" loading="lazy" decoding="async">
-                        <div class="play-btn"><i class="fas fa-play ml-1"></i></div>
-                    </div>
-                    <div class="px-4 mt-6">
-                        <h4 class="font-black text-lg mb-2 text-blue-400">Singapore</h4>
-                        <p class="text-sm text-slate-400 leading-relaxed line-clamp-2">스마트 시티와 데이터 경제의 글로벌 허브. 투어메이커가 제안하는 기술 연수의 표본입니다.</p>
-                    </div>
-                </div>
-                <div class="group">
-                    <div class="video-container shadow-2xl" onclick="loadVideo(this, '13dzs-9geyo')" role="button" data-ga="play_video_macau">
-                        <img src="https://img.youtube.com/vi/13dzs-9geyo/hqdefault.jpg" alt="Macau Thumbnail" class="video-thumbnail" loading="lazy" decoding="async">
-                        <div class="play-btn"><i class="fas fa-play ml-1"></i></div>
-                    </div>
-                    <div class="px-4 mt-6">
-                        <h4 class="font-black text-lg mb-2 text-yellow-500">Macao</h4>
-                        <p class="text-sm text-slate-400 leading-relaxed line-clamp-2">복합 리조트 산업의 정수. 강원랜드 협력사 및 지자체 시찰을 위한 최적의 장소입니다.</p>
-                    </div>
-                </div>
-                <div class="group">
-                    <div class="video-container shadow-2xl" onclick="loadVideo(this, 'Ly6Botr2638')" role="button" data-ga="play_video_shanghai">
-                        <img src="https://img.youtube.com/vi/Ly6Botr2638/hqdefault.jpg" alt="Shanghai Thumbnail" class="video-thumbnail" loading="lazy" decoding="async">
-                        <div class="play-btn"><i class="fas fa-play ml-1"></i></div>
-                    </div>
-                    <div class="px-4 mt-6">
-                        <h4 class="font-black text-lg mb-2 text-red-400">Shanghai</h4>
-                        <p class="text-sm text-slate-400 leading-relaxed line-clamp-2">아시아의 경제 중심지. 첨단 AI 기술과 과거의 유산이 공존하는 매력적인 연수지입니다.</p>
-                    </div>
-                </div>
-                <div class="group">
-                    <div class="video-container shadow-2xl" onclick="loadVideo(this, 'gBLWtXkXHoo')" role="button" data-ga="play_video_hangzhou">
-                        <img src="https://img.youtube.com/vi/gBLWtXkXHoo/hqdefault.jpg" alt="Hangzhou Thumbnail" class="video-thumbnail" loading="lazy" decoding="async">
-                        <div class="play-btn"><i class="fas fa-play ml-1"></i></div>
-                    </div>
-                    <div class="px-4 mt-6">
-                        <h4 class="font-black text-lg mb-2 text-teal-400">Hangzhou</h4>
-                        <p class="text-sm text-slate-400 leading-relaxed line-clamp-2">알리바바의 본고장. 눈부신 자연경관 속에서 피어나는 혁신적인 트래블 테크를 경험하세요.</p>
-                    </div>
-                </div>
-                <div class="group">
-                    <div class="video-container shadow-2xl" onclick="loadVideo(this, 'X2iPm7GITyM')" role="button" data-ga="play_video_taiwan">
-                        <img src="https://img.youtube.com/vi/X2iPm7GITyM/hqdefault.jpg" alt="Taiwan Thumbnail" class="video-thumbnail" loading="lazy" decoding="async">
-                        <div class="play-btn"><i class="fas fa-play ml-1"></i></div>
-                    </div>
-                    <div class="px-4 mt-6">
-                        <h4 class="font-black text-lg mb-2 text-emerald-400">Taiwan</h4>
-                        <p class="text-sm text-slate-400 leading-relaxed line-clamp-2">미식과 감성의 힐링 여행. VIP 가족 여행과 프라이빗 투어의 만족도가 가장 높은 목적지입니다.</p>
-                    </div>
-                </div>
-                <div class="group">
-                    <div class="video-container shadow-2xl" onclick="loadVideo(this, 'Xg2aoWcLiFU')" role="button" data-ga="play_video_osaka">
-                        <img src="https://img.youtube.com/vi/Xg2aoWcLiFU/hqdefault.jpg" alt="Osaka Thumbnail" class="video-thumbnail" loading="lazy" decoding="async">
-                        <div class="play-btn"><i class="fas fa-play ml-1"></i></div>
-                    </div>
-                    <div class="px-4 mt-6">
-                        <h4 class="font-black text-lg mb-2 text-purple-400">Osaka</h4>
-                        <p class="text-sm text-slate-400 leading-relaxed line-clamp-2">전통 문화와 현대적 인프라의 조화. 짧은 비행 시간으로 최고의 효율을 내는 핵심 연수 목적지입니다.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- VIP & Family -->
-        <section id="specialty" class="py-24 px-4 bg-white">
-            <div class="max-w-6xl mx-auto">
-                <div class="flex flex-col md:flex-row items-center gap-16 mb-24">
-                    <div class="md:w-1/2">
-                        <span class="text-blue-600 font-bold text-xs tracking-widest uppercase mb-4 block">Premium VIP Service · 선택 서비스</span>
-                        <h2 class="text-3xl md:text-4xl font-black text-slate-900 mb-6 leading-tight">
-                            "가족과 같은 마음으로,<br>
-                            <span class="text-blue-600">VIP 맞춤형 인솔</span>을 약속합니다"
-                        </h2>
-                        <p class="text-slate-600 mb-6 leading-relaxed text-lg">
-                            투어메이커의 VIP 서비스는 정해진 일정이 없습니다. 항공부터 호텔, 현지 로컬 맛집 투어까지 <strong>고객의 의사를 100% 반영</strong>하여 설계합니다.<br><br>
-                            현지 가이드에 의존하지 않고 대표가 직접 기획하고 인솔하는 완벽한 프라이빗 여정을 경험해 보세요.
-                        </p>
-                        
-                        <a href="#demo" class="inline-flex items-center gap-4 bg-slate-50 hover:bg-blue-50 text-blue-800 px-6 py-4 rounded-2xl text-sm transition border border-slate-200 shadow-sm mb-8 group" data-ga="click_vip_to_demo">
-                            <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center shadow-sm border border-slate-100 group-hover:scale-110 transition">
-                                <i class="fas fa-mobile-screen-button text-blue-600"></i>
-                            </div>
-                            <div class="text-left">
-                                <span class="block text-[10px] text-slate-400 font-black tracking-widest uppercase mb-0.5">Public Sample Only</span>
-                                <strong class="block text-sm">공개 샘플 가이드북 체험하기</strong>
-                            </div>
-                            <i class="fas fa-chevron-right ml-2 text-blue-400 group-hover:translate-x-1 transition"></i>
-                        </a>
-
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                            <div class="p-4 bg-blue-50 rounded-2xl border border-blue-100 flex items-center gap-3 shadow-sm">
-                                <i class="fas fa-crown text-blue-600"></i>
-                                <span class="text-sm font-bold text-slate-800">대표 직접 인솔 서비스</span>
-                            </div>
-                            <div class="p-4 bg-blue-50 rounded-2xl border border-blue-100 flex items-center gap-3 shadow-sm">
-                                <i class="fas fa-utensils text-blue-600"></i>
-                                <span class="text-sm font-bold text-slate-800">로컬 맛집·데이투어 1:1 매칭</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="md:w-1/2">
-                        <div class="relative">
-                            <div class="absolute -top-6 -left-6 w-32 h-32 bg-blue-100 rounded-full mix-blend-multiply opacity-70 animate-pulse"></div>
-                            <img src="https://images.unsplash.com/photo-1533105079780-92b9be482077?q=80&w=1974&auto=format&fit=crop" class="rounded-[2.5rem] shadow-2xl relative z-10 border-8 border-white" alt="VIP Experience" loading="lazy" decoding="async">
-                        </div>
-                    </div>
-                </div>
-
-                <div class="relative border-t border-slate-100 pt-20">
-                    <div class="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-white px-6 text-slate-400 font-bold text-sm tracking-widest uppercase">
-                        For Private Groups
-                    </div>
-                    <div class="text-center mb-12">
-                        <h3 class="text-2xl md:text-3xl font-black text-slate-900 mb-3">공공의 기준을 <span class="text-blue-600">개인의 여행</span>에도 적용합니다</h3>
-                        <p class="text-slate-500">학교와 관공서가 믿고 맡기는 기획력으로, 가족여행과 친목모임도 안전하고 특별하게 준비하세요.</p>
-                    </div>
-                    <div class="grid md:grid-cols-3 gap-8">
-                        <div class="bg-white rounded-3xl p-8 border border-slate-100 shadow-lg hover:shadow-xl transition group">
-                            <div class="w-14 h-14 bg-yellow-100 rounded-2xl flex items-center justify-center text-yellow-600 text-2xl mb-6 group-hover:scale-110 transition">
-                                <i class="fas fa-users"></i>
-                            </div>
-                            <h4 class="text-xl font-bold text-slate-900 mb-3">가족 & 효도 여행</h4>
-                            <p class="text-sm text-slate-500 leading-relaxed mb-4">
-                                부모님을 위한 편안한 동선과 아이들을 위한 체험 학습. 다른 일행 눈치 볼 필요 없는 <strong>단독 차량 투어</strong>를 설계해 드립니다.
-                            </p>
-                            <span class="inline-block bg-yellow-50 text-yellow-700 text-xs font-bold px-3 py-1 rounded-full">#제주 #해외휴양 #단독행사</span>
-                        </div>
-                        <div class="bg-white rounded-3xl p-8 border border-slate-100 shadow-lg hover:shadow-xl transition group">
-                            <div class="w-14 h-14 bg-green-100 rounded-2xl flex items-center justify-center text-green-600 text-2xl mb-6 group-hover:scale-110 transition">
-                                <i class="fas fa-hiking"></i>
-                            </div>
-                            <h4 class="text-xl font-bold text-slate-900 mb-3">친목회 & 동호회</h4>
-                            <p class="text-sm text-slate-500 leading-relaxed mb-4">
-                                <strong>트레킹, 미식 투어, 로컬 체험</strong> 등 모임의 성격에 딱 맞춘 테마 여행. 총무님의 정산 고민을 덜어드리는 투명한 견적과 예약 대행을 약속합니다.
-                            </p>
-                            <span class="inline-block bg-green-50 text-green-700 text-xs font-bold px-3 py-1 rounded-full">#트레킹 #동창회 #맞춤견적</span>
-                        </div>
-                        <div class="bg-white rounded-3xl p-8 border border-slate-100 shadow-lg hover:shadow-xl transition group">
-                            <div class="w-14 h-14 bg-blue-100 rounded-2xl flex items-center justify-center text-blue-600 text-2xl mb-6 group-hover:scale-110 transition">
-                                <i class="fas fa-plane-departure"></i>
-                            </div>
-                            <h4 class="text-xl font-bold text-slate-900 mb-3">제주도 & 국내 패키지</h4>
-                            <p class="text-sm text-slate-500 leading-relaxed mb-4">
-                                렌터카 운전이 부담스러울 땐? 기사님이 포함된 <strong>미니버스/쏠라티 투어</strong>가 정답입니다. 현지 맛집과 숨은 명소를 엮어 알차게 다녀오세요.
-                            </p>
-                            <span class="inline-block bg-blue-50 text-blue-700 text-xs font-bold px-3 py-1 rounded-full">#기사포함 #노쇼핑 #안전제일</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- FAQ -->
+        <!-- 10. FAQ (공공·기관만) -->
         <section id="faq" class="py-24 px-4 bg-white border-t border-slate-50">
             <div class="max-w-4xl mx-auto">
                 <div class="text-center mb-12">
                     <span class="text-blue-600 font-bold text-xs tracking-widest uppercase">FAQ</span>
                     <h2 class="text-3xl font-black text-slate-900 mt-4">자주 묻는 질문</h2>
+                    <p class="text-slate-500 text-sm mt-3">학교·관공서·기관 담당자 문의 기준으로 정리했습니다.</p>
                 </div>
                 <div class="space-y-4">
                     <div class="border border-slate-200 rounded-2xl overflow-hidden bg-white shadow-sm">
@@ -895,35 +599,25 @@
                             학교장터(S2B), 나라장터(G2B) 계약이 가능한가요? <i class="fas fa-chevron-down arrow transition-transform"></i>
                         </label>
                         <div class="faq-content px-6 text-slate-500 text-sm leading-relaxed">
-                            <div class="pb-6 border-t border-slate-100 pt-4">네, 정식 등록 업체입니다. 공공기관 및 학교 행정 절차에 특화된 정산 서류 일체를 완벽히 제공하며, 수의계약 및 경쟁 입찰 모두 신속하게 대응합니다.</div>
+                            <div class="pb-6 border-t border-slate-100 pt-4">네, 정식 등록 업체입니다. 공공기관 및 학교 행정 절차에 특화된 정산 서류 일체를 제공하며, 수의계약 및 경쟁 입찰 모두 신속하게 대응합니다.</div>
                         </div>
                     </div>
                     <div class="border border-slate-200 rounded-2xl overflow-hidden bg-white shadow-sm">
                         <input type="checkbox" id="q2" class="hidden faq-input">
                         <label for="q2" class="flex justify-between items-center p-6 cursor-pointer hover:bg-slate-50 transition font-bold text-sm" data-ga="click_faq_q2">
-                            VIP 고객을 위한 맞춤형 인솔 서비스도 제공하나요? <i class="fas fa-chevron-down arrow transition-transform"></i>
+                            스마트 가이드북이 무엇인가요? <i class="fas fa-chevron-down arrow transition-transform"></i>
                         </label>
                         <div class="faq-content px-6 text-slate-500 text-sm leading-relaxed">
-                            <div class="pb-6 border-t border-slate-100 pt-4">네, 가능합니다. 지난 10월 대만 행사처럼 항공, 호텔은 물론 현지 로컬 맛집 투어까지 고객의 의사를 100% 반영합니다. 현지 가이드에 의존하지 않고 대표가 직접 인솔하여 자유로운 데이투어와 프라이빗한 여정을 보장해 드립니다.</div>
+                            <div class="pb-6 border-t border-slate-100 pt-4">학생·학부모·인솔교사가 모바일로 일정·항공·호텔·입국 안내·비상연락망을 확인하는 <strong>전용 웹 페이지</strong>입니다. 종이 안내문 대신 URL 하나로 공유합니다.</div>
                         </div>
                     </div>
                     <div class="border border-slate-200 rounded-2xl overflow-hidden bg-white shadow-sm">
                         <input type="checkbox" id="q3" class="hidden faq-input">
                         <label for="q3" class="flex justify-between items-center p-6 cursor-pointer hover:bg-slate-50 transition font-bold text-sm" data-ga="click_faq_q3">
-                            개인/가족 소규모 단체 예약도 가능한가요? <i class="fas fa-chevron-down arrow transition-transform"></i>
+                            정산 서류는 어느 범위까지 준비되나요? <i class="fas fa-chevron-down arrow transition-transform"></i>
                         </label>
                         <div class="faq-content px-6 text-slate-500 text-sm leading-relaxed">
-                            <div class="pb-6 border-t border-slate-100 pt-4">네, 투어메이커는 기관 연수뿐만 아니라 가족 여행, 동호회 투어 등 소규모 맞춤 여행도 전문으로 진행합니다. 고객님이 원하시는 테마에 맞춰 1:1 일정을 설계해 드립니다.</div>
-                        </div>
-                    </div>
-
-                    <div class="border border-slate-200 rounded-2xl overflow-hidden bg-white shadow-sm">
-                        <input type="checkbox" id="q5" class="hidden faq-input">
-                        <label for="q5" class="flex justify-between items-center p-6 cursor-pointer hover:bg-slate-50 transition font-bold text-sm" data-ga="click_faq_q5">
-                            스마트 가이드북이 무엇인가요? <i class="fas fa-chevron-down arrow transition-transform"></i>
-                        </label>
-                        <div class="faq-content px-6 text-slate-500 text-sm leading-relaxed">
-                            <div class="pb-6 border-t border-slate-100 pt-4">학생·학부모·인솔교사가 모바일로 일정·항공·호텔·입국 안내·비상연락망을 확인하는 <strong>전용 웹 페이지</strong>입니다. 종이 안내문 대신 URL 하나로 공유합니다. 행정·정산 서류는 계약 단계(선금·착수·완료·최종)에 맞춰 순차 제공하며, S2B·G2B 제출 형식에 맞게 지원합니다.</div>
+                            <div class="pb-6 border-t border-slate-100 pt-4">선금·착수·완료·최종 등 계약 단계에 맞춰 공문·견적·계약·정산·증빙을 순차 제공합니다. 항공·현지·국내 별첨을 학교·기관 제출 형식으로 통합하며, S2B·G2B 제출에도 맞춰 지원합니다.</div>
                         </div>
                     </div>
                     <div class="border border-slate-200 rounded-2xl overflow-hidden bg-white shadow-sm">
@@ -932,22 +626,26 @@
                             견적/제안 요청은 어떻게 하나요? <i class="fas fa-chevron-down arrow transition-transform"></i>
                         </label>
                         <div class="faq-content px-6 text-slate-500 text-sm leading-relaxed">
-                            <div class="pb-6 border-t border-slate-100 pt-4">하단의 안내된 전담 데스크 직통 전화나 공식 이메일(jmlojm@nate.com / siriusjh85@naver.com)로 목적, 인원, 예산, 필수 방문지 등을 남겨주시면 빠르게 초안과 견적을 안내해 드립니다.</div>
+                            <div class="pb-6 border-t border-slate-100 pt-4">하단 문의의 전담 데스크 직통 전화나 공식 이메일(jmlojm@nate.com / siriusjh85@naver.com)로 목적, 희망 일정, 필수 방문지 등을 남겨주시면 초안과 견적을 안내해 드립니다.</div>
                         </div>
                     </div>
                 </div>
+                <p class="text-center text-sm text-slate-500 mt-8">
+                    가족·친목·VIP 맞춤 여행은
+                    <a href="./vip.html" class="text-blue-600 font-bold underline underline-offset-2" data-ga="click_faq_vip_link">별도 안내 페이지</a>에서 확인하세요.
+                </p>
             </div>
         </section>
 
-        <!-- ✅ Contact Section -->
+        <!-- 11. 문의 -->
         <section id="contact" class="py-24 px-4 bg-slate-50">
             <div class="max-w-4xl mx-auto text-center">
                 <div class="bg-blue-700 rounded-[3rem] p-10 md:p-16 text-white shadow-2xl flex flex-col items-center relative overflow-hidden">
                     <div class="absolute -top-24 -left-24 w-64 h-64 bg-white/10 rounded-full blur-3xl"></div>
-                    
+
                     <h2 class="text-3xl md:text-4xl font-black mb-4 relative z-10 text-white">성공적인 일정을 위한 첫걸음</h2>
-                    <p class="text-blue-200 mb-10 relative z-10 font-medium text-sm md:text-base">학교·관공서·단체 여행 문의를 빠르고 정확하게 안내해 드립니다.</p>
-                    
+                    <p class="text-blue-200 mb-10 relative z-10 font-medium text-sm md:text-base">학교·관공서 연수 문의를 빠르고 정확하게 안내해 드립니다.</p>
+
                     <div class="inline-flex flex-col md:flex-row items-center gap-8 md:gap-12 bg-white/10 p-8 rounded-3xl border border-white/20 backdrop-blur-md relative z-10 w-full md:w-auto">
                         <div class="flex items-center gap-5 text-left w-full md:w-auto">
                             <div class="w-14 h-14 bg-blue-600/50 rounded-2xl flex items-center justify-center text-white text-2xl border border-white/10 shadow-inner">
@@ -958,9 +656,9 @@
                                 <a href="tel:0335622551" class="text-2xl md:text-3xl font-black text-white hover:text-blue-100 transition tracking_call" data-ga="cta_contact_call">033-562-2551</a>
                             </div>
                         </div>
-                        
+
                         <div class="w-full h-px md:w-px md:h-16 bg-white/20"></div>
-                        
+
                         <div class="flex items-center gap-5 text-left w-full md:w-auto">
                             <div class="w-14 h-14 bg-blue-600/50 rounded-2xl flex items-center justify-center text-white text-2xl border border-white/10 shadow-inner shrink-0">
                                 <i class="fas fa-envelope-open-text"></i>
@@ -979,14 +677,92 @@
             </div>
         </section>
 
-        <!-- ✅ Footer -->
+        <!-- B2B 하단 짧은 블록 + 샘플 3건 -->
+        <section id="guidebook-biz" class="py-16 px-4 bg-white border-t border-slate-100">
+            <div class="max-w-6xl mx-auto">
+                <div class="rounded-[2rem] border border-slate-200 bg-slate-50 p-6 md:p-10">
+                    <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-6 mb-8">
+                        <div class="max-w-2xl">
+                            <p class="text-[11px] font-bold text-slate-500 tracking-widest uppercase mb-2">For Travel Agencies · Planners</p>
+                            <h2 class="text-2xl md:text-3xl font-black text-slate-900 leading-tight">여행사·기획사 스마트 가이드북 제작</h2>
+                            <p class="text-slate-500 mt-3 text-sm md:text-base leading-relaxed">
+                                자체 상품·단체 일정에 얹는 스마트 가이드북 제작·납품·라이선스를 상담합니다. 전담: 조혁 이사.
+                            </p>
+                        </div>
+                        <div class="flex flex-col sm:flex-row gap-3 shrink-0">
+                            <a href="https://pf.kakao.com/_fxjxiQn/chat" target="_blank" rel="noopener"
+                               class="inline-flex items-center justify-center gap-2 rounded-xl bg-yellow-400 hover:bg-yellow-500 text-slate-900 font-black px-5 py-3 text-sm transition"
+                               data-ga="cta_guidebook_biz_kakao">
+                                <i class="fas fa-comment"></i> 카카오톡 상담
+                            </a>
+                            <a href="#" id="guidebook-biz-sms"
+                               class="inline-flex items-center justify-center gap-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-black px-5 py-3 text-sm transition"
+                               data-ga="cta_guidebook_biz_sms">
+                                <i class="fas fa-sms"></i> 문자 문의
+                            </a>
+                            <a href="tel:01042494026"
+                               class="inline-flex items-center justify-center gap-2 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-black px-5 py-3 text-sm transition"
+                               data-ga="cta_guidebook_biz_call">
+                                <i class="fas fa-phone-alt"></i> 010-4249-4026
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="bg-rose-50 border border-rose-200 rounded-2xl p-4 md:p-5 mb-8">
+                        <p class="text-rose-900 font-bold text-xs md:text-sm flex items-start gap-2 leading-relaxed">
+                            <i class="fas fa-ban mt-0.5 shrink-0"></i>
+                            <span>스마트 가이드북의 UI·구조·기능·표현을 무단 복제·유사 구현·상업적 도용하는 행위를 금지합니다. 등록 저작물(C-2026-059022) 침해 시 민·형사상 조치가 가능합니다.
+                            <a href="#copyright" class="underline underline-offset-2 font-black" data-ga="click_biz_to_copyright">등록증 확인 →</a></span>
+                        </p>
+                    </div>
+
+                    <div class="mb-4">
+                        <h3 class="font-black text-slate-900 text-lg mb-1">공개 체험 샘플 3건</h3>
+                        <p class="text-xs text-slate-500">실제 수행 가이드북 전체는 상담·계약 고객에게만 안내합니다.</p>
+                    </div>
+                    <div class="grid md:grid-cols-3 gap-4">
+                        <a href="https://indadady.github.io/260908_Jeju/" target="_blank" rel="noopener" class="block bg-white rounded-2xl border border-slate-200 overflow-hidden hover:border-cyan-300 hover:shadow-md transition" data-ga="click_demo_hwangji_jeju">
+                            <img src="https://images.unsplash.com/photo-1559827260-dc66d52bef19?q=80&w=800&auto=format&fit=crop" class="w-full h-36 object-cover" alt="제주 문화탐방 샘플" loading="lazy">
+                            <div class="p-4">
+                                <span class="text-[10px] font-black text-cyan-600 bg-cyan-50 px-2 py-1 rounded-md mb-2 inline-block">학교 제주문화탐방</span>
+                                <h4 class="font-black text-slate-900 text-sm mb-3 leading-snug">황지정보산업고 제주 3박 4일</h4>
+                                <span class="inline-flex items-center gap-1.5 text-xs font-bold text-blue-700">체험하기 <i class="fas fa-arrow-right text-[10px]"></i></span>
+                            </div>
+                        </a>
+                        <a href="https://indadady.github.io/260908_Osaka/" target="_blank" rel="noopener" class="block bg-white rounded-2xl border border-slate-200 overflow-hidden hover:border-blue-300 hover:shadow-md transition" data-ga="click_demo_gohan_osaka">
+                            <img src="https://images.unsplash.com/photo-1590559899731-a382839e5549?q=80&w=800&auto=format&fit=crop" class="w-full h-36 object-cover" alt="오사카 문화탐방 샘플" loading="lazy">
+                            <div class="p-4">
+                                <span class="text-[10px] font-black text-blue-600 bg-blue-50 px-2 py-1 rounded-md mb-2 inline-block">학교 해외문화탐방</span>
+                                <h4 class="font-black text-slate-900 text-sm mb-3 leading-snug">고한중학교 오사카·교토·USJ</h4>
+                                <span class="inline-flex items-center gap-1.5 text-xs font-bold text-blue-700">체험하기 <i class="fas fa-arrow-right text-[10px]"></i></span>
+                            </div>
+                        </a>
+                        <a href="https://indadady.github.io/260903_Taebaek/" target="_blank" rel="noopener" class="block bg-white rounded-2xl border border-slate-200 overflow-hidden hover:border-emerald-300 hover:shadow-md transition" data-ga="click_demo_taebaek">
+                            <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?q=80&w=800&auto=format&fit=crop" class="w-full h-36 object-cover" alt="태백해설사 교육 샘플" loading="lazy">
+                            <div class="p-4">
+                                <span class="text-[10px] font-black text-emerald-700 bg-emerald-50 px-2 py-1 rounded-md mb-2 inline-block">공공·지질공원 교육</span>
+                                <h4 class="font-black text-slate-900 text-sm mb-3 leading-snug">태백해설사 1박 2일 심화교육</h4>
+                                <span class="inline-flex items-center gap-1.5 text-xs font-bold text-blue-700">체험하기 <i class="fas fa-arrow-right text-[10px]"></i></span>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
         <footer class="bg-slate-900 text-white py-16 px-4">
             <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-start gap-12 opacity-90">
                 <div>
-                    <div class="relative inline-block mb-8 group">
+                    <div class="relative inline-block mb-6 group">
                         <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[140%] h-[140%] bg-white/15 blur-2xl rounded-full pointer-events-none transition-all duration-500 group-hover:bg-white/25 group-hover:blur-3xl"></div>
                         <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgHfgIX70O5k6Anuo0UgALIdaG9jSga9auHu3uyz0uEirylGPAJnjN_qQbvEGMUvPqUQf_g9FMNUHRxlDcUBf4vZ3Mpy4TnA9WxbmzWYK11gt2zuy_Irl4wctNFjcjLyPo0GPXV792o_J7L9guRMuDfeC1gy7USwywjYbECZgzcsHybuGRRAXAnO1eNmP8/s320/logo.png" loading="lazy" decoding="async" alt="투어메이커 로고" class="relative z-10 h-8 md:h-10 object-contain drop-shadow-[0_0_15px_rgba(255,255,255,0.2)]">
                     </div>
+                    <p class="text-xs text-slate-400 leading-relaxed max-w-sm">
+                        <a href="./vip.html" class="underline underline-offset-2 hover:text-white" data-ga="click_footer_vip">가족·친목·VIP 맞춤 여행</a>
+                        <span class="mx-2 text-slate-600">·</span>
+                        <a href="#guidebook-biz" class="underline underline-offset-2 hover:text-white" data-ga="click_footer_biz">여행사·기획사 가이드북 제작</a>
+                    </p>
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-12 text-[11px] font-medium leading-loose opacity-70">
                     <ul class="space-y-1">
@@ -1018,10 +794,9 @@
             ✅ 고급 GA4 트래킹 자동화 (Funnel Analysis)
         ========================= */
         (function(){
-            // 1. 클릭 이벤트 트래킹 세분화
             function trackClick(eventName){
-                try { 
-                    gtag('event', eventName, { 'event_category': 'engagement' }); 
+                try {
+                    gtag('event', eventName, { 'event_category': 'engagement' });
                     console.log('GA4 Click Tracked:', eventName);
                 } catch(e) {}
             }
@@ -1032,19 +807,18 @@
                 });
             });
 
-            // 2. 스크롤 깊이 트래킹 (50%, 90% 도달 시)
             let scrolled50 = false;
             let scrolled90 = false;
-            
+
             window.addEventListener('scroll', () => {
                 let scrollPercent = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
-                
+
                 if (scrollPercent >= 50 && !scrolled50) {
                     try { gtag('event', 'scroll_depth_50', { 'event_category': 'engagement', 'event_label': 'Reached 50%' }); } catch(e){}
                     console.log('GA4 Scroll Tracked: 50%');
                     scrolled50 = true;
                 }
-                
+
                 if (scrollPercent >= 90 && !scrolled90) {
                     try { gtag('event', 'scroll_depth_90', { 'event_category': 'engagement', 'event_label': 'Reached 90%' }); } catch(e){}
                     console.log('GA4 Scroll Tracked: 90% (Bottom)');
@@ -1127,10 +901,7 @@
         })();
 
         /* =========================
-            ✅ Portfolio: 2026.11 기준 종료된 투어메이커 계약
-            · 2026년: 스마트 가이드북 제작·수행·현지 핸드링 완료 건
-            · 타사 주관이라도 가이드북 제작·현지 핸드링이면 역할 명시 후 반영
-            · 2024–2025: 기존 수행 실적 유지
+            ✅ Portfolio
         ========================= */
         let portfolioData = [
             { category: 'global', date: '2026.11', title: '유럽(스페인·포르투갈) 스마트 가이드북', desc: '우리들여행 주관 유럽 연수 · 스마트 가이드북 제작' },
@@ -1207,7 +978,7 @@
                         <h4 class="font-black text-slate-900 text-sm md:text-base mb-2 leading-tight">${item.title}</h4>
                         <p class="text-xs text-slate-500 leading-relaxed mb-4">${item.desc}</p>
                     </div>
-                    <span class="inline-flex items-center gap-1 text-[11px] font-bold text-slate-400 mt-2"><i class="fas fa-lock"></i> 가이드북 비공개 · 샘플은 상단 데모</span>
+                    <span class="inline-flex items-center gap-1 text-[11px] font-bold text-slate-400 mt-2"><i class="fas fa-lock"></i> 가이드북 비공개 · 샘플은 하단 체험</span>
                 </div>
             `).join('');
 
@@ -1230,6 +1001,7 @@
         ].map(f => `<button onclick="filterPortfolio('${f.id}')" data-filter="${f.id}" data-ga="click_filter_${f.id}" class="filter-btn px-6 py-2 rounded-full text-[12px] font-black transition ${f.id === 'all' ? 'bg-blue-600 text-white shadow-lg' : 'bg-white text-slate-500 border border-slate-200 hover:bg-slate-50'}">${f.label}</button>`).join('');
 
         renderPortfolio();
+
     </script>
 </body>
 </html>
