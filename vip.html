@@ -72,13 +72,39 @@
             backdrop-filter: blur(6px);
             transition: background .2s ease, border-color .2s ease;
         }
-        .hero-nav:hover { background: rgba(15,23,42,.55); border-color: rgba(255,255,255,.55); }
-        .hero-nav.prev { left: 12px; }
-        .hero-nav.next { right: 12px; }
+        .hero-nav:hover, .hero-nav:focus-visible { background: rgba(15,23,42,.55); border-color: rgba(255,255,255,.55); }
+        .hero-nav.prev { left: 10px; }
+        .hero-nav.next { right: 10px; }
+        .hero-dots {
+            position: absolute; left: 0; right: 0; bottom: 18px;
+            z-index: 4;
+            display: flex; justify-content: center; gap: 8px;
+            pointer-events: auto;
+        }
+        .hero-dot {
+            width: 8px; height: 8px; border-radius: 999px;
+            border: 0; padding: 0;
+            background: rgba(255,255,255,.4);
+            transition: background .2s ease, transform .2s ease, width .2s ease;
+        }
+        .hero-dot.is-active { background: #fff; width: 22px; }
         @media (min-width: 768px) {
             .hero-nav { width: 48px; height: 48px; }
             .hero-nav.prev { left: 20px; }
             .hero-nav.next { right: 20px; }
+            .hero-dots { bottom: 28px; }
+        }
+        @media (max-width: 767px) {
+            .hero-nav {
+                width: 42px; height: 42px;
+                background: rgba(15,23,42,.5);
+                border-color: rgba(255,255,255,.5);
+            }
+            /* keep arrows clear of sticky CTA / content */
+            .hero-nav.prev { left: 8px; }
+            .hero-nav.next { right: 8px; }
+            /* dots above copy so they stay visible on mobile */
+            .hero-dots { top: 5.25rem; bottom: auto; }
         }
         .fade-up { opacity: 0; transform: translateY(16px); transition: opacity .65s ease, transform .65s ease; }
         .fade-up.in { opacity: 1; transform: none; }
@@ -173,6 +199,7 @@
         <button type="button" class="hero-nav next" id="hero-next" aria-label="다음 사진" data-ga="vip_hero_next">
             <i class="fas fa-chevron-right" aria-hidden="true"></i>
         </button>
+        <div class="hero-dots" id="hero-dots" role="tablist" aria-label="히어로 사진"></div>
 
         <div class="hero-content max-w-5xl mx-auto w-full">
             <p class="text-xs md:text-sm font-bold tracking-wide text-cyan-200 mb-4 fade-up">TOURMAKER · 종합여행업</p>
@@ -230,7 +257,7 @@
 
                 <div class="grid md:grid-cols-2 gap-5">
                     <article class="dest-card rounded-[1.5rem] fade-up">
-                        <img src="https://indadady.github.io/260908_Osaka/assets/images/og-thumb.jpg" alt="일본 오사카" class="absolute inset-0 w-full h-full object-cover" loading="lazy" decoding="async">
+                        <img src="./assets/dest-japan.jpg" alt="일본 교토 기요미즈데라" class="absolute inset-0 w-full h-full object-cover" loading="lazy" decoding="async" width="1920" height="1181">
                         <div class="veil absolute inset-0"></div>
                         <div class="relative z-10 h-full flex flex-col justify-end p-6 md:p-7 text-white">
                             <h3 class="text-2xl font-black mb-3">일본</h3>
@@ -246,7 +273,7 @@
                     </article>
 
                     <article class="dest-card rounded-[1.5rem] fade-up">
-                        <img src="./assets/hero-shanghai.jpg" alt="중국 상하이" class="absolute inset-0 w-full h-full object-cover" loading="lazy" decoding="async">
+                        <img src="./assets/dest-china.jpg" alt="중국 마카오 성 바울 성당 유적" class="absolute inset-0 w-full h-full object-cover" loading="lazy" decoding="async" width="1920" height="1440">
                         <div class="veil absolute inset-0"></div>
                         <div class="relative z-10 h-full flex flex-col justify-end p-6 md:p-7 text-white">
                             <h3 class="text-2xl font-black mb-3">중국</h3>
@@ -262,7 +289,7 @@
                     </article>
 
                     <article class="dest-card rounded-[1.5rem] fade-up">
-                        <img src="https://indadady.github.io/261113_Danang/assets/images/og-thumb.jpg" alt="동남아 다낭" class="absolute inset-0 w-full h-full object-cover" loading="lazy" decoding="async">
+                        <img src="./assets/dest-sea.jpg" alt="동남아 다낭 미케 비치" class="absolute inset-0 w-full h-full object-cover" loading="lazy" decoding="async" width="1920" height="1440">
                         <div class="veil absolute inset-0"></div>
                         <div class="relative z-10 h-full flex flex-col justify-end p-6 md:p-7 text-white">
                             <h3 class="text-2xl font-black mb-3">동남아</h3>
@@ -278,7 +305,7 @@
                     </article>
 
                     <article class="dest-card rounded-[1.5rem] fade-up">
-                        <img src="https://indadady.github.io/260908_Jeju/assets/images/og-thumb.jpg?v=20260907" alt="제주" class="absolute inset-0 w-full h-full object-cover" loading="lazy" decoding="async">
+                        <img src="./assets/dest-jeju.jpg" alt="제주 에코랜드 숲" class="absolute inset-0 w-full h-full object-cover" loading="lazy" decoding="async" width="1920" height="1082">
                         <div class="veil absolute inset-0"></div>
                         <div class="relative z-10 h-full flex flex-col justify-end p-6 md:p-7 text-white">
                             <h3 class="text-2xl font-black mb-3">제주</h3>
@@ -489,12 +516,18 @@
             if (box) box.classList.remove('hidden');
         }
 
-        /* Hero crossfade: Osaka → Shanghai → Da Nang → English → Jeju */
+        /* Hero crossfade: Osaka → Shanghai → Da Nang → English → Jeju (mobile + desktop) */
         (function(){
             const slides = Array.from(document.querySelectorAll('.hero-slide'));
             const prevBtn = document.getElementById('hero-prev');
             const nextBtn = document.getElementById('hero-next');
+            const dotsWrap = document.getElementById('hero-dots');
+            const stage = document.querySelector('.hero-vip');
             if (!slides.length) return;
+
+            const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const isMobile = () => window.matchMedia('(max-width: 767px)').matches;
+            const intervalMs = () => (isMobile() ? 5500 : 8000);
 
             function hydrate(slide){
                 const src = slide.getAttribute('data-src');
@@ -503,15 +536,28 @@
                 slide.removeAttribute('data-src');
             }
 
-            requestAnimationFrame(()=>{
-                slides.slice(1).forEach((slide, i)=>{
-                    setTimeout(()=> hydrate(slide), 400 + i * 350);
-                });
-            });
+            // Eager hydrate so mobile/in-app browsers don't stick on slide 1
+            slides.forEach(hydrate);
 
             let index = 0;
             let timer = null;
-            const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const dots = [];
+
+            if (dotsWrap) {
+                slides.forEach((_, i)=>{
+                    const b = document.createElement('button');
+                    b.type = 'button';
+                    b.className = 'hero-dot' + (i === 0 ? ' is-active' : '');
+                    b.setAttribute('aria-label', (i + 1) + '번째 사진');
+                    b.addEventListener('click', ()=>{ goTo(i); startAuto(); });
+                    dotsWrap.appendChild(b);
+                    dots.push(b);
+                });
+            }
+
+            function syncDots(){
+                dots.forEach((d, i)=> d.classList.toggle('is-active', i === index));
+            }
 
             function goTo(next){
                 const target = (next + slides.length) % slides.length;
@@ -520,12 +566,13 @@
                 slides[index].classList.remove('is-active');
                 slides[target].classList.add('is-active');
                 index = target;
+                syncDots();
             }
 
             function startAuto(){
-                if (reduceMotion || slides.length < 2) return;
+                if (slides.length < 2) return;
                 stopAuto();
-                timer = setInterval(()=> goTo(index + 1), 8000);
+                timer = setInterval(()=> goTo(index + 1), intervalMs());
             }
             function stopAuto(){
                 if (timer) { clearInterval(timer); timer = null; }
@@ -534,11 +581,35 @@
             if (prevBtn) prevBtn.addEventListener('click', ()=>{ goTo(index - 1); startAuto(); });
             if (nextBtn) nextBtn.addEventListener('click', ()=>{ goTo(index + 1); startAuto(); });
 
-            if (reduceMotion) {
-                if (prevBtn) prevBtn.hidden = true;
-                if (nextBtn) nextBtn.hidden = true;
-                return;
+            // Touch swipe (mobile)
+            let touchX = null;
+            let touchY = null;
+            if (stage) {
+                stage.addEventListener('touchstart', (e)=>{
+                    const t = e.changedTouches[0];
+                    touchX = t.clientX; touchY = t.clientY;
+                }, { passive: true });
+                stage.addEventListener('touchend', (e)=>{
+                    if (touchX == null) return;
+                    const t = e.changedTouches[0];
+                    const dx = t.clientX - touchX;
+                    const dy = t.clientY - touchY;
+                    touchX = touchY = null;
+                    if (Math.abs(dx) < 42 || Math.abs(dx) < Math.abs(dy)) return;
+                    if (dx < 0) goTo(index + 1); else goTo(index - 1);
+                    startAuto();
+                }, { passive: true });
             }
+
+            document.addEventListener('visibilitychange', ()=>{
+                if (document.hidden) stopAuto(); else startAuto();
+            });
+
+            // Keep reduced-motion transitions short, but never disable the slider on mobile
+            if (reduceMotion) {
+                slides.forEach(s=>{ s.style.transition = 'none'; });
+            }
+
             startAuto();
         })();
 
