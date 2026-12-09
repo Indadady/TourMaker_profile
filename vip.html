@@ -60,6 +60,26 @@
             pointer-events: none;
         }
         .hero-content { position: relative; z-index: 3; }
+        .hero-nav {
+            position: absolute; top: 50%; transform: translateY(-50%);
+            z-index: 4;
+            width: 44px; height: 44px;
+            border-radius: 999px;
+            border: 1px solid rgba(255,255,255,.35);
+            background: rgba(15,23,42,.35);
+            color: #fff;
+            display: flex; align-items: center; justify-content: center;
+            backdrop-filter: blur(6px);
+            transition: background .2s ease, border-color .2s ease;
+        }
+        .hero-nav:hover { background: rgba(15,23,42,.55); border-color: rgba(255,255,255,.55); }
+        .hero-nav.prev { left: 12px; }
+        .hero-nav.next { right: 12px; }
+        @media (min-width: 768px) {
+            .hero-nav { width: 48px; height: 48px; }
+            .hero-nav.prev { left: 20px; }
+            .hero-nav.next { right: 20px; }
+        }
         .fade-up { opacity: 0; transform: translateY(16px); transition: opacity .65s ease, transform .65s ease; }
         .fade-up.in { opacity: 1; transform: none; }
         @media (prefers-reduced-motion: reduce) {
@@ -114,11 +134,11 @@
                 decoding="async"
             />
             <img
-                class="hero-slide object-left"
-                data-src="./shanghai-lenovo-future-center.jpg"
+                class="hero-slide"
+                data-src="./assets/hero-shanghai.jpg"
                 alt=""
-                width="1200"
-                height="1600"
+                width="1024"
+                height="576"
                 decoding="async"
             />
             <img
@@ -147,6 +167,12 @@
             />
         </div>
         <div class="hero-overlay" aria-hidden="true"></div>
+        <button type="button" class="hero-nav prev" id="hero-prev" aria-label="이전 사진" data-ga="vip_hero_prev">
+            <i class="fas fa-chevron-left" aria-hidden="true"></i>
+        </button>
+        <button type="button" class="hero-nav next" id="hero-next" aria-label="다음 사진" data-ga="vip_hero_next">
+            <i class="fas fa-chevron-right" aria-hidden="true"></i>
+        </button>
 
         <div class="hero-content max-w-5xl mx-auto w-full">
             <p class="text-xs md:text-sm font-bold tracking-wide text-cyan-200 mb-4 fade-up">TOURMAKER · 종합여행업</p>
@@ -163,7 +189,7 @@
                 일정과 견적을 맞춰 드립니다.
             </p>
             <p class="text-sm md:text-base font-bold text-amber-200/95 mb-8 fade-up" style="transition-delay:.18s">
-                15년 인솔 경력 · 투어메이커 대표 이재명이 기획합니다
+                15년 이상 여행업 경력으로 · 투어메이커 대표 이재명이 기획합니다
             </p>
             <div class="flex flex-col sm:flex-row gap-3 fade-up" style="transition-delay:.22s">
                 <a href="#consult" class="bg-white text-slate-900 px-8 py-4 rounded-2xl font-black text-center hover:bg-blue-50 transition" data-ga="vip_cta_form">상담 신청</a>
@@ -209,25 +235,25 @@
                         <div class="relative z-10 h-full flex flex-col justify-end p-6 md:p-7 text-white">
                             <h3 class="text-2xl font-black mb-3">일본</h3>
                             <div class="flex flex-wrap gap-2 mb-3">
-                                <span class="chip">3박 4일</span>
                                 <span class="chip">오사카·교토</span>
-                                <span class="chip">인솔 선택</span>
+                                <span class="chip">여행업 15년 이상</span>
+                                <span class="chip">소규모 맞춤</span>
                             </div>
-                            <p class="text-sm text-slate-200 leading-relaxed mb-2">가족 소규모부터 프라이빗 인솔까지,<br class="sm:hidden">짧은 일정도 동선을 맞춰 드립니다.</p>
+                            <p class="text-sm text-slate-200 leading-relaxed mb-2">15년 이상 여행업 경력으로,<br class="sm:hidden">짧은 일정도 동선을 맞춰 드립니다.</p>
                             <p class="text-[11px] text-slate-300 mb-4">항공·시즌에 따라 변동 — 상담 시 확정</p>
                             <a href="#consult" class="text-sm font-black text-amber-300" data-ga="vip_dest_japan">상담 신청 →</a>
                         </div>
                     </article>
 
                     <article class="dest-card rounded-[1.5rem] fade-up">
-                        <img src="./shanghai-lenovo-future-center.jpg" alt="중국 상하이" class="absolute inset-0 w-full h-full object-cover object-left" loading="lazy" decoding="async">
+                        <img src="./assets/hero-shanghai.jpg" alt="중국 상하이" class="absolute inset-0 w-full h-full object-cover" loading="lazy" decoding="async">
                         <div class="veil absolute inset-0"></div>
                         <div class="relative z-10 h-full flex flex-col justify-end p-6 md:p-7 text-white">
                             <h3 class="text-2xl font-black mb-3">중국</h3>
                             <div class="flex flex-wrap gap-2 mb-3">
-                                <span class="chip">3~5일</span>
                                 <span class="chip">상하이·항주·마카오</span>
                                 <span class="chip">도시 조합</span>
+                                <span class="chip">미식·탐방</span>
                             </div>
                             <p class="text-sm text-slate-200 leading-relaxed mb-2">도시 탐방·미식·휴양 비중을<br class="sm:hidden">목적에 맞게 묶습니다.</p>
                             <p class="text-[11px] text-slate-300 mb-4">항공·시즌에 따라 변동 — 상담 시 확정</p>
@@ -241,9 +267,9 @@
                         <div class="relative z-10 h-full flex flex-col justify-end p-6 md:p-7 text-white">
                             <h3 class="text-2xl font-black mb-3">동남아</h3>
                             <div class="flex flex-wrap gap-2 mb-3">
-                                <span class="chip">3~5일</span>
                                 <span class="chip">베트남·태국·싱가포르 등</span>
                                 <span class="chip">휴양·가족</span>
+                                <span class="chip">항공 맞춤</span>
                             </div>
                             <p class="text-sm text-slate-200 leading-relaxed mb-2">휴양과 도심의 비중을 맞춰<br class="sm:hidden">가족·친목 일정으로 설계합니다.</p>
                             <p class="text-[11px] text-slate-300 mb-4">항공·시즌에 따라 변동 — 상담 시 확정</p>
@@ -257,9 +283,9 @@
                         <div class="relative z-10 h-full flex flex-col justify-end p-6 md:p-7 text-white">
                             <h3 class="text-2xl font-black mb-3">제주</h3>
                             <div class="flex flex-wrap gap-2 mb-3">
-                                <span class="chip">3박 4일</span>
                                 <span class="chip">차량·기사 포함</span>
-                                <span class="chip">가족·효도</span>
+                                <span class="chip">가족·친목</span>
+                                <span class="chip">국내 맞춤</span>
                             </div>
                             <p class="text-sm text-slate-200 leading-relaxed mb-2">렌터카 부담을 줄인 기사 포함 일정.<br class="sm:hidden">핵심 스팟과 맛집만 골라 갑니다.</p>
                             <p class="text-[11px] text-slate-300 mb-4">항공·시즌에 따라 변동 — 상담 시 확정</p>
@@ -466,6 +492,8 @@
         /* Hero crossfade: Osaka → Shanghai → Da Nang → English → Jeju */
         (function(){
             const slides = Array.from(document.querySelectorAll('.hero-slide'));
+            const prevBtn = document.getElementById('hero-prev');
+            const nextBtn = document.getElementById('hero-next');
             if (!slides.length) return;
 
             function hydrate(slide){
@@ -475,24 +503,43 @@
                 slide.removeAttribute('data-src');
             }
 
-            // Warm the next frames after first paint so mobile first image stays priority
             requestAnimationFrame(()=>{
                 slides.slice(1).forEach((slide, i)=>{
                     setTimeout(()=> hydrate(slide), 400 + i * 350);
                 });
             });
 
-            const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-            if (reduceMotion || slides.length < 2) return;
-
             let index = 0;
-            setInterval(()=>{
-                const next = (index + 1) % slides.length;
-                hydrate(slides[next]);
+            let timer = null;
+            const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+            function goTo(next){
+                const target = (next + slides.length) % slides.length;
+                if (target === index) return;
+                hydrate(slides[target]);
                 slides[index].classList.remove('is-active');
-                slides[next].classList.add('is-active');
-                index = next;
-            }, 8000);
+                slides[target].classList.add('is-active');
+                index = target;
+            }
+
+            function startAuto(){
+                if (reduceMotion || slides.length < 2) return;
+                stopAuto();
+                timer = setInterval(()=> goTo(index + 1), 8000);
+            }
+            function stopAuto(){
+                if (timer) { clearInterval(timer); timer = null; }
+            }
+
+            if (prevBtn) prevBtn.addEventListener('click', ()=>{ goTo(index - 1); startAuto(); });
+            if (nextBtn) nextBtn.addEventListener('click', ()=>{ goTo(index + 1); startAuto(); });
+
+            if (reduceMotion) {
+                if (prevBtn) prevBtn.hidden = true;
+                if (nextBtn) nextBtn.hidden = true;
+                return;
+            }
+            startAuto();
         })();
 
         const els = document.querySelectorAll('.fade-up');
