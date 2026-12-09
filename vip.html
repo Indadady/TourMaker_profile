@@ -12,240 +12,395 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>가족·친목·VIP 맞춤 여행 | (주)투어메이커</title>
-    <meta name="description" content="투어메이커 VIP·가족·친목·제주 국내 패키지 맞춤 여행 안내. 공공·학교 연수는 메인 홈에서 확인하세요." />
+    <meta name="description" content="부모님 모시고, 아이 데리고 — 눈치 볼 일 없는 맞춤 여행. 일본·중국·동남아·제주 주력, 전 세계 맞춤. 문의 후 24시간 내 예상 금액 회신." />
     <meta name="robots" content="index,follow" />
     <link rel="canonical" href="https://tourmaker.kr/vip.html" />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="(주)투어메이커" />
     <meta property="og:title" content="가족·친목·VIP 맞춤 여행 | (주)투어메이커" />
-    <meta property="og:description" content="대표 직접 인솔과 맞춤 일정으로 가족·친목·VIP 여행을 준비합니다." />
+    <meta property="og:description" content="주력은 일본·중국·동남아·제주. 문의 후 24시간 내 예상 금액 회신." />
     <meta property="og:url" content="https://tourmaker.kr/vip.html" />
     <meta property="og:image" content="https://tourmaker.kr/logo_paper.jpg" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet" />
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet" />
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
-        body { font-family: 'Noto Sans KR', sans-serif; background: #f8fafc; color: #334155; }
-        .card-shadow{ box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); transition: all 0.3s ease; }
-        .card-shadow:hover{ transform: translateY(-4px); box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1); }
-        .faq-content { max-height: 0; overflow: hidden; transition: max-height 0.3s ease-out; }
-        .faq-input:checked ~ .faq-content { max-height: 500px; }
-        .faq-input:checked ~ label .arrow { transform: rotate(180deg); }
+        :root { --ink:#0f172a; --sea:#0e7490; --sand:#d6a45d; --mist:#f1f5f9; }
+        body { font-family:'Noto Sans KR',sans-serif; background:#f8fafc; color:#334155; }
+        .display { font-family:'Noto Serif KR',serif; }
+        section { scroll-margin-top:80px; }
+        .hero-vip {
+            background:
+                linear-gradient(120deg, rgba(15,23,42,.82) 0%, rgba(14,116,144,.58) 55%, rgba(15,23,42,.75) 100%),
+                url('https://images.unsplash.com/photo-1488646953014-85cb44e25828?q=80&w=1800&auto=format&fit=crop') center/cover no-repeat;
+            min-height:90vh;
+        }
+        .fade-up { opacity:0; transform:translateY(18px); transition:opacity .7s ease, transform .7s ease; }
+        .fade-up.in { opacity:1; transform:none; }
+        .dest-card { position:relative; overflow:hidden; min-height:340px; }
+        .dest-card img { transition:transform 1.1s ease; }
+        .dest-card:hover img { transform:scale(1.05); }
+        .dest-card .veil { background:linear-gradient(to top, rgba(15,23,42,.92) 0%, rgba(15,23,42,.4) 55%, rgba(15,23,42,.18) 100%); }
+        .chip { display:inline-flex; align-items:center; font-size:11px; font-weight:800; padding:.35rem .65rem; border-radius:.65rem; background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.22); color:#fff; }
+        .chip-dark { background:#ecfeff; border:1px solid #a5f3fc; color:#0e7490; }
+        .faq-content { max-height:0; overflow:hidden; transition:max-height .3s ease; }
+        .faq-input:checked ~ .faq-content { max-height:420px; }
+        .faq-input:checked ~ label .arrow { transform:rotate(180deg); }
+        .pulse-line { height:2px; width:64px; background:linear-gradient(90deg,var(--sand),transparent); animation:grow 1.4s ease forwards; }
+        @keyframes grow { from{width:0;opacity:0;} to{width:64px;opacity:1;} }
+        @media (max-width:768px){
+            .hero-vip { min-height:86vh; }
+            .dest-card { min-height:300px; }
+        }
     </style>
 </head>
 <body class="overflow-x-hidden">
-    <nav class="bg-white/95 backdrop-blur-md fixed w-full z-50 border-b border-slate-100 shadow-sm">
+    <nav class="bg-white/95 backdrop-blur-md fixed w-full z-50 border-b border-slate-100/80 shadow-sm">
         <div class="max-w-6xl mx-auto px-4 h-16 flex justify-between items-center">
-            <a href="./" class="flex items-center" data-ga="vip_nav_home">
+            <a href="./" class="flex items-center" data-ga="vip_nav_home" aria-label="투어메이커 홈">
                 <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgHfgIX70O5k6Anuo0UgALIdaG9jSga9auHu3uyz0uEirylGPAJnjN_qQbvEGMUvPqUQf_g9FMNUHRxlDcUBf4vZ3Mpy4TnA9WxbmzWYK11gt2zuy_Irl4wctNFjcjLyPo0GPXV792o_J7L9guRMuDfeC1gy7USwywjYbECZgzcsHybuGRRAXAnO1eNmP8/s320/logo.png" alt="투어메이커 로고" class="h-6 md:h-8 w-auto object-contain" />
             </a>
-            <div class="flex items-center gap-3">
-                <a href="./" class="text-sm font-bold text-slate-600 hover:text-blue-600" data-ga="vip_nav_school">학교·관공서 연수</a>
+            <div class="flex items-center gap-3 md:gap-5">
+                <a href="#focus" class="hidden sm:inline text-sm font-bold text-slate-600 hover:text-cyan-700" data-ga="vip_nav_focus">주력 목적지</a>
+                <a href="#consult" class="hidden md:inline text-sm font-bold text-slate-600 hover:text-cyan-700" data-ga="vip_nav_consult">상담 신청</a>
+                <a href="./" class="text-sm font-bold text-slate-600 hover:text-cyan-700" data-ga="vip_nav_school">학교·관공서</a>
                 <a href="https://pf.kakao.com/_fxjxiQn/chat" target="_blank" rel="noopener" class="bg-yellow-400 hover:bg-yellow-500 text-slate-900 px-4 py-2 rounded-lg text-sm font-bold" data-ga="vip_nav_kakao">상담톡</a>
             </div>
         </div>
     </nav>
 
-    <header class="pt-28 pb-16 px-4 bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900 text-white">
-        <div class="max-w-4xl mx-auto text-center">
-            <p class="text-blue-300 text-xs font-bold tracking-widest uppercase mb-4">Premium · Private Travel</p>
-            <h1 class="text-3xl md:text-5xl font-black leading-tight mb-6">가족·친목·VIP<br>맞춤 여행을 준비합니다</h1>
-            <p class="text-slate-300 text-base md:text-lg leading-relaxed max-w-2xl mx-auto mb-8">
-                학교·관공서 연수와 같은 운영 기준으로, 소규모 일정도 일정·예약·현장까지 깔끔하게 돕습니다.
+    <header class="hero-vip text-white flex items-end md:items-center pt-24 pb-16 px-4">
+        <div class="max-w-5xl mx-auto w-full">
+            <p class="display text-3xl md:text-5xl font-bold tracking-tight text-white/95 mb-4 fade-up">TOURMAKER</p>
+            <div class="pulse-line mb-6"></div>
+            <h1 class="text-3xl md:text-5xl font-black leading-tight mb-5 fade-up" style="transition-delay:.08s">
+                부모님 모시고, 아이 데리고 —<br>
+                <span class="text-cyan-200">눈치 볼 일 없는</span> 맞춤 여행
+            </h1>
+            <p class="text-slate-200 text-base md:text-lg max-w-xl leading-relaxed mb-6 fade-up" style="transition-delay:.16s">
+                주력은 일본·중국·동남아·제주.<br>
+                그 외 목적지는 전 세계 맞춤 투어로 이어집니다.
             </p>
-            <div class="flex flex-col sm:flex-row justify-center gap-3">
-                <a href="#products" class="bg-white text-blue-900 px-8 py-4 rounded-2xl font-black" data-ga="vip_cta_products">여행 상품 보기</a>
-                <a href="https://pf.kakao.com/_fxjxiQn/chat" target="_blank" rel="noopener" class="bg-yellow-400 hover:bg-yellow-500 text-slate-900 px-8 py-4 rounded-2xl font-black" data-ga="vip_cta_kakao">맞춤 상담하기</a>
+            <div class="inline-flex items-start gap-2 bg-amber-400/15 border border-amber-300/40 rounded-2xl px-4 py-3 mb-8 max-w-xl fade-up" style="transition-delay:.2s">
+                <i class="fas fa-bolt text-amber-300 mt-0.5"></i>
+                <p class="text-sm md:text-base font-bold text-amber-50 leading-snug">문의 후 <span class="text-amber-200">24시간 내</span> 1인 예상 금액 회신</p>
             </div>
-            <p class="mt-6 text-sm text-slate-400">
-                학교·관공서 연수가 목적이시면
-                <a href="./" class="underline underline-offset-2 text-blue-300 hover:text-white" data-ga="vip_to_home">메인 홈페이지</a>로 가 주세요.
-            </p>
+            <div class="flex flex-col sm:flex-row gap-3 fade-up" style="transition-delay:.24s">
+                <a href="#focus" class="bg-white text-slate-900 px-8 py-4 rounded-2xl font-black text-center hover:bg-cyan-50 transition" data-ga="vip_cta_focus">주력 목적지 보기</a>
+                <a href="#consult" class="bg-yellow-400 hover:bg-yellow-500 text-slate-900 px-8 py-4 rounded-2xl font-black text-center transition" data-ga="vip_cta_form">상담 신청하기</a>
+            </div>
         </div>
     </header>
 
     <main>
-        <section class="py-20 px-4 bg-white">
-            <div class="max-w-6xl mx-auto grid lg:grid-cols-2 gap-12 items-center">
-                <div>
-                    <span class="text-blue-600 font-bold text-xs tracking-widest uppercase mb-4 block">VIP Escort</span>
-                    <h2 class="text-3xl md:text-4xl font-black text-slate-900 mb-6 leading-tight">
-                        대표가 직접 기획하고<br>인솔하는 프라이빗 여정
-                    </h2>
-                    <p class="text-slate-600 leading-relaxed mb-6">
-                        정해진 패키지보다 고객의 일정·취향을 반영합니다. 항공·호텔부터 현지 로컬 동선까지 1:1로 맞춥니다.
-                    </p>
-                    <div class="grid sm:grid-cols-2 gap-4">
-                        <div class="p-4 bg-blue-50 rounded-2xl border border-blue-100 flex items-center gap-3">
-                            <i class="fas fa-crown text-blue-600"></i>
-                            <span class="text-sm font-bold text-slate-800">대표 직접 인솔</span>
-                        </div>
-                        <div class="p-4 bg-blue-50 rounded-2xl border border-blue-100 flex items-center gap-3">
-                            <i class="fas fa-utensils text-blue-600"></i>
-                            <span class="text-sm font-bold text-slate-800">로컬 맛집·데이투어 매칭</span>
-                        </div>
-                    </div>
-                </div>
-                <div>
-                    <img src="https://images.unsplash.com/photo-1533105079780-92b9be482077?q=80&w=1974&auto=format&fit=crop" class="rounded-[2rem] shadow-xl border-8 border-white" alt="VIP 맞춤 여행" loading="lazy">
-                </div>
-            </div>
-        </section>
-
-        <section class="py-20 px-4 bg-slate-50 border-t border-slate-100">
+        <!-- Proof / trust -->
+        <section id="trust" class="py-10 px-4 bg-white border-b border-slate-100">
             <div class="max-w-6xl mx-auto">
-                <div class="text-center mb-12">
-                    <h2 class="text-3xl font-black text-slate-900 mb-3">이런 일정을 도와드립니다</h2>
-                    <p class="text-slate-500">가족·친목·국내 소규모 모임을 안전하게 준비하세요.</p>
+                <div class="grid sm:grid-cols-3 gap-4 mb-8">
+                    <div class="bg-slate-50 border border-slate-100 rounded-2xl p-5 fade-up">
+                        <p class="text-[11px] font-bold text-cyan-700 tracking-widest uppercase mb-1">Track Record</p>
+                        <p class="font-black text-slate-900 text-sm leading-snug">2024–2026 공공·학교·단체 용역 50건 이상 수행</p>
+                    </div>
+                    <div class="bg-slate-50 border border-slate-100 rounded-2xl p-5 fade-up">
+                        <p class="text-[11px] font-bold text-cyan-700 tracking-widest uppercase mb-1">Flagship</p>
+                        <p class="font-black text-slate-900 text-sm leading-snug">강원대 글로컬 패스파인더 수행 · 대표 직접 기획</p>
+                    </div>
+                    <div class="bg-slate-50 border border-slate-100 rounded-2xl p-5 fade-up">
+                        <p class="text-[11px] font-bold text-cyan-700 tracking-widest uppercase mb-1">Quote Promise</p>
+                        <p class="font-black text-slate-900 text-sm leading-snug">문의 후 24시간 내 1인 예상 금액 회신</p>
+                    </div>
                 </div>
-                <div class="grid md:grid-cols-3 gap-8">
-                    <div class="bg-white rounded-3xl p-8 border border-slate-100 card-shadow">
-                        <div class="w-14 h-14 bg-yellow-100 rounded-2xl flex items-center justify-center text-yellow-600 text-2xl mb-6">
-                            <i class="fas fa-users"></i>
+                <div class="fade-up rounded-2xl border border-slate-200 bg-[var(--mist)] p-6 md:p-8">
+                    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                        <div>
+                            <p class="text-cyan-700 font-bold text-xs tracking-widest uppercase mb-2">Why Trust</p>
+                            <h2 class="font-black text-slate-900 text-xl md:text-2xl leading-snug">가격을 먼저 안 보여주는 대신,<br class="hidden sm:inline">누가 데려가는지를 분명히 합니다</h2>
                         </div>
-                        <h3 class="text-xl font-bold text-slate-900 mb-3">가족 & 효도 여행</h3>
-                        <p class="text-sm text-slate-500 leading-relaxed mb-4">
-                            부모님을 위한 편안한 동선과 아이들을 위한 체험 학습. 다른 일행 눈치 볼 필요 없는 <strong>단독 차량 투어</strong>를 설계합니다.
-                        </p>
-                        <span class="inline-block bg-yellow-50 text-yellow-700 text-xs font-bold px-3 py-1 rounded-full">#제주 #해외휴양 #단독행사</span>
-                    </div>
-                    <div class="bg-white rounded-3xl p-8 border border-slate-100 card-shadow">
-                        <div class="w-14 h-14 bg-green-100 rounded-2xl flex items-center justify-center text-green-600 text-2xl mb-6">
-                            <i class="fas fa-hiking"></i>
-                        </div>
-                        <h3 class="text-xl font-bold text-slate-900 mb-3">친목회 & 동호회</h3>
-                        <p class="text-sm text-slate-500 leading-relaxed mb-4">
-                            <strong>트레킹, 미식 투어, 로컬 체험</strong> 등 모임 성격에 맞춘 테마 여행. 총무님의 정산 부담을 덜어드리는 투명한 견적과 예약 대행을 제공합니다.
-                        </p>
-                        <span class="inline-block bg-green-50 text-green-700 text-xs font-bold px-3 py-1 rounded-full">#트레킹 #동창회 #맞춤견적</span>
-                    </div>
-                    <div class="bg-white rounded-3xl p-8 border border-slate-100 card-shadow">
-                        <div class="w-14 h-14 bg-blue-100 rounded-2xl flex items-center justify-center text-blue-600 text-2xl mb-6">
-                            <i class="fas fa-plane-departure"></i>
-                        </div>
-                        <h3 class="text-xl font-bold text-slate-900 mb-3">제주도 & 국내 패키지</h3>
-                        <p class="text-sm text-slate-500 leading-relaxed mb-4">
-                            렌터카 운전이 부담스러울 땐 기사 포함 <strong>미니버스/쏠라티 투어</strong>로 현지 맛집과 명소를 알차게 엮어 드립니다.
-                        </p>
-                        <span class="inline-block bg-blue-50 text-blue-700 text-xs font-bold px-3 py-1 rounded-full">#기사포함 #노쇼핑 #안전제일</span>
+                        <ul class="text-sm text-slate-600 space-y-2 font-medium">
+                            <li><i class="fas fa-check text-cyan-600 mr-2"></i>대표 기획 · 필요 시 직접 인솔</li>
+                            <li><i class="fas fa-check text-cyan-600 mr-2"></i>스마트 가이드북으로 일정 공유</li>
+                            <li><i class="fas fa-check text-cyan-600 mr-2"></i>카톡 후기·수행 사례는 상담 시 공유</li>
+                        </ul>
                     </div>
                 </div>
             </div>
         </section>
 
-        <section id="products" class="py-20 px-4 bg-white border-t border-slate-100">
+        <!-- Focus 4 -->
+        <section id="focus" class="py-20 px-4 bg-[var(--mist)]">
             <div class="max-w-6xl mx-auto">
-                <div class="text-center mb-12">
-                    <span class="text-blue-600 font-bold text-xs tracking-widest uppercase">Public Travel Packages</span>
-                    <h2 class="text-3xl font-black text-slate-900 mt-3 mb-3">지금 상담 가능한 여행 상품</h2>
-                    <p class="text-slate-500 max-w-2xl mx-auto text-sm md:text-base">불특정 다수 고객을 위한 대표 상품입니다. 일정·인원·선호에 맞춰 조율해 드립니다.</p>
+                <div class="max-w-2xl mb-10 fade-up">
+                    <p class="text-cyan-700 font-bold text-xs tracking-widest uppercase mb-3">Core Destinations</p>
+                    <h2 class="display text-3xl md:text-4xl font-bold text-slate-900 leading-snug mb-3">상담이 가장 많은 네 곳</h2>
+                    <p class="text-slate-500 leading-relaxed">상품을 길게 나열하지 않습니다. 스펙만 분명히 하고, 금액은 상담에서 확정합니다.</p>
                 </div>
-                <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                    <article class="rounded-3xl border border-slate-200 overflow-hidden bg-slate-50 card-shadow">
-                        <img src="https://images.unsplash.com/photo-1559827260-dc66d52bef19?q=80&w=900&auto=format&fit=crop" class="w-full h-44 object-cover" alt="제주 가족여행" loading="lazy">
-                        <div class="p-6">
-                            <span class="text-[10px] font-black text-cyan-700 bg-cyan-50 px-2 py-1 rounded-md">국내 · 제주</span>
-                            <h3 class="font-black text-slate-900 text-lg mt-3 mb-2">제주 3박 4일 가족 패키지</h3>
-                            <p class="text-sm text-slate-500 leading-relaxed mb-4">성산·우도·카페 거리 중심. 기사 포함 차량으로 이동 부담을 줄인 가족형 일정.</p>
-                            <a href="https://pf.kakao.com/_fxjxiQn/chat" target="_blank" rel="noopener" class="text-sm font-black text-blue-700" data-ga="vip_product_jeju">상담하기 →</a>
+
+                <div class="grid md:grid-cols-2 gap-5 md:gap-6">
+                    <article class="dest-card rounded-[1.75rem] fade-up">
+                        <img src="https://images.unsplash.com/photo-1590559899731-a382839e5549?q=80&w=1400&auto=format&fit=crop" alt="일본 오사카 도톤보리" class="absolute inset-0 w-full h-full object-cover" loading="lazy">
+                        <div class="veil absolute inset-0"></div>
+                        <div class="relative z-10 h-full flex flex-col justify-end p-6 md:p-8 text-white">
+                            <span class="text-[11px] font-bold tracking-widest uppercase text-cyan-200 mb-2">Japan</span>
+                            <h3 class="text-2xl md:text-3xl font-black mb-3">일본</h3>
+                            <div class="flex flex-wrap gap-2 mb-3">
+                                <span class="chip">3박 4일</span>
+                                <span class="chip">2~8인</span>
+                                <span class="chip">오사카·교토</span>
+                                <span class="chip">인솔 선택</span>
+                            </div>
+                            <p class="text-sm text-slate-200 leading-relaxed mb-2">가족 소규모부터 VIP 인솔까지. 짧은 일정에서도 동선을 촘촘히 맞춥니다.</p>
+                            <p class="text-[11px] text-slate-300 mb-4">항공·시즌에 따라 변동 — 상담 시 확정</p>
+                            <div class="flex flex-wrap gap-3">
+                                <a href="./japan-osaka-3n4d.html" class="text-sm font-black text-white underline underline-offset-4" data-ga="vip_detail_japan">상세 보기</a>
+                                <a href="#consult" class="text-sm font-black text-amber-300" data-ga="vip_focus_japan_consult">상담 신청 →</a>
+                            </div>
                         </div>
                     </article>
-                    <article class="rounded-3xl border border-slate-200 overflow-hidden bg-slate-50 card-shadow">
-                        <img src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?q=80&w=900&auto=format&fit=crop" class="w-full h-44 object-cover" alt="오사카 소규모 여행" loading="lazy">
-                        <div class="p-6">
-                            <span class="text-[10px] font-black text-purple-700 bg-purple-50 px-2 py-1 rounded-md">해외 · 일본</span>
-                            <h3 class="font-black text-slate-900 text-lg mt-3 mb-2">오사카·교토 3박 4일 소규모</h3>
-                            <p class="text-sm text-slate-500 leading-relaxed mb-4">도톤보리·기요미즈·유니버설 선택형. 가족·친구 소규모에 맞춘 자유도 높은 구성.</p>
-                            <a href="https://pf.kakao.com/_fxjxiQn/chat" target="_blank" rel="noopener" class="text-sm font-black text-blue-700" data-ga="vip_product_osaka">상담하기 →</a>
+
+                    <article class="dest-card rounded-[1.75rem] fade-up">
+                        <img src="./shanghai-lenovo-future-center.jpg" alt="중국 상하이 현장" class="absolute inset-0 w-full h-full object-cover object-left" loading="lazy">
+                        <div class="veil absolute inset-0"></div>
+                        <div class="relative z-10 h-full flex flex-col justify-end p-6 md:p-8 text-white">
+                            <span class="text-[11px] font-bold tracking-widest uppercase text-cyan-200 mb-2">China</span>
+                            <h3 class="text-2xl md:text-3xl font-black mb-3">중국</h3>
+                            <div class="flex flex-wrap gap-2 mb-3">
+                                <span class="chip">3~5일</span>
+                                <span class="chip">2~8인</span>
+                                <span class="chip">상하이·항주·마카오</span>
+                                <span class="chip">도시 조합</span>
+                            </div>
+                            <p class="text-sm text-slate-200 leading-relaxed mb-2">도시 탐방·미식·휴양을 목적에 맞게 묶습니다.</p>
+                            <p class="text-[11px] text-slate-300 mb-4">항공·시즌에 따라 변동 — 상담 시 확정</p>
+                            <div class="flex flex-wrap gap-3">
+                                <a href="./china-shanghai-custom.html" class="text-sm font-black text-white underline underline-offset-4" data-ga="vip_detail_china">상세 보기</a>
+                                <a href="#consult" class="text-sm font-black text-amber-300" data-ga="vip_focus_china_consult">상담 신청 →</a>
+                            </div>
                         </div>
                     </article>
-                    <article class="rounded-3xl border border-slate-200 overflow-hidden bg-slate-50 card-shadow">
-                        <img src="https://images.unsplash.com/photo-1528127269322-539801943592?q=80&w=900&auto=format&fit=crop" class="w-full h-44 object-cover" alt="대만 VIP 여행" loading="lazy">
-                        <div class="p-6">
-                            <span class="text-[10px] font-black text-emerald-700 bg-emerald-50 px-2 py-1 rounded-md">해외 · 대만</span>
-                            <h3 class="font-black text-slate-900 text-lg mt-3 mb-2">타이베이 VIP 미식·야경</h3>
-                            <p class="text-sm text-slate-500 leading-relaxed mb-4">대표 인솔형 프라이빗 일정. 야시장·온천·로컬 맛집을 취향에 맞춰 구성합니다.</p>
-                            <a href="https://pf.kakao.com/_fxjxiQn/chat" target="_blank" rel="noopener" class="text-sm font-black text-blue-700" data-ga="vip_product_taiwan">상담하기 →</a>
+
+                    <article class="dest-card rounded-[1.75rem] fade-up">
+                        <img src="https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?q=80&w=1400&auto=format&fit=crop" alt="동남아 사원과 열대 풍경" class="absolute inset-0 w-full h-full object-cover" loading="lazy">
+                        <div class="veil absolute inset-0"></div>
+                        <div class="relative z-10 h-full flex flex-col justify-end p-6 md:p-8 text-white">
+                            <span class="text-[11px] font-bold tracking-widest uppercase text-cyan-200 mb-2">Southeast Asia</span>
+                            <h3 class="text-2xl md:text-3xl font-black mb-3">동남아</h3>
+                            <div class="flex flex-wrap gap-2 mb-3">
+                                <span class="chip">3~5일</span>
+                                <span class="chip">2~8인</span>
+                                <span class="chip">베트남·태국·싱가포르 등</span>
+                                <span class="chip">휴양·가족</span>
+                            </div>
+                            <p class="text-sm text-slate-200 leading-relaxed mb-2">휴양·미식·가족 여행 목적에 맞춰 한 번에 설계합니다.</p>
+                            <p class="text-[11px] text-slate-300 mb-4">항공·시즌에 따라 변동 — 상담 시 확정</p>
+                            <div class="flex flex-wrap gap-3">
+                                <a href="./sea-family-custom.html" class="text-sm font-black text-white underline underline-offset-4" data-ga="vip_detail_sea">상세 보기</a>
+                                <a href="#consult" class="text-sm font-black text-amber-300" data-ga="vip_focus_sea_consult">상담 신청 →</a>
+                            </div>
                         </div>
                     </article>
-                    <article class="rounded-3xl border border-slate-200 overflow-hidden bg-slate-50 card-shadow">
-                        <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?q=80&w=900&auto=format&fit=crop" class="w-full h-44 object-cover" alt="강원 트레킹" loading="lazy">
-                        <div class="p-6">
-                            <span class="text-[10px] font-black text-green-700 bg-green-50 px-2 py-1 rounded-md">국내 · 강원</span>
-                            <h3 class="font-black text-slate-900 text-lg mt-3 mb-2">강원 1박 2일 트레킹·힐링</h3>
-                            <p class="text-sm text-slate-500 leading-relaxed mb-4">동호회·친목회용. 동굴·숲길·온천을 묶은 짧은 휴식형 일정.</p>
-                            <a href="https://pf.kakao.com/_fxjxiQn/chat" target="_blank" rel="noopener" class="text-sm font-black text-blue-700" data-ga="vip_product_gangwon">상담하기 →</a>
-                        </div>
-                    </article>
-                    <article class="rounded-3xl border border-slate-200 overflow-hidden bg-slate-50 card-shadow">
-                        <img src="https://images.unsplash.com/photo-1518684079-3c830dcef090?q=80&w=900&auto=format&fit=crop" class="w-full h-44 object-cover" alt="싱가포르 가족여행" loading="lazy">
-                        <div class="p-6">
-                            <span class="text-[10px] font-black text-blue-700 bg-blue-50 px-2 py-1 rounded-md">해외 · 싱가포르</span>
-                            <h3 class="font-black text-slate-900 text-lg mt-3 mb-2">싱가포르 가족 시티 투어</h3>
-                            <p class="text-sm text-slate-500 leading-relaxed mb-4">가든스바이더베이·센토사 중심. 아이 동반 가족에게 맞춘 도심형 패키지.</p>
-                            <a href="https://pf.kakao.com/_fxjxiQn/chat" target="_blank" rel="noopener" class="text-sm font-black text-blue-700" data-ga="vip_product_singapore">상담하기 →</a>
-                        </div>
-                    </article>
-                    <article class="rounded-3xl border border-slate-200 overflow-hidden bg-slate-50 card-shadow">
-                        <img src="https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?q=80&w=900&auto=format&fit=crop" class="w-full h-44 object-cover" alt="맞춤 VIP 여행" loading="lazy">
-                        <div class="p-6">
-                            <span class="text-[10px] font-black text-amber-700 bg-amber-50 px-2 py-1 rounded-md">VIP · 맞춤</span>
-                            <h3 class="font-black text-slate-900 text-lg mt-3 mb-2">목적지 자유 맞춤 설계</h3>
-                            <p class="text-sm text-slate-500 leading-relaxed mb-4">원하는 도시·일정만 알려주시면 항공·호텔·현지 동선까지 1:1로 설계합니다.</p>
-                            <a href="https://pf.kakao.com/_fxjxiQn/chat" target="_blank" rel="noopener" class="text-sm font-black text-blue-700" data-ga="vip_product_custom">상담하기 →</a>
+
+                    <article class="dest-card rounded-[1.75rem] fade-up">
+                        <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?q=80&w=1400&auto=format&fit=crop" alt="제주 해안" class="absolute inset-0 w-full h-full object-cover" loading="lazy">
+                        <div class="veil absolute inset-0"></div>
+                        <div class="relative z-10 h-full flex flex-col justify-end p-6 md:p-8 text-white">
+                            <span class="text-[11px] font-bold tracking-widest uppercase text-cyan-200 mb-2">Jeju · Domestic</span>
+                            <h3 class="text-2xl md:text-3xl font-black mb-3">제주</h3>
+                            <div class="flex flex-wrap gap-2 mb-3">
+                                <span class="chip">3박 4일</span>
+                                <span class="chip">2~8인</span>
+                                <span class="chip">차량·기사 포함</span>
+                                <span class="chip">가족·효도</span>
+                            </div>
+                            <p class="text-sm text-slate-200 leading-relaxed mb-2">렌터카 부담을 줄인 기사 포함 일정. 핵심 스팟과 맛집만 골라 갑니다.</p>
+                            <p class="text-[11px] text-slate-300 mb-4">항공·시즌에 따라 변동 — 상담 시 확정</p>
+                            <div class="flex flex-wrap gap-3">
+                                <a href="./jeju-family-3n4d.html" class="text-sm font-black text-white underline underline-offset-4" data-ga="vip_detail_jeju">상세 보기</a>
+                                <a href="#consult" class="text-sm font-black text-amber-300" data-ga="vip_focus_jeju_consult">상담 신청 →</a>
+                            </div>
                         </div>
                     </article>
                 </div>
-                <p class="text-center text-xs text-slate-400 mt-8">상품 구성은 출발 시기·항공 스케줄에 따라 조율될 수 있습니다.</p>
             </div>
         </section>
 
-        <section class="py-20 px-4 bg-white border-t border-slate-100">
+        <!-- Worldwide -->
+        <section id="worldwide" class="relative py-24 px-4 text-white overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?q=80&w=1800&auto=format&fit=crop" alt="전 세계 항공 여행" class="absolute inset-0 w-full h-full object-cover" loading="lazy">
+            <div class="absolute inset-0 bg-slate-950/78"></div>
+            <div class="relative z-10 max-w-3xl mx-auto text-center fade-up">
+                <p class="text-amber-300 font-bold text-xs tracking-widest uppercase mb-4">Anywhere · Custom Tour</p>
+                <h2 class="display text-3xl md:text-4xl font-bold leading-snug mb-5">주력 외도<br>전 세계 맞춤으로 가능합니다</h2>
+                <p class="text-slate-300 leading-relaxed mb-4">유럽·미주·대양주·그 외 아시아까지. 도시와 일정만 알려주시면 한 건으로 설계합니다.</p>
+                <p class="text-sm text-amber-200 font-bold mb-8"><i class="fas fa-bolt mr-1"></i> 문의 후 24시간 내 1인 예상 금액 회신</p>
+                <a href="#consult" class="inline-flex items-center justify-center gap-2 bg-white text-slate-900 px-8 py-4 rounded-2xl font-black hover:bg-cyan-50 transition" data-ga="vip_cta_worldwide">전 세계 맞춤 상담</a>
+            </div>
+        </section>
+
+        <!-- Consult form -->
+        <section id="consult" class="py-20 px-4 bg-white">
+            <div class="max-w-5xl mx-auto grid lg:grid-cols-5 gap-10 items-start">
+                <div class="lg:col-span-2 fade-up">
+                    <p class="text-cyan-700 font-bold text-xs tracking-widest uppercase mb-3">Consult</p>
+                    <h2 class="display text-3xl font-bold text-slate-900 mb-4 leading-snug">밤에 남겨도<br>아침에 이어집니다</h2>
+                    <p class="text-slate-500 text-sm leading-relaxed mb-6">희망 조건만 적어 주세요. 24시간 안에 1인 예상 금액을 회신합니다. 급하시면 카톡이 더 빠릅니다.</p>
+                    <a href="https://pf.kakao.com/_fxjxiQn/chat" target="_blank" rel="noopener" class="inline-flex items-center gap-2 bg-yellow-400 hover:bg-yellow-500 text-slate-900 font-black px-5 py-3 rounded-xl" data-ga="vip_form_side_kakao">
+                        <i class="fas fa-comment"></i> 카카오톡 바로 상담
+                    </a>
+                    <div class="mt-8 space-y-2 text-sm text-slate-600">
+                        <p><i class="fas fa-phone-alt text-cyan-700 mr-2"></i><a href="tel:0335622551" class="font-bold hover:text-cyan-700">033-562-2551</a></p>
+                        <p><i class="fas fa-user text-cyan-700 mr-2"></i><a href="tel:01094437881" class="font-bold hover:text-cyan-700">이재명 대표</a></p>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-3 fade-up">
+                    <div id="consult-sent" class="hidden mb-4 rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-bold text-emerald-800">
+                        상담 요청이 접수되었습니다. 24시간 내 회신드릴게요.
+                    </div>
+                    <form id="vip-consult-form" action="https://formsubmit.co/jmlojm@nate.com" method="POST" class="rounded-[1.75rem] border border-slate-200 bg-slate-50 p-6 md:p-8 space-y-4">
+                        <input type="hidden" name="_subject" value="[VIP 맞춤여행] 홈페이지 상담 신청">
+                        <input type="hidden" name="_captcha" value="false">
+                        <input type="hidden" name="_template" value="table">
+                        <input type="hidden" name="_next" value="https://tourmaker.kr/vip.html?sent=1#consult">
+                        <input type="text" name="_honey" class="hidden" tabindex="-1" autocomplete="off">
+
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <label class="block text-sm font-bold text-slate-700">이름
+                                <input required name="name" class="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-4 py-3 font-medium text-slate-900" placeholder="홍길동">
+                            </label>
+                            <label class="block text-sm font-bold text-slate-700">연락처
+                                <input required name="phone" type="tel" class="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-4 py-3 font-medium text-slate-900" placeholder="010-0000-0000">
+                            </label>
+                        </div>
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <label class="block text-sm font-bold text-slate-700">희망 지역
+                                <select name="region" class="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-4 py-3 font-medium text-slate-900">
+                                    <option>일본</option>
+                                    <option>중국</option>
+                                    <option>동남아</option>
+                                    <option>제주</option>
+                                    <option>전 세계 맞춤</option>
+                                    <option>아직 미정</option>
+                                </select>
+                            </label>
+                            <label class="block text-sm font-bold text-slate-700">예상 인원
+                                <input name="party_size" class="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-4 py-3 font-medium text-slate-900" placeholder="예: 4명">
+                            </label>
+                        </div>
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <label class="block text-sm font-bold text-slate-700">희망 출발 시기
+                                <input name="travel_date" class="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-4 py-3 font-medium text-slate-900" placeholder="예: 2026년 5월">
+                            </label>
+                            <label class="block text-sm font-bold text-slate-700">예산대 <span class="text-slate-400 font-medium">(선택)</span>
+                                <input name="budget" class="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-4 py-3 font-medium text-slate-900" placeholder="대략적인 범위만">
+                            </label>
+                        </div>
+                        <label class="block text-sm font-bold text-slate-700">요청 사항
+                            <textarea name="message" rows="3" class="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-4 py-3 font-medium text-slate-900" placeholder="동행 구성, 꼭 가고 싶은 곳 등"></textarea>
+                        </label>
+                        <button type="submit" class="w-full sm:w-auto bg-slate-900 hover:bg-slate-800 text-white font-black px-8 py-3.5 rounded-xl" data-ga="vip_form_submit">상담 신청 · 24시간 내 회신</button>
+                        <p class="text-[11px] text-slate-400 leading-relaxed">제출 내용은 상담 목적으로만 사용됩니다. 금액은 화면에 공개하지 않으며, 회신으로 안내드립니다.</p>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Who / How -->
+        <section class="py-16 px-4 bg-[var(--mist)] border-t border-slate-100">
+            <div class="max-w-5xl mx-auto grid lg:grid-cols-2 gap-12">
+                <div class="fade-up">
+                    <p class="text-cyan-700 font-bold text-xs tracking-widest uppercase mb-3">For Whom</p>
+                    <h2 class="display text-2xl md:text-3xl font-bold text-slate-900 mb-6">이런 분께 맞습니다</h2>
+                    <ul class="space-y-5">
+                        <li class="border-l-2 border-cyan-600 pl-4">
+                            <p class="font-black text-slate-900">가족 · 효도</p>
+                            <p class="text-sm text-slate-500 mt-1">편안한 동선, 단독 차량, 세대가 함께 가기 좋은 페이스.</p>
+                        </li>
+                        <li class="border-l-2 border-cyan-600 pl-4">
+                            <p class="font-black text-slate-900">친목 · 동호회</p>
+                            <p class="text-sm text-slate-500 mt-1">미식·트레킹·로컬 체험 등 모임 성격에 맞춘 테마.</p>
+                        </li>
+                        <li class="border-l-2 border-cyan-600 pl-4">
+                            <p class="font-black text-slate-900">VIP · 프라이빗</p>
+                            <p class="text-sm text-slate-500 mt-1">대표 직접 기획·인솔이 가능한 1:1 여정.</p>
+                        </li>
+                    </ul>
+                </div>
+                <div class="fade-up">
+                    <p class="text-cyan-700 font-bold text-xs tracking-widest uppercase mb-3">How</p>
+                    <h2 class="display text-2xl md:text-3xl font-bold text-slate-900 mb-6">진행은 세 단계</h2>
+                    <ol class="space-y-4">
+                        <li class="flex gap-3"><span class="w-8 h-8 rounded-full bg-slate-900 text-white text-sm font-black flex items-center justify-center shrink-0">1</span><div><p class="font-black text-slate-900">희망 조건 전달</p><p class="text-sm text-slate-500">폼·카톡·전화 중 편한 방법.</p></div></li>
+                        <li class="flex gap-3"><span class="w-8 h-8 rounded-full bg-slate-900 text-white text-sm font-black flex items-center justify-center shrink-0">2</span><div><p class="font-black text-slate-900">24시간 내 예상 금액·초안</p><p class="text-sm text-slate-500">1인 기준 예상과 일정 골격 회신.</p></div></li>
+                        <li class="flex gap-3"><span class="w-8 h-8 rounded-full bg-slate-900 text-white text-sm font-black flex items-center justify-center shrink-0">3</span><div><p class="font-black text-slate-900">확정 후 운영</p><p class="text-sm text-slate-500">예약·현장·가이드북까지 이어갑니다.</p></div></li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ -->
+        <section id="faq" class="py-20 px-4 bg-white border-t border-slate-100">
             <div class="max-w-3xl mx-auto">
-                <h2 class="text-2xl font-black text-slate-900 text-center mb-8">자주 묻는 질문</h2>
-                <div class="space-y-4">
-                    <div class="border border-slate-200 rounded-2xl overflow-hidden bg-white shadow-sm">
+                <div class="text-center mb-10 fade-up">
+                    <p class="text-cyan-700 font-bold text-xs tracking-widest uppercase mb-2">FAQ</p>
+                    <h2 class="display text-3xl font-bold text-slate-900">자주 묻는 질문</h2>
+                </div>
+                <div class="space-y-3 fade-up">
+                    <div class="border border-slate-200 rounded-2xl overflow-hidden bg-white">
                         <input type="checkbox" id="vq1" class="hidden faq-input" checked>
-                        <label for="vq1" class="flex justify-between items-center p-6 cursor-pointer hover:bg-slate-50 transition font-bold text-sm">
-                            VIP 맞춤형 인솔 서비스도 가능한가요? <i class="fas fa-chevron-down arrow transition-transform"></i>
-                        </label>
-                        <div class="faq-content px-6 text-slate-500 text-sm leading-relaxed">
-                            <div class="pb-6 border-t border-slate-100 pt-4">가능합니다. 항공·호텔은 물론 현지 로컬 맛집 투어까지 의사를 반영합니다. 현지 가이드에만 의존하지 않고 대표가 직접 인솔하는 프라이빗 여정도 상담합니다.</div>
-                        </div>
+                        <label for="vq1" class="flex justify-between items-center gap-3 p-5 cursor-pointer font-bold text-sm hover:bg-slate-50">금액은 언제 알 수 있나요? <i class="fas fa-chevron-down arrow transition-transform text-slate-400"></i></label>
+                        <div class="faq-content px-5 text-sm text-slate-500"><div class="pb-5 border-t border-slate-100 pt-3 leading-relaxed">문의 접수 후 <strong>24시간 내</strong> 1인 예상 금액을 회신합니다. 항공·시즌·호텔 등급에 따라 달라지므로 화면에는 고정가를 올리지 않습니다.</div></div>
                     </div>
-                    <div class="border border-slate-200 rounded-2xl overflow-hidden bg-white shadow-sm">
+                    <div class="border border-slate-200 rounded-2xl overflow-hidden bg-white">
                         <input type="checkbox" id="vq2" class="hidden faq-input">
-                        <label for="vq2" class="flex justify-between items-center p-6 cursor-pointer hover:bg-slate-50 transition font-bold text-sm">
-                            개인/가족 소규모 단체 예약도 가능한가요? <i class="fas fa-chevron-down arrow transition-transform"></i>
-                        </label>
-                        <div class="faq-content px-6 text-slate-500 text-sm leading-relaxed">
-                            <div class="pb-6 border-t border-slate-100 pt-4">가능합니다. 가족 여행, 동호회 투어 등 소규모 맞춤 일정을 테마에 맞춰 1:1로 설계합니다.</div>
-                        </div>
+                        <label for="vq2" class="flex justify-between items-center gap-3 p-5 cursor-pointer font-bold text-sm hover:bg-slate-50">예약금·잔금은 언제 내나요? <i class="fas fa-chevron-down arrow transition-transform text-slate-400"></i></label>
+                        <div class="faq-content px-5 text-sm text-slate-500"><div class="pb-5 border-t border-slate-100 pt-3 leading-relaxed">일정·항공 확정 후 예약금을 안내하고, 출발 전 잔금 일정을 별도로 안내합니다. 상품·항공사 규정에 따라 시점이 달라질 수 있어 견적서에 명시합니다.</div></div>
+                    </div>
+                    <div class="border border-slate-200 rounded-2xl overflow-hidden bg-white">
+                        <input type="checkbox" id="vq3" class="hidden faq-input">
+                        <label for="vq3" class="flex justify-between items-center gap-3 p-5 cursor-pointer font-bold text-sm hover:bg-slate-50">취소·환불은 어떻게 되나요? <i class="fas fa-chevron-down arrow transition-transform text-slate-400"></i></label>
+                        <div class="faq-content px-5 text-sm text-slate-500"><div class="pb-5 border-t border-slate-100 pt-3 leading-relaxed">항공·호텔·현지 예약 시점과 공급사 규정에 따릅니다. 계약 전 취소용 안내를 드리고, 확정 견적·계약서에 취소 기준을 적어 드립니다.</div></div>
+                    </div>
+                    <div class="border border-slate-200 rounded-2xl overflow-hidden bg-white">
+                        <input type="checkbox" id="vq4" class="hidden faq-input">
+                        <label for="vq4" class="flex justify-between items-center gap-3 p-5 cursor-pointer font-bold text-sm hover:bg-slate-50">아이 동반도 가능한가요? <i class="fas fa-chevron-down arrow transition-transform text-slate-400"></i></label>
+                        <div class="faq-content px-5 text-sm text-slate-500"><div class="pb-5 border-t border-slate-100 pt-3 leading-relaxed">가능합니다. 이동 페이스·식사·휴식 시간을 아이 기준으로 조정하고, 필요 시 유모차·카시트 등도 상담 단계에서 함께 맞춥니다.</div></div>
+                    </div>
+                    <div class="border border-slate-200 rounded-2xl overflow-hidden bg-white">
+                        <input type="checkbox" id="vq5" class="hidden faq-input">
+                        <label for="vq5" class="flex justify-between items-center gap-3 p-5 cursor-pointer font-bold text-sm hover:bg-slate-50">차량·기사는 포함되나요? <i class="fas fa-chevron-down arrow transition-transform text-slate-400"></i></label>
+                        <div class="faq-content px-5 text-sm text-slate-500"><div class="pb-5 border-t border-slate-100 pt-3 leading-relaxed">제주 상품은 기본적으로 차량·기사 포함으로 설계합니다. 해외는 일정·인원에 따라 전용 차량 또는 대중교통 조합을 제안합니다.</div></div>
+                    </div>
+                    <div class="border border-slate-200 rounded-2xl overflow-hidden bg-white">
+                        <input type="checkbox" id="vq6" class="hidden faq-input">
+                        <label for="vq6" class="flex justify-between items-center gap-3 p-5 cursor-pointer font-bold text-sm hover:bg-slate-50">인솔 범위는 어디까지인가요? <i class="fas fa-chevron-down arrow transition-transform text-slate-400"></i></label>
+                        <div class="faq-content px-5 text-sm text-slate-500"><div class="pb-5 border-t border-slate-100 pt-3 leading-relaxed">기본은 일정 설계·예약·현지 안내입니다. VIP·요청 시 대표 직접 인솔도 가능합니다. 범위는 상담 때 확정합니다.</div></div>
+                    </div>
+                    <div class="border border-slate-200 rounded-2xl overflow-hidden bg-white">
+                        <input type="checkbox" id="vq7" class="hidden faq-input">
+                        <label for="vq7" class="flex justify-between items-center gap-3 p-5 cursor-pointer font-bold text-sm hover:bg-slate-50">주력 외 나라도 가능한가요? <i class="fas fa-chevron-down arrow transition-transform text-slate-400"></i></label>
+                        <div class="faq-content px-5 text-sm text-slate-500"><div class="pb-5 border-t border-slate-100 pt-3 leading-relaxed">가능합니다. 일본·중국·동남아·제주가 주력이고, 그 외는 전 세계 맞춤 투어로 설계합니다.</div></div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <section class="py-20 px-4 bg-slate-50">
-            <div class="max-w-3xl mx-auto text-center">
-                <div class="bg-blue-700 rounded-[2.5rem] p-10 text-white shadow-xl">
-                    <h2 class="text-2xl md:text-3xl font-black mb-3">맞춤 여행 상담</h2>
-                    <p class="text-blue-100 mb-8 text-sm">희망 지역·일정·동행 구성을 남겨 주시면 초안을 안내드립니다.</p>
-                    <div class="flex flex-col sm:flex-row justify-center gap-3">
-                        <a href="tel:0335622551" class="bg-white text-blue-800 font-black px-6 py-3 rounded-xl" data-ga="vip_call_office">033-562-2551</a>
-                        <a href="tel:01094437881" class="bg-white/10 border border-white/30 font-black px-6 py-3 rounded-xl" data-ga="vip_call_ceo">이재명 대표 직통</a>
-                        <a href="https://pf.kakao.com/_fxjxiQn/chat" target="_blank" rel="noopener" class="bg-yellow-400 text-slate-900 font-black px-6 py-3 rounded-xl" data-ga="vip_kakao_bottom">카카오톡</a>
-                    </div>
+        <section class="py-16 px-4 bg-slate-900 text-white">
+            <div class="max-w-3xl mx-auto text-center fade-up">
+                <h2 class="display text-3xl font-bold mb-3">지금 바로 조건을 남겨 주세요</h2>
+                <p class="text-slate-300 mb-8 text-sm">24시간 내 1인 예상 금액으로 답합니다.</p>
+                <div class="flex flex-col sm:flex-row justify-center gap-3">
+                    <a href="#consult" class="bg-white text-slate-900 font-black px-6 py-3.5 rounded-xl" data-ga="vip_bottom_form">상담 폼 작성</a>
+                    <a href="https://pf.kakao.com/_fxjxiQn/chat" target="_blank" rel="noopener" class="bg-yellow-400 text-slate-900 font-black px-6 py-3.5 rounded-xl" data-ga="vip_bottom_kakao">카카오톡</a>
                 </div>
             </div>
         </section>
     </main>
 
-    <footer class="bg-slate-900 text-white py-12 px-4">
+    <footer class="bg-slate-950 text-white py-12 px-4 border-t border-white/5">
         <div class="max-w-6xl mx-auto text-[11px] opacity-70 leading-loose">
             <p class="mb-3"><a href="./" class="underline underline-offset-2 hover:text-white">← 학교·관공서 연수 홈으로</a></p>
             <p>(주)투어메이커 | 대표: 이재명 | TEL: 033-562-2551</p>
@@ -255,16 +410,30 @@
     </footer>
 
     <div class="fixed bottom-4 left-3 right-3 z-[100] md:hidden flex gap-2">
-        <a href="tel:0335622551" class="flex-1 bg-blue-700 text-white py-3.5 rounded-2xl font-black text-center shadow-2xl text-sm" data-ga="vip_sticky_call">전화 상담</a>
+        <a href="#consult" class="flex-1 bg-cyan-800 text-white py-3.5 rounded-2xl font-black text-center shadow-2xl text-sm" data-ga="vip_sticky_form">상담 신청</a>
         <a href="https://pf.kakao.com/_fxjxiQn/chat" target="_blank" rel="noopener" class="flex-1 bg-yellow-400 text-slate-900 py-3.5 rounded-2xl font-black text-center shadow-2xl text-sm" data-ga="vip_sticky_kakao">카톡 상담</a>
     </div>
 
     <script>
         document.querySelectorAll('[data-ga]').forEach(el=>{
             el.addEventListener('click', ()=>{
-                const name = el.getAttribute('data-ga');
-                try { gtag('event', name, { event_category: 'engagement' }); } catch(e) {}
+                try { gtag('event', el.getAttribute('data-ga'), { event_category:'engagement' }); } catch(e) {}
             });
+        });
+        if (new URLSearchParams(location.search).get('sent') === '1') {
+            const box = document.getElementById('consult-sent');
+            if (box) box.classList.remove('hidden');
+        }
+        const els = document.querySelectorAll('.fade-up');
+        const io = ('IntersectionObserver' in window)
+            ? new IntersectionObserver((entries)=>{
+                entries.forEach(e=>{ if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+            }, { threshold:0.12 })
+            : null;
+        els.forEach((el,i)=>{
+            if (el.closest('header')) setTimeout(()=>el.classList.add('in'), 80+i*70);
+            else if (io) io.observe(el);
+            else el.classList.add('in');
         });
     </script>
 </body>
