@@ -170,6 +170,10 @@
             background-color: #1e293b; border-bottom-left-radius: 1rem; border-bottom-right-radius: 1rem; z-index: 20;
         }
         .phone-mockup:hover { transform: translateY(-10px) scale(1.02); }
+        @media (max-width:768px){
+            .hero-bg h1 { font-size: 1.85rem; line-height: 1.25; }
+            #flagship .phone-frame { height: 420px; width: 220px; }
+        }
     </style>
 </head>
 
@@ -257,7 +261,7 @@
                     </div>
                     <div class="bg-slate-50 border border-slate-100 rounded-2xl p-6 text-center md:text-left">
                         <p class="text-[11px] font-bold text-blue-600 tracking-widest uppercase mb-2">IP Registered</p>
-                        <p class="font-black text-slate-900 text-base leading-snug">스마트 가이드북 — 한국저작권위원회 컴퓨터프로그램 등록 <span class="text-blue-700">C-2026-059022</span></p>
+                        <p class="font-black text-slate-900 text-base leading-snug">스마트 가이드북 — <span class="text-blue-700">한국저작권위원회</span> 컴퓨터프로그램 등록</p>
                     </div>
                     <div class="bg-slate-50 border border-slate-100 rounded-2xl p-6 text-center md:text-left">
                         <p class="text-[11px] font-bold text-blue-600 tracking-widest uppercase mb-2">Public Procurement</p>
@@ -320,15 +324,7 @@
                         <p class="text-sm text-slate-500 leading-relaxed">선금·착수·완료·최종 등 계약 단계에 맞춰 정산 서류와 증빙을 준비. 항공·현지·국내 별첨을 학교·기관 제출 형식으로 통합합니다.</p>
                     </div>
                 </div>
-                <p class="text-center text-sm text-slate-500 mb-6 max-w-xl mx-auto"><i class="fas fa-lock text-slate-400 mr-1"></i> 행정·정산은 투어메이커 내부 디지털 시스템으로 운영합니다. 대외 공개 데모는 <strong>하단 샘플</strong>을 확인해 주세요.</p>
-                <div class="flex flex-col sm:flex-row justify-center gap-4">
-                    <a href="#portfolio" class="inline-flex items-center justify-center gap-2 bg-blue-700 text-white px-8 py-4 rounded-2xl font-black hover:bg-blue-800 transition shadow-lg" data-ga="click_portfolio_cta">
-                        <i class="fas fa-list-check"></i> 수행 실적 보기
-                    </a>
-                    <a href="#copyright" class="inline-flex items-center justify-center gap-2 bg-white border border-slate-200 text-slate-700 px-8 py-4 rounded-2xl font-black hover:bg-slate-50 transition shadow-sm" data-ga="click_copyright_cta">
-                        <i class="fas fa-certificate"></i> 가이드북·저작권 보기
-                    </a>
-                </div>
+                <p class="text-center text-sm text-slate-500 max-w-xl mx-auto"><i class="fas fa-lock text-slate-400 mr-1"></i> 행정·정산은 투어메이커 내부 디지털 시스템으로 운영합니다.</p>
             </div>
         </section>
 
@@ -339,7 +335,7 @@
                     <span class="text-blue-600 font-bold text-xs tracking-widest uppercase">Portfolio</span>
                     <h2 class="text-3xl font-black text-slate-900 mt-4 mb-4 italic leading-tight">주요 수행 실적<br><span class="text-blue-600 not-italic">데이터로 증명하는 수행 실적</span></h2>
                     <p class="text-slate-500">투어메이커의 발자취는 곧 고객의 신뢰입니다. (스마트 가이드북·현장 핸드링 완수 실적 중심 · 최신순)</p>
-                    <p class="text-slate-400 text-xs mt-2">기본 화면은 최근 수행부터 표시합니다. 가이드북 원문은 공개하지 않으며, 체험은 <a href="#guidebook-biz" class="text-blue-600 font-bold underline">하단 샘플 3건</a>만 가능합니다.</p>
+                    <p class="text-slate-400 text-xs mt-2">기본 화면은 최근 수행부터 표시합니다. 가이드북 원문은 공개하지 않습니다.</p>
                 </div>
 
                 <div class="flex justify-center flex-wrap gap-2 mb-10" id="filter-container"></div>
@@ -373,17 +369,19 @@
                                     <i class="fab fa-youtube text-lg"></i> <span>홍보영상 보기</span>
                                 </a>
                                 <a href="#contact" class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-white/10 text-white border border-white/30 px-8 py-4 rounded-2xl font-black hover:bg-white/20 transition" data-ga="click_flagship_contact">
-                                    <span>해당 가이드북 상담</span>
+                                    <span>유사 연수 상담</span>
                                 </a>
                             </div>
                         </div>
                         <div class="w-full lg:w-5/12 max-w-sm shrink-0">
-                            <div class="relative mx-auto border-slate-800 bg-slate-800 border-[10px] rounded-[3rem] h-[550px] w-[280px] shadow-2xl overflow-hidden">
+                            <div class="phone-frame relative mx-auto border-slate-800 bg-slate-800 border-[10px] rounded-[3rem] h-[550px] w-[280px] max-w-full shadow-2xl overflow-hidden">
                                 <img src="./shanghai-lenovo-future-center.jpg" class="w-full h-full object-cover object-left" alt="상해 레노버 미래센터 · 상해·항주 연수" loading="lazy">
-                                <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-900/40 to-transparent flex flex-col items-center justify-end p-6 text-center">
+                                <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-900/40 to-transparent flex flex-col items-center justify-end p-5 md:p-6 text-center">
                                     <span class="text-[10px] font-black tracking-widest uppercase text-cyan-300 mb-2">Private · 상담 전용</span>
-                                    <p class="text-white font-black text-sm leading-snug mb-3">강원대 글로컬 패스파인더<br>본 가이드북은 비공개</p>
-                                    <a href="#contact" class="inline-flex items-center gap-2 bg-white text-indigo-900 text-xs font-black px-4 py-2.5 rounded-full" data-ga="click_flagship_locked">상담으로 안내받기</a>
+                                    <p class="text-white font-black text-sm leading-snug">
+                                        <span class="block">강원대 글로컬 패스파인더</span>
+                                        <span class="block mt-1.5 text-slate-300 font-bold text-xs">본 가이드북은 비공개입니다</span>
+                                    </p>
                                 </div>
                             </div>
                         </div>
@@ -630,10 +628,6 @@
                         </div>
                     </div>
                 </div>
-                <p class="text-center text-sm text-slate-500 mt-8">
-                    가족·친목·VIP 맞춤 여행은
-                    <a href="./vip.html" class="text-blue-600 font-bold underline underline-offset-2" data-ga="click_faq_vip_link">별도 안내 페이지</a>에서 확인하세요.
-                </p>
             </div>
         </section>
 
@@ -686,10 +680,12 @@
                             <p class="text-[11px] font-bold text-slate-500 tracking-widest uppercase mb-2">For Travel Agencies · Planners</p>
                             <h2 class="text-2xl md:text-3xl font-black text-slate-900 leading-tight">여행사·기획사 스마트 가이드북 제작</h2>
                             <p class="text-slate-500 mt-3 text-sm md:text-base leading-relaxed">
-                                자체 상품·단체 일정에 얹는 스마트 가이드북 제작·납품·라이선스를 상담합니다. 전담: 조혁 이사.
+                                자체 상품·단체 일정에 얹는<br class="hidden sm:inline">
+                                스마트 가이드북 제작·납품·라이선스를 상담합니다.<br>
+                                <span class="text-slate-700 font-bold">전담: 조혁 이사</span>
                             </p>
                         </div>
-                        <div class="flex flex-col sm:flex-row gap-3 shrink-0">
+                        <div class="flex flex-col sm:flex-row gap-3 shrink-0 w-full lg:w-auto">
                             <a href="https://pf.kakao.com/_fxjxiQn/chat" target="_blank" rel="noopener"
                                class="inline-flex items-center justify-center gap-2 rounded-xl bg-yellow-400 hover:bg-yellow-500 text-slate-900 font-black px-5 py-3 text-sm transition"
                                data-ga="cta_guidebook_biz_kakao">
@@ -711,8 +707,12 @@
                     <div class="bg-rose-50 border border-rose-200 rounded-2xl p-4 md:p-5 mb-8">
                         <p class="text-rose-900 font-bold text-xs md:text-sm flex items-start gap-2 leading-relaxed">
                             <i class="fas fa-ban mt-0.5 shrink-0"></i>
-                            <span>스마트 가이드북의 UI·구조·기능·표현을 무단 복제·유사 구현·상업적 도용하는 행위를 금지합니다. 등록 저작물(C-2026-059022) 침해 시 민·형사상 조치가 가능합니다.
-                            <a href="#copyright" class="underline underline-offset-2 font-black" data-ga="click_biz_to_copyright">등록증 확인 →</a></span>
+                            <span>
+                                스마트 가이드북의 UI·구조·기능·표현을<br class="hidden sm:inline">
+                                무단 복제·유사 구현·상업적 도용하는 행위를 금지합니다.<br>
+                                등록 저작물(C-2026-059022) 침해 시 민·형사상 조치가 가능합니다.
+                                <a href="#copyright" class="underline underline-offset-2 font-black whitespace-nowrap" data-ga="click_biz_to_copyright">등록증 확인 →</a>
+                            </span>
                         </p>
                     </div>
 
@@ -720,9 +720,9 @@
                         <h3 class="font-black text-slate-900 text-lg mb-1">공개 체험 샘플 3건</h3>
                         <p class="text-xs text-slate-500">실제 수행 가이드북 전체는 상담·계약 고객에게만 안내합니다.</p>
                     </div>
-                    <div class="grid md:grid-cols-3 gap-4">
+                    <div class="grid sm:grid-cols-2 md:grid-cols-3 gap-4">
                         <a href="https://indadady.github.io/260908_Jeju/" target="_blank" rel="noopener" class="block bg-white rounded-2xl border border-slate-200 overflow-hidden hover:border-cyan-300 hover:shadow-md transition" data-ga="click_demo_hwangji_jeju">
-                            <img src="https://images.unsplash.com/photo-1559827260-dc66d52bef19?q=80&w=800&auto=format&fit=crop" class="w-full h-36 object-cover" alt="제주 문화탐방 샘플" loading="lazy">
+                            <img src="https://indadady.github.io/260908_Jeju/assets/images/og-thumb.jpg?v=20260907" class="w-full h-40 object-cover" alt="황지정보산업고 제주 문화탐방 가이드북 썸네일" loading="lazy" decoding="async">
                             <div class="p-4">
                                 <span class="text-[10px] font-black text-cyan-600 bg-cyan-50 px-2 py-1 rounded-md mb-2 inline-block">학교 제주문화탐방</span>
                                 <h4 class="font-black text-slate-900 text-sm mb-3 leading-snug">황지정보산업고 제주 3박 4일</h4>
@@ -730,15 +730,15 @@
                             </div>
                         </a>
                         <a href="https://indadady.github.io/260908_Osaka/" target="_blank" rel="noopener" class="block bg-white rounded-2xl border border-slate-200 overflow-hidden hover:border-blue-300 hover:shadow-md transition" data-ga="click_demo_gohan_osaka">
-                            <img src="https://images.unsplash.com/photo-1590559899731-a382839e5549?q=80&w=800&auto=format&fit=crop" class="w-full h-36 object-cover" alt="오사카 문화탐방 샘플" loading="lazy">
+                            <img src="https://indadady.github.io/260908_Osaka/assets/images/og-thumb.jpg" class="w-full h-40 object-cover" alt="고한중 오사카 해외문화탐방 가이드북 썸네일" loading="lazy" decoding="async">
                             <div class="p-4">
                                 <span class="text-[10px] font-black text-blue-600 bg-blue-50 px-2 py-1 rounded-md mb-2 inline-block">학교 해외문화탐방</span>
                                 <h4 class="font-black text-slate-900 text-sm mb-3 leading-snug">고한중학교 오사카·교토·USJ</h4>
                                 <span class="inline-flex items-center gap-1.5 text-xs font-bold text-blue-700">체험하기 <i class="fas fa-arrow-right text-[10px]"></i></span>
                             </div>
                         </a>
-                        <a href="https://indadady.github.io/260903_Taebaek/" target="_blank" rel="noopener" class="block bg-white rounded-2xl border border-slate-200 overflow-hidden hover:border-emerald-300 hover:shadow-md transition" data-ga="click_demo_taebaek">
-                            <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?q=80&w=800&auto=format&fit=crop" class="w-full h-36 object-cover" alt="태백해설사 교육 샘플" loading="lazy">
+                        <a href="https://indadady.github.io/260903_Taebaek/" target="_blank" rel="noopener" class="block bg-white rounded-2xl border border-slate-200 overflow-hidden hover:border-emerald-300 hover:shadow-md transition sm:col-span-2 md:col-span-1" data-ga="click_demo_taebaek">
+                            <img src="https://indadady.github.io/260903_Taebaek/assets/images/og-thumb.jpg" class="w-full h-40 object-cover" alt="태백해설사 심화교육 가이드북 썸네일" loading="lazy" decoding="async">
                             <div class="p-4">
                                 <span class="text-[10px] font-black text-emerald-700 bg-emerald-50 px-2 py-1 rounded-md mb-2 inline-block">공공·지질공원 교육</span>
                                 <h4 class="font-black text-slate-900 text-sm mb-3 leading-snug">태백해설사 1박 2일 심화교육</h4>
@@ -779,14 +779,14 @@
                     </ul>
                 </div>
             </div>
-            <p class="max-w-6xl mx-auto mt-10 text-[10px] opacity-40">© 2024–2026 (주)투어메이커. All rights reserved.</p>
+            <p class="max-w-6xl mx-auto mt-10 text-[10px] opacity-40 pb-20 md:pb-0">© 2024–2026 (주)투어메이커. All rights reserved.</p>
         </footer>
     </main>
 
     <!-- Mobile Sticky CTA -->
-    <div class="fixed bottom-6 left-4 right-4 z-[100] md:hidden flex gap-2">
-        <a href="tel:0335622551" class="flex-1 bg-blue-700 text-white py-4 rounded-2xl font-black text-center shadow-2xl border border-blue-600" data-ga="cta_sticky_call">사무실 전화</a>
-        <a href="https://pf.kakao.com/_fxjxiQn/chat" target="_blank" rel="noopener" class="flex-1 bg-yellow-400 text-slate-900 py-4 rounded-2xl font-black text-center shadow-2xl border border-yellow-300" data-ga="cta_sticky_kakao">카톡 상담</a>
+    <div class="fixed bottom-4 left-3 right-3 z-[100] md:hidden flex gap-2 safe-area-pb">
+        <a href="tel:0335622551" class="flex-1 bg-blue-700 text-white py-3.5 rounded-2xl font-black text-center shadow-2xl border border-blue-600 text-sm" data-ga="cta_sticky_call">사무실 전화</a>
+        <a href="https://pf.kakao.com/_fxjxiQn/chat" target="_blank" rel="noopener" class="flex-1 bg-yellow-400 text-slate-900 py-3.5 rounded-2xl font-black text-center shadow-2xl border border-yellow-300 text-sm" data-ga="cta_sticky_kakao">카톡 상담</a>
     </div>
 
     <script>
@@ -978,7 +978,6 @@
                         <h4 class="font-black text-slate-900 text-sm md:text-base mb-2 leading-tight">${item.title}</h4>
                         <p class="text-xs text-slate-500 leading-relaxed mb-4">${item.desc}</p>
                     </div>
-                    <span class="inline-flex items-center gap-1 text-[11px] font-bold text-slate-400 mt-2"><i class="fas fa-lock"></i> 가이드북 비공개 · 샘플은 하단 체험</span>
                 </div>
             `).join('');
 
