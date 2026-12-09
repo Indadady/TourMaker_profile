@@ -12,14 +12,14 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>가족·친목·VIP 맞춤 여행 | (주)투어메이커</title>
-    <meta name="description" content="부모님 모시고, 아이 데리고 — 눈치 볼 일 없는 맞춤 여행. 일본·중국·동남아·제주부터 전 세계까지, 문의 주시면 일정과 견적을 안내합니다." />
+    <meta name="description" content="사람을 보고 일정을 짭니다. 부모님 모시고, 아이 데리고 — 눈치 볼 일 없는 맞춤 여행. 일본·중국·동남아·제주부터 전 세계까지." />
     <meta name="robots" content="index,follow" />
     <link rel="canonical" href="https://tourmaker.kr/vip.html" />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="(주)투어메이커" />
     <meta property="og:title" content="가족·친목·VIP 맞춤 여행 | (주)투어메이커" />
-    <meta property="og:description" content="종합여행업 투어메이커. 가족·친목·VIP 맞춤 여행을 기획·운영합니다." />
+    <meta property="og:description" content="사람을 보고 일정을 짭니다. 가족·친목·VIP 맞춤 여행을 기획·운영합니다." />
     <meta property="og:url" content="https://tourmaker.kr/vip.html" />
     <meta property="og:image" content="https://tourmaker.kr/logo_paper.jpg" />
 
@@ -33,13 +33,39 @@
         body { font-family: 'Noto Sans KR', sans-serif; background: #f8f9fa; color: #334155; }
         section { scroll-margin-top: 80px; }
         .hero-vip {
-            background:
-                linear-gradient(125deg, rgba(15,23,42,.82) 0%, rgba(30,58,138,.62) 50%, rgba(15,23,42,.78) 100%),
-                url('https://indadady.github.io/260908_Osaka/assets/images/og-thumb.jpg') center/cover no-repeat;
+            position: relative;
             min-height: 88vh;
+            overflow: hidden;
+            display: flex;
+            align-items: flex-end;
+            background: #0f172a;
         }
+        @media (min-width: 768px) {
+            .hero-vip { align-items: center; }
+        }
+        .hero-slides {
+            position: absolute; inset: 0; z-index: 0;
+        }
+        .hero-slide {
+            position: absolute; inset: 0; width: 100%; height: 100%;
+            object-fit: cover; object-position: center;
+            opacity: 0;
+            transition: opacity 1.2s ease;
+            pointer-events: none;
+        }
+        .hero-slide.is-active { opacity: 1; z-index: 1; }
+        .hero-overlay {
+            position: absolute; inset: 0; z-index: 2;
+            background: rgba(15, 23, 42, 0.45);
+            pointer-events: none;
+        }
+        .hero-content { position: relative; z-index: 3; }
         .fade-up { opacity: 0; transform: translateY(16px); transition: opacity .65s ease, transform .65s ease; }
         .fade-up.in { opacity: 1; transform: none; }
+        @media (prefers-reduced-motion: reduce) {
+            .hero-slide { transition: none; }
+            .fade-up { opacity: 1; transform: none; transition: none; }
+        }
         .dest-card { position: relative; overflow: hidden; min-height: 300px; }
         .dest-card img { transition: transform 1s ease; }
         .dest-card:hover img { transform: scale(1.04); }
@@ -76,14 +102,62 @@
         </div>
     </nav>
 
-    <header class="hero-vip text-white flex items-end md:items-center pt-24 pb-16 px-4">
-        <div class="max-w-5xl mx-auto w-full">
+    <header class="hero-vip text-white pt-24 pb-16 px-4" aria-label="맞춤 여행 소개">
+        <div class="hero-slides" aria-hidden="true">
+            <img
+                class="hero-slide is-active"
+                src="https://indadady.github.io/260908_Osaka/assets/images/og-thumb.jpg"
+                alt=""
+                width="1920"
+                height="1272"
+                fetchpriority="high"
+                decoding="async"
+            />
+            <img
+                class="hero-slide object-left"
+                data-src="./shanghai-lenovo-future-center.jpg"
+                alt=""
+                width="1200"
+                height="1600"
+                decoding="async"
+            />
+            <img
+                class="hero-slide"
+                data-src="https://indadady.github.io/261113_Danang/assets/images/og-thumb.jpg"
+                alt=""
+                width="1920"
+                height="1080"
+                decoding="async"
+            />
+            <img
+                class="hero-slide"
+                data-src="./assets/hero-sydney.jpg"
+                alt=""
+                width="1024"
+                height="576"
+                decoding="async"
+            />
+            <img
+                class="hero-slide"
+                data-src="https://indadady.github.io/260908_Jeju/assets/images/og-thumb.jpg?v=20260907"
+                alt=""
+                width="1920"
+                height="1251"
+                decoding="async"
+            />
+        </div>
+        <div class="hero-overlay" aria-hidden="true"></div>
+
+        <div class="hero-content max-w-5xl mx-auto w-full">
             <p class="text-xs md:text-sm font-bold tracking-wide text-cyan-200 mb-4 fade-up">TOURMAKER · 종합여행업</p>
             <h1 class="text-3xl md:text-5xl font-black leading-tight mb-5 fade-up" style="transition-delay:.08s">
-                부모님 모시고,<br class="sm:hidden"> 아이 데리고 —<br>
-                <span class="text-cyan-200">눈치 볼 일 없는</span><br class="sm:hidden"> 맞춤 여행
+                사람을 보고<br class="sm:hidden"> 일정을 짭니다
             </h1>
-            <p class="text-slate-200 text-base md:text-lg max-w-xl leading-relaxed mb-3 fade-up" style="transition-delay:.14s">
+            <p class="text-slate-100 text-base md:text-xl max-w-xl leading-relaxed mb-3 font-medium fade-up" style="transition-delay:.14s">
+                부모님 모시고, 아이 데리고 —<br>
+                눈치 볼 일 없는 맞춤 여행
+            </p>
+            <p class="text-sm md:text-base text-slate-200/95 mb-3 fade-up" style="transition-delay:.16s">
                 일본·중국·동남아·제주부터<br class="sm:hidden">
                 전 세계까지, 문의 주시면<br class="sm:hidden">
                 일정과 견적을 맞춰 드립니다.
@@ -388,17 +462,55 @@
             const box = document.getElementById('consult-sent');
             if (box) box.classList.remove('hidden');
         }
+
+        /* Hero crossfade: Osaka → Shanghai → Da Nang → English → Jeju */
+        (function(){
+            const slides = Array.from(document.querySelectorAll('.hero-slide'));
+            if (!slides.length) return;
+
+            function hydrate(slide){
+                const src = slide.getAttribute('data-src');
+                if (!src || slide.getAttribute('src')) return;
+                slide.setAttribute('src', src);
+                slide.removeAttribute('data-src');
+            }
+
+            // Warm the next frames after first paint so mobile first image stays priority
+            requestAnimationFrame(()=>{
+                slides.slice(1).forEach((slide, i)=>{
+                    setTimeout(()=> hydrate(slide), 400 + i * 350);
+                });
+            });
+
+            const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            if (reduceMotion || slides.length < 2) return;
+
+            let index = 0;
+            setInterval(()=>{
+                const next = (index + 1) % slides.length;
+                hydrate(slides[next]);
+                slides[index].classList.remove('is-active');
+                slides[next].classList.add('is-active');
+                index = next;
+            }, 8000);
+        })();
+
         const els = document.querySelectorAll('.fade-up');
-        const io = ('IntersectionObserver' in window)
-            ? new IntersectionObserver((entries)=>{
-                entries.forEach(e=>{ if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-            }, { threshold: 0.12 })
-            : null;
-        els.forEach((el, i)=>{
-            if (el.closest('header')) setTimeout(()=> el.classList.add('in'), 60 + i * 60);
-            else if (io) io.observe(el);
-            else el.classList.add('in');
-        });
+        const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reduceMotion) {
+            els.forEach(el=> el.classList.add('in'));
+        } else {
+            const io = ('IntersectionObserver' in window)
+                ? new IntersectionObserver((entries)=>{
+                    entries.forEach(e=>{ if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+                }, { threshold: 0.12 })
+                : null;
+            els.forEach((el, i)=>{
+                if (el.closest('header')) setTimeout(()=> el.classList.add('in'), 60 + i * 60);
+                else if (io) io.observe(el);
+                else el.classList.add('in');
+            });
+        }
     </script>
 </body>
 </html>
