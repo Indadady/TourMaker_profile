@@ -31,6 +31,16 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://tourmaker.kr/newzealand-custom.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://tourmaker.kr/australia-custom.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://tourmaker.kr/privacy.html</loc>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
