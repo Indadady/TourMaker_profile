@@ -12,7 +12,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>가족·친목·VIP 맞춤 여행 | (주)투어메이커</title>
-    <meta name="description" content="사람을 보고 일정을 짭니다. 같은 곳도 팀마다 다른 일정 — 가족·동호회·친목회·기업. 일본·중국·동남아·제주부터 전 세계까지." />
+    <meta name="description" content="사람을 보고 일정을 짭니다. 같은 곳도 팀마다 다른 일정 — 가족·동호회·친목회·기업. 일본·중국·동남아·제주·뉴질랜드부터 전 세계까지." />
     <meta name="robots" content="index,follow" />
     <link rel="canonical" href="https://tourmaker.kr/vip.html" />
 
@@ -185,6 +185,14 @@
             />
             <img
                 class="hero-slide"
+                data-src="./assets/dest-nz.jpg"
+                alt=""
+                width="1920"
+                height="1280"
+                decoding="async"
+            />
+            <img
+                class="hero-slide"
                 data-src="https://indadady.github.io/260908_Jeju/assets/images/og-thumb.jpg?v=20260907"
                 alt=""
                 width="1920"
@@ -211,7 +219,7 @@
                 가족 · 동호회 · 친목회 · 기업
             </p>
             <p class="text-sm md:text-base text-slate-200/95 mb-3 fade-up" style="transition-delay:.16s">
-                일본·중국·동남아·제주부터<br class="sm:hidden">
+                일본·중국·동남아·제주·뉴질랜드부터<br class="sm:hidden">
                 전 세계까지, 문의 주시면<br class="sm:hidden">
                 일정과 견적을 맞춰 드립니다.
             </p>
@@ -249,8 +257,8 @@
                         가까운 여행부터,<br class="sm:hidden"> 먼 여행까지
                     </h2>
                     <p class="text-slate-500 leading-relaxed text-sm md:text-base">
-                        많이 찾는 일본·중국·동남아·제주를 예시로 보여 드립니다.<br class="hidden sm:inline">
-                        그 외 목적지도 종합여행업으로 전 세계 맞춤 설계가 가능합니다.<br>
+                        많이 찾는 일본·중국·동남아·제주·뉴질랜드를 예시로 보여 드립니다.<br class="hidden sm:inline">
+                        호주·유럽·미주 등 그 외 목적지도 종합여행업으로 맞춤 설계가 가능합니다.<br>
                         일정·견적은 문의 주시면 맞춰 드립니다.
                     </p>
                 </div>
@@ -319,12 +327,28 @@
                             <a href="#consult" class="text-sm font-black text-amber-300" data-ga="vip_dest_jeju">상담 신청 →</a>
                         </div>
                     </article>
+
+                    <article class="dest-card rounded-[1.5rem] fade-up">
+                        <img src="./assets/dest-nz.jpg" alt="뉴질랜드 퀸스타운 호수와 설산" class="absolute inset-0 w-full h-full object-cover" loading="lazy" decoding="async" width="1920" height="1280">
+                        <div class="veil absolute inset-0"></div>
+                        <div class="relative z-10 h-full flex flex-col justify-end p-6 md:p-7 text-white">
+                            <h3 class="text-2xl font-black mb-3">뉴질랜드</h3>
+                            <div class="flex flex-wrap gap-2 mb-3">
+                                <span class="chip">오클랜드·퀸스타운</span>
+                                <span class="chip">북남섬 맞춤</span>
+                                <span class="chip">호주 연계</span>
+                            </div>
+                            <p class="text-sm text-slate-200 leading-relaxed mb-2">자연·도시 비중과 이동 페이스를<br class="sm:hidden">가족·친목 일정에 맞춰 설계합니다.</p>
+                            <p class="text-[11px] text-slate-300 mb-4">항공·시즌에 따라 변동 — 상담 시 확정</p>
+                            <a href="#consult" class="text-sm font-black text-amber-300" data-ga="vip_dest_nz">상담 신청 →</a>
+                        </div>
+                    </article>
                 </div>
 
                 <div class="mt-8 md:mt-10 rounded-[1.5rem] bg-slate-900 text-white p-7 md:p-10 fade-up">
                     <h3 class="text-xl md:text-2xl font-black mb-3">전 세계 맞춤 여행도 가능합니다</h3>
                     <p class="text-slate-300 text-sm md:text-base leading-relaxed mb-6 max-w-2xl">
-                        유럽·미주·대양주·그 외 아시아까지.<br>
+                        호주·유럽·미주·그 외 아시아까지.<br>
                         원하시는 도시와 일정만 알려주시면<br class="sm:hidden">
                         항공·숙소·동선까지 한 번에 설계합니다.
                     </p>
@@ -403,6 +427,8 @@
                                     <option>중국</option>
                                     <option>동남아</option>
                                     <option>제주</option>
+                                    <option>뉴질랜드</option>
+                                    <option>호주</option>
                                     <option>전 세계 맞춤</option>
                                     <option>아직 미정</option>
                                 </select>
@@ -516,7 +542,7 @@
             if (box) box.classList.remove('hidden');
         }
 
-        /* Hero crossfade: Osaka → Shanghai → Da Nang → English → Jeju (mobile + desktop) */
+        /* Hero crossfade: Osaka → Shanghai → Da Nang → Sydney → NZ → Jeju (mobile + desktop) */
         (function(){
             const slides = Array.from(document.querySelectorAll('.hero-slide'));
             const prevBtn = document.getElementById('hero-prev');
