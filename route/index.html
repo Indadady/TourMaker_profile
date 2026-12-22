@@ -258,9 +258,11 @@
         });
 
         const DAY_COLORS = ['#2563eb','#059669','#d97706','#7c3aed','#dc2626','#0891b2'];
-        const CACHE_KEY = 'tm_route_geocode_v2';
+        const CACHE_KEY = 'tm_route_geocode_v3';
+        const CACHE_TTL_MS = 30*24*60*60*1000;
         const KR = { minLat:33, maxLat:39.5, minLon:124, maxLon:132.5 };
         const NOM_PAUSE = 1100;
+        const FILLER_RE = /시내|주변|근처|인근|일대|관광|투어|방문|체험|이동/g;
         const LOGO_URL = LOGO_THUMB;
 
         let map, mapLayers = [], focusLegId = null, playMarker = null;
@@ -275,7 +277,19 @@
         function escapeHtml(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
 
         function readCache(){ try{ return JSON.parse(localStorage.getItem(CACHE_KEY)||'{}'); }catch(e){ return {}; } }
-        function writeCache(q,p){ try{ const a=readCache(); a[q]=p; localStorage.setItem(CACHE_KEY, JSON.stringify(a)); }catch(e){} }
+        function cacheGet(q){
+            const hit = readCache()[q];
+            if (!hit || typeof hit.lat!=='number') return null;
+            if (hit.t && Date.now()-hit.t > CACHE_TTL_MS) return null;
+            return hit;
+        }
+        function writeCache(q,p){
+            try{
+                const a=readCache();
+                a[q]={ lat:p.lat, lon:p.lon, display:p.display, city:p.city||'', t:Date.now() };
+                localStorage.setItem(CACHE_KEY, JSON.stringify(a));
+            }catch(e){}
+        }
 
         function bufferFactor(){ return state.bufferMode==='bus' ? 1.25 : 1.15; }
         function conservativeSec(nav){ return nav>0 ? Math.round(nav*bufferFactor()) : 0; }
@@ -429,12 +443,50 @@
             return null;
         }
 
-        function dayCentroid(spots){
-            const ok = spots.filter(s=>s.geocodeOk);
+        function medianNum(arr){
+            const a=[...arr].sort((x,y)=>x-y);
+            const m=Math.floor(a.length/2);
+            return a.length%2 ? a[m] : (a[m-1]+a[m])/2;
+        }
+        function dayMedian(spots, excludeId){
+            const ok = spots.filter(s=>s.geocodeOk && s.id!==excludeId);
             if(!ok.length) return null;
-            const lat = ok.reduce((a,s)=>a+s.lat,0)/ok.length;
-            const lon = ok.reduce((a,s)=>a+s.lon,0)/ok.length;
-            return { lat, lon };
+            return { lat:medianNum(ok.map(s=>s.lat)), lon:medianNum(ok.map(s=>s.lon)) };
+        }
+        function isOverseasPoint(p){
+            return !p || p.lat<KR.minLat||p.lat>KR.maxLat||p.lon<KR.minLon||p.lon>KR.maxLon;
+        }
+        function outlierKm(a,b){
+            return (isOverseasPoint(a)||isOverseasPoint(b)) ? 120 : 80;
+        }
+        function isTransitSpot(spot){
+            return spot && (spot.kind==='transit' || isTransitLabel(spot.label+' '+(spot.raw||'')));
+        }
+        function parenInner(raw){
+            const m = String(raw||'').match(/[\(（]([^)）]+)[\)）]/);
+            return m ? m[1].trim() : '';
+        }
+        function cleanPlaceName(s){
+            return String(s||'').replace(FILLER_RE,' ').replace(/[\(（][^)）]+[\)）]/g,' ').replace(/\s+/g,' ').trim();
+        }
+        function dayViewbox(day){
+            const first = day.spots.find(s=>s.geocodeOk && !s.geocodeSuspect);
+            if(!first) return '';
+            const d=0.8;
+            return `${first.lon-d},${first.lat+d},${first.lon+d},${first.lat-d}`;
+        }
+        function dayCity(day){
+            const hints = cityHintsForDay(day);
+            if (hints[0]) return hints[0];
+            const withCity = day.spots.find(s=>s.geocodeOk && s.city);
+            if (withCity) return withCity.city;
+            const first = day.spots.find(s=>s.geocodeOk && s.displayName);
+            if (first){
+                const parts = first.displayName.split(',').map(x=>x.trim()).filter(Boolean);
+                if (parts.length>=2) return parts[1];
+                return parts[0]||'';
+            }
+            return '';
         }
 
         function distKm(a,b){
@@ -444,71 +496,140 @@
             return 2*R*Math.asin(Math.sqrt(x));
         }
 
-        async function nominatimSearch(query){
+        async function nominatimSearch(query, viewbox){
             const q = query.trim();
             if(!q) return null;
-            const c = readCache()[q];
-            if (c && typeof c.lat==='number') return c;
+            const cacheKey = viewbox ? `${q}|vb:${viewbox}` : q;
+            const cached = cacheGet(cacheKey) || (!viewbox ? cacheGet(q) : null);
+            if (cached) return cached;
             const url = new URL('https://nominatim.openstreetmap.org/search');
             url.searchParams.set('q', q);
             url.searchParams.set('format','json');
             url.searchParams.set('limit','1');
+            url.searchParams.set('addressdetails','1');
+            if (viewbox){
+                url.searchParams.set('viewbox', viewbox);
+                url.searchParams.set('bounded','0');
+            }
             const res = await fetch(url.toString(), { headers:{'Accept-Language':'ko'} });
             if(!res.ok) throw new Error('Nominatim '+res.status);
             const data = await res.json();
             if(!data||!data[0]) return null;
-            const item = { lat:+data[0].lat, lon:+data[0].lon, display:data[0].display_name||q };
-            writeCache(q, item);
+            const addr = data[0].address||{};
+            const item = {
+                lat:+data[0].lat, lon:+data[0].lon, display:data[0].display_name||q,
+                city: addr.city||addr.town||addr.village||addr.county||addr.state||''
+            };
+            writeCache(cacheKey, item);
             return item;
         }
 
         function applyCoords(spot, hit){
             spot.lat = hit.lat; spot.lon = hit.lon; spot.geocodeOk = true; spot.displayName = hit.display;
+            spot.city = hit.city||spot.city||'';
             if (spot.lat<KR.minLat||spot.lat>KR.maxLat||spot.lon<KR.minLon||spot.lon>KR.maxLon) state.hasOverseas = true;
         }
 
-        async function geocodeSpot(spot, day, othersOk){
+        function buildQueries(spot, day, extraCity){
+            const queries = [];
+            const add = q => { q=String(q||'').trim(); if(q && !queries.includes(q)) queries.push(q); };
+            add(spot.searchQuery);
+            const inner = parenInner(spot.raw||spot.label);
+            if (inner) add(inner);
+            const cleaned = cleanPlaceName(spot.searchQuery||spot.label);
+            if (cleaned) add(cleaned);
+            const cities = cityHintsForDay(day);
+            if (extraCity) cities.unshift(extraCity);
+            [...new Set(cities)].forEach(c=>{
+                add(`${c} ${spot.searchQuery}`);
+                if (cleaned) add(`${c} ${cleaned}`);
+                if (inner) add(`${c} ${inner}`);
+            });
+            if (spot.label !== spot.searchQuery) add(spot.label);
+            return queries;
+        }
+
+        async function lookupQuery(q, viewbox, spot){
+            const cacheKey = viewbox ? `${q}|vb:${viewbox}` : q;
+            let hit = cacheGet(cacheKey) || cacheGet(q);
+            if (hit) return hit;
+            await sleep(NOM_PAUSE);
+            try { hit = await nominatimSearch(q, viewbox); } catch(e){ spot.geocodeError = e.message; }
+            if (!hit && viewbox){
+                await sleep(NOM_PAUSE);
+                try { hit = await nominatimSearch(q, ''); } catch(e){ spot.geocodeError = e.message; }
+            }
+            return hit;
+        }
+
+        async function geocodeSpot(spot, day, othersOk, extraCity){
+            spot.geocodeSuspect = false;
             const alias = lookupAlias(spot);
             if (alias){ applyCoords(spot, alias); return; }
 
-            const queries = [spot.searchQuery];
-            const cities = cityHintsForDay(day);
-            cities.forEach(c=> queries.push(`${c} ${spot.searchQuery}`));
-            if (spot.label !== spot.searchQuery) queries.push(spot.label);
-
-            for (let i=0;i<queries.length;i++){
-                const q = queries[i].trim();
-                if(!q) continue;
-                const cached = readCache()[q];
-                let hit = cached && typeof cached.lat==='number' ? cached : null;
-                if (!hit){
-                    if (i>0) await sleep(NOM_PAUSE);
-                    else {
-                        const c0 = readCache()[spot.searchQuery.trim()];
-                        if (!c0) await sleep(NOM_PAUSE);
-                    }
-                    try { hit = await nominatimSearch(q); } catch(e){ spot.geocodeError = e.message; }
-                }
-                if (hit){
+            const viewbox = dayViewbox(day);
+            const queries = buildQueries(spot, day, extraCity);
+            let farHit = null;
+            for (const q of queries){
+                const hit = await lookupQuery(q, viewbox, spot);
+                if (!hit) continue;
+                const med = dayMedian(othersOk, spot.id);
+                const far = med && !isTransitSpot(spot) && distKm(med, hit) > outlierKm(med, hit);
+                if (!far){
                     applyCoords(spot, hit);
-                    const cent = dayCentroid(othersOk.filter(s=>s.geocodeOk));
-                    if (cent && distKm(cent, hit) > 150) spot.geocodeSuspect = true;
                     return;
                 }
+                if (!farHit || (med && distKm(med, hit) < distKm(med, farHit))) farHit = hit;
+            }
+            if (farHit){
+                applyCoords(spot, farHit);
+                spot.geocodeSuspect = true;
+                return;
             }
             spot.geocodeOk = false;
             if (!spot.geocodeError) spot.geocodeError = '검색 결과 없음';
         }
 
+        async function refineDayOutliers(onStep){
+            for (const day of state.days){
+                const city = dayCity(day);
+                const med = dayMedian(day.spots);
+                const targets = day.spots.filter(spot=>{
+                    if (isTransitSpot(spot)) return false;
+                    if (!spot.geocodeOk) return true;
+                    if (!med) return false;
+                    return distKm(med, spot) > outlierKm(med, spot);
+                });
+                for (let i=0;i<targets.length;i++){
+                    const spot = targets[i];
+                    if (onStep) onStep(i, targets.length, `동선 보정 ${i+1}/${targets.length} · ${spot.label}`);
+                    spot.geocodeOk = false;
+                    spot.geocodeSuspect = false;
+                    await geocodeSpot(spot, day, day.spots, city);
+                    const med2 = dayMedian(day.spots, spot.id);
+                    if (spot.geocodeOk && med2 && !isTransitSpot(spot) && distKm(med2, spot) > outlierKm(med2, spot))
+                        spot.geocodeSuspect = true;
+                }
+            }
+            state.spotsFlat.forEach(spot=>{
+                if (!spot.geocodeOk || isTransitSpot(spot)) return;
+                const day = state.days.find(d=>d.dayNum===spot.dayNum);
+                const med = dayMedian(day.spots, spot.id);
+                if (med && distKm(med, spot) > outlierKm(med, spot)) spot.geocodeSuspect = true;
+            });
+        }
+
         async function geocodeAll(spots, onStep){
             let done=0;
             for (const spot of spots){
-                onStep(done, spots.length, '지오코딩: '+spot.label);
+                onStep(done, spots.length, `장소 검색 ${done+1}/${spots.length} · ${spot.label}`);
                 const day = state.days.find(d=>d.dayNum===spot.dayNum);
                 await geocodeSpot(spot, day, day.spots);
                 done++;
             }
-            onStep(done, spots.length, '지오코딩 완료');
+            onStep(done, spots.length, `장소 검색 ${done}/${spots.length}`);
+            await refineDayOutliers(onStep);
+            onStep(spots.length, spots.length, '장소 검색 완료');
         }
 
         function buildLegs(){
@@ -708,7 +829,7 @@
 
         function popupHtml(spot){
             const g=`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(spot.searchQuery)}`;
-            let w = spot.geocodeSuspect ? '<br><span class="badge warn">위치 오매칭 의심</span>' : '';
+            let w = spot.geocodeSuspect ? '<br><span class="badge warn">동선 이탈 의심</span>' : '';
             return `<strong>${escapeHtml(spot.label)}</strong>${w}<br>`+
                 (spot.displayName?`<small>${escapeHtml(spot.displayName)}</small><br>`:'')+
                 `<a href="${g}" target="_blank" rel="noopener">Google 지도 ↗</a>`;
@@ -747,7 +868,7 @@
             if(!fails.length&&!suspects.length){ box.classList.remove('is-on'); box.innerHTML=''; return; }
             box.classList.add('is-on'); box.innerHTML='';
             if(suspects.length){
-                box.innerHTML+='<p class="hint"><strong>위치 오매칭 의심</strong> — 같은 일차 다른 장소에서 150km 이상 떨어진 결과입니다. 검색어를 수정해 재검색하세요.</p>';
+                box.innerHTML+='<p class="hint"><strong>동선 이탈 의심</strong> — 같은 일차 중앙값에서 국내 80km·해외 120km 이상 떨어진 결과입니다. 검색어를 수정해 재검색하세요.</p>';
                 suspects.forEach(spot=>box.appendChild(failRow(spot,true)));
             }
             if(fails.length){
@@ -777,7 +898,7 @@
             spot.geocodeSuspect=false;
             setProgress(0,1,'재검색: '+spot.label);
             const day=state.days.find(d=>d.dayNum===spot.dayNum);
-            await geocodeSpot(spot, day, day.spots);
+            await geocodeSpot(spot, day, day.spots, dayCity(day));
             hideProgress();
             await recompute(false);
         }
