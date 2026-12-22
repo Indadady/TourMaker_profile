@@ -10,20 +10,20 @@
     </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>무료 동선 체크 | TOURMAKER</title>
+    <title>여행 동선 체크 | TOURMAKER</title>
     <meta name="description" content="일정을 붙여넣으면 OSRM 실제 도로 기준 이동시간·동선을 확인합니다. 무료 · 브라우저 안에서만 처리 · tourmaker.kr" />
     <meta name="robots" content="index,follow" />
     <link rel="canonical" href="https://tourmaker.kr/route/" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="(주)투어메이커" />
-    <meta property="og:title" content="무료 동선 체크 | TOURMAKER" />
+    <meta property="og:title" content="여행동선체크 | 투어메이커" />
     <meta property="og:description" content="카톡·엑셀 일정을 붙여넣고 실제 도로 동선·이동시간을 한눈에 확인하세요." />
     <meta property="og:url" content="https://tourmaker.kr/route/" />
     <meta property="og:image" content="https://tourmaker.kr/logo_paper.jpg" />
     <meta property="og:image:width" content="727" />
     <meta property="og:image:height" content="358" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="무료 동선 체크 | TOURMAKER" />
+    <meta name="twitter:title" content="여행 동선 체크 | 투어메이커" />
     <meta name="twitter:description" content="일정 붙여넣기 → 실제 도로 동선·보수 이동시간 체크" />
     <meta name="twitter:image" content="https://tourmaker.kr/logo_paper.jpg" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
@@ -47,14 +47,17 @@
         .topbar-actions a:hover{color:var(--brand);background:#f8fafc}
         .btn-kakao{background:#facc15!important;color:#0f172a!important;padding:8px 12px!important;border-radius:10px;box-shadow:0 1px 2px rgba(15,23,42,.08)}
         .btn-kakao:hover{background:#eab308!important}
+        .day-tabs-wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px;flex:1;min-width:0}
         .day-tabs{display:flex;flex-wrap:wrap;gap:6px;flex:1;min-width:0}
         .day-tabs button{min-height:40px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:#fff;font-weight:700;font-size:12px;color:var(--muted);cursor:pointer}
         .day-tabs button.is-active{background:var(--brand);border-color:var(--brand);color:#fff}
+        .day-add{min-height:40px;min-width:40px;padding:0;border-radius:999px;border:1px dashed var(--brand);background:#fff;font-weight:800;font-size:18px;line-height:1;color:var(--brand);cursor:pointer;flex-shrink:0}
+        .day-add:hover{background:#eff6ff}
         .app-layout{max-width:1280px;margin:0 auto;padding:12px 14px 24px;display:flex;flex-direction:column;gap:12px}
         @media(min-width:960px){
             .app-layout{display:grid;grid-template-columns:minmax(340px,420px) 1fr;gap:16px;align-items:start}
-            .right-col{position:sticky;top:72px}
-            .map-wrap{height:calc(100vh - 96px);min-height:480px;max-height:820px}
+            .right-col{position:sticky;top:76px;align-self:start;width:100%}
+            .map-wrap{height:calc(100vh - 96px);min-height:400px;max-height:none}
         }
         .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;box-shadow:0 1px 2px rgba(15,23,42,.04)}
         .card-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
@@ -88,6 +91,8 @@
         #map{width:100%;height:100%}
         .map-zoom{position:absolute;left:10px;bottom:10px;z-index:500;display:flex;flex-direction:column;gap:4px}
         .map-zoom button{width:40px;height:40px;border:0;border-radius:10px;background:#fff;font-weight:800;font-size:18px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+        .map-play{position:absolute;top:10px;right:10px;z-index:500;min-height:36px;padding:0 12px;border:0;border-radius:10px;background:#fff;font-weight:700;font-size:12px;color:var(--brand);cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+        .map-play.is-playing{background:var(--brand);color:#fff}
         .leg-list{margin-top:12px}
         .leg-list h3{margin:0 0 8px;font-size:13px;font-weight:800}
         .leg-item{display:block;width:100%;text-align:left;border:1px solid var(--line);border-radius:12px;background:#fff;padding:10px 12px;margin-bottom:6px;cursor:pointer;font:inherit}
@@ -101,11 +106,12 @@
         .hint{font-size:11px;color:var(--muted);margin-top:8px;line-height:1.55}
         .site-foot{max-width:1280px;margin:0 auto 24px;padding:0 14px;font-size:11px;color:var(--muted);text-align:center;line-height:1.6}
         .leaflet-control-zoom{display:none!important}
-        .pin-num{width:26px;height:26px;border-radius:999px;background:var(--brand);color:#fff;font-size:10px;font-weight:800;display:flex;align-items:center;justify-content:center;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.2)}
-        .pin-wrap{display:flex;flex-direction:column;align-items:center;gap:2px}
-        .pin-emoji{font-size:13px}
+        .pin-wrap{position:relative;width:32px;height:32px}
+        .pin-num{width:28px;height:28px;border-radius:999px;background:var(--brand);color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.2);margin:2px auto 0}
+        .pin-emoji-badge{position:absolute;top:0;right:-2px;font-size:11px;line-height:1;background:#fff;border:1px solid #e2e8f0;border-radius:999px;padding:1px 3px;box-shadow:0 1px 3px rgba(15,23,42,.15);pointer-events:none}
         .pin-fail .pin-num{background:#dc2626}
         .pin-suspect .pin-num{background:#d97706}
+        .play-icon{font-size:22px;line-height:1;filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))}
     </style>
 </head>
 <body>
@@ -115,7 +121,10 @@
                 <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgHfgIX70O5k6Anuo0UgALIdaG9jSga9auHu3uyz0uEirylGPAJnjN_qQbvEGMUvPqUQf_g9FMNUHRxlDcUBf4vZ3Mpy4TnA9WxbmzWYK11gt2zuy_Irl4wctNFjcjLyPo0GPXV792o_J7L9guRMuDfeC1gy7USwywjYbECZgzcsHybuGRRAXAnO1eNmP8/s320/logo.png" alt="투어메이커 로고" width="160" height="32" loading="eager" decoding="async" />
             </a>
             <span class="page-chip">무료 동선 체크</span>
-            <div class="day-tabs" id="day-tabs"><button type="button" class="is-active" data-day="all">전체</button></div>
+            <div class="day-tabs-wrap">
+                <div class="day-tabs" id="day-tabs"><button type="button" class="is-active" data-day="all">전체</button></div>
+                <button type="button" class="day-add" id="btn-add-day" title="일차 추가" aria-label="일차 추가">+</button>
+            </div>
             <div class="topbar-actions">
                 <a href="https://tourmaker.kr/" data-ga="route_nav_main">홈</a>
                 <a href="https://pf.kakao.com/_fxjxiQn/chat" class="btn-kakao" target="_blank" rel="noopener" data-ga="route_nav_kakao">상담톡</a>
@@ -172,6 +181,7 @@
         <div class="right-col">
             <div class="map-wrap" id="map-section">
                 <div id="map" role="application" aria-label="동선 지도"></div>
+                <button type="button" class="map-play" id="btn-play-route" aria-label="동선 재생">▶ 동선 재생</button>
                 <div class="map-zoom">
                     <button type="button" id="zoom-in" aria-label="확대">+</button>
                     <button type="button" id="zoom-out" aria-label="축소">−</button>
@@ -225,7 +235,8 @@
         const NOM_PAUSE = 1100;
         const LOGO_URL = LOGO_THUMB;
 
-        let map, mapLayers = [], focusLegId = null;
+        let map, mapLayers = [], focusLegId = null, playMarker = null;
+        const playState = { running: false, token: 0 };
         let state = { days:[], legs:[], spotsFlat:[], filterDay:'all', bufferMode:'bus', hasOverseas:false };
         const osrmCache = {};
         const $ = id => document.getElementById(id);
@@ -272,8 +283,16 @@
             let t = normalizeTypos(raw);
             t = t.replace(/\.\./g,' · ').replace(/。/g,'.');
             t = t.replace(/(\d{1,2})일(?=조식|중식|석식|[가-힣])/g,'\n$1일차\n');
-            t = t.replace(/(\d)일차/g,'\n$1일차\n');
+            t = t.replace(/(\d{1,2})\s*일차/g,'\n$1일차\n');
             return t;
+        }
+
+        function isMeaninglessLabel(label){
+            const t = String(label||'').trim();
+            if (!t) return true;
+            if (t === '차' || t === '일' || t === '일차' || /^일\s*차?$/.test(t)) return true;
+            if (t.length === 1 && !/[가-힣A-Za-z0-9]/.test(t)) return true;
+            return false;
         }
 
         function isMealOnly(chunk){
@@ -334,12 +353,21 @@
             const days = [];
             const ensure = n => { let d=days.find(x=>x.dayNum===n); if(!d){ d={dayNum:n,spots:[]}; days.push(d);} return d; };
 
-            for (const line of lines){
-                const dm = line.match(/^(?:제?\s*)?(\d{1,2})\s*일\s*차?/i) || line.match(/^Day\s*(\d+)/i);
-                if (dm && line.length<20){ day=+dm[1]; ensure(day); continue; }
+            for (let rawLine of lines){
+                const dm = rawLine.match(/^(\d{1,2})\s*일차\s*(.*)$/i) || rawLine.match(/^Day\s*(\d+)\s*(.*)$/i);
+                let line = rawLine;
+                if (dm){
+                    day = +dm[1];
+                    ensure(day);
+                    line = (dm[2]||'').trim();
+                    if (!line) continue;
+                } else {
+                    line = rawLine.replace(/^\d+\s*일차\s*/i,'').trim();
+                    if (!line) continue;
+                }
                 for (const chunk of splitProtected(line)){
                     const item = cleanChunk(chunk);
-                    if (!item || !item.label) continue;
+                    if (!item || !item.label || isMeaninglessLabel(item.label)) continue;
                     ensure(day).spots.push(makeSpot(item.label, item.raw, item.kind, day, idx++));
                 }
             }
@@ -515,6 +543,7 @@
             map.setView([36.2,127.8], 7);
             $('zoom-in').onclick=()=>map.zoomIn();
             $('zoom-out').onclick=()=>map.zoomOut();
+            $('btn-play-route').onclick=()=>toggleRoutePlay();
             setTimeout(()=>map.invalidateSize(),250);
         }
 
@@ -522,7 +551,104 @@
             let cls='';
             if(!spot.geocodeOk) cls='pin-fail';
             else if(spot.geocodeSuspect) cls='pin-suspect';
-            return L.divIcon({ className:'', html:`<div class="pin-wrap ${cls}"><span class="pin-emoji">${spot.emoji}</span><div class="pin-num">${num}</div></div>`, iconSize:[32,40], iconAnchor:[16,18] });
+            return L.divIcon({ className:'', html:`<div class="pin-wrap ${cls}"><div class="pin-num">${num}</div><span class="pin-emoji-badge">${spot.emoji}</span></div>`, iconSize:[36,36], iconAnchor:[18,20] });
+        }
+
+        function legTravelEmoji(leg){
+            const blob = (leg.from.label+' '+leg.to.label+' '+(leg.from.raw||'')).toLowerCase();
+            if (leg.mode==='transit'){
+                if (/ktx|srt|열차|고속철|기차/.test(blob)) return '🚄';
+                return '✈️';
+            }
+            if ((leg.meters||0) < 350 && (leg.seconds||0) < 360) return '🚶';
+            return '🚌';
+        }
+
+        function playIcon(emoji){
+            return L.divIcon({ className:'', html:`<div class="play-icon">${emoji}</div>`, iconSize:[28,28], iconAnchor:[14,14] });
+        }
+
+        function pointAlongPath(path, t){
+            if (!path || path.length < 2) return path && path[0] ? path[0] : [36.2,127.8];
+            let total = 0;
+            const segLen = [];
+            for (let i = 1; i < path.length; i++){
+                const d = L.latLng(path[i-1]).distanceTo(L.latLng(path[i]));
+                segLen.push(d);
+                total += d;
+            }
+            if (total < 1) return path[path.length - 1];
+            let dist = Math.max(0, Math.min(1, t)) * total;
+            for (let i = 0; i < segLen.length; i++){
+                if (dist <= segLen[i]){
+                    const r = dist / segLen[i];
+                    const a = path[i], b = path[i+1];
+                    return [a[0] + r * (b[0] - a[0]), a[1] + r * (b[1] - a[1])];
+                }
+                dist -= segLen[i];
+            }
+            return path[path.length - 1];
+        }
+
+        function animateLegPath(path, ms, token){
+            return new Promise(resolve=>{
+                const t0 = performance.now();
+                const step = now=>{
+                    if (!playState.running || playState.token !== token){ resolve(); return; }
+                    const p = Math.min(1, (now - t0) / ms);
+                    playMarker.setLatLng(pointAlongPath(path, p));
+                    if (p < 1) requestAnimationFrame(step);
+                    else resolve();
+                };
+                requestAnimationFrame(step);
+            });
+        }
+
+        function updatePlayBtn(){
+            const b = $('btn-play-route');
+            if (!b) return;
+            b.textContent = playState.running ? '■ 정지' : '▶ 동선 재생';
+            b.classList.toggle('is-playing', playState.running);
+        }
+
+        function stopRoutePlay(){
+            playState.running = false;
+            playState.token++;
+            updatePlayBtn();
+        }
+
+        async function toggleRoutePlay(){
+            if (playState.running){ stopRoutePlay(); return; }
+            const legs = legsFiltered().filter(l=>l.path && l.path.length >= 2);
+            if (!legs.length){ alert('재생할 도로 구간이 없습니다. 먼저 일정 동선을 계산해 주세요.'); return; }
+            initMap();
+            playState.running = true;
+            const token = ++playState.token;
+            updatePlayBtn();
+            if (!playMarker){
+                playMarker = L.marker(legs[0].path[0], { icon: playIcon('🚌'), zIndexOffset: 1000 }).addTo(map);
+            }
+            for (const leg of legs){
+                if (!playState.running || playState.token !== token) break;
+                const emoji = legTravelEmoji(leg);
+                playMarker.setIcon(playIcon(emoji));
+                const ms = Math.min(5200, Math.max(1400, (leg.seconds || 60) * 18));
+                await animateLegPath(leg.path, ms, token);
+            }
+            if (playState.token === token) stopRoutePlay();
+        }
+
+        function appendDayBlock(){
+            const ta = $('schedule-input');
+            let text = ta.value.replace(/\s+$/,'');
+            const nums = [...text.matchAll(/(\d{1,2})\s*일차/g)].map(m=>+m[1]);
+            let next = nums.length ? Math.max(...nums) + 1 : (state.days.length ? Math.max(...state.days.map(d=>d.dayNum)) + 1 : 1);
+            if (!nums.length && !state.days.length && !text.trim()) next = 1;
+            const block = (text ? '\n\n' : '') + next + '일차\n';
+            ta.value = text + block;
+            ta.focus();
+            const end = ta.value.length;
+            ta.setSelectionRange(end, end);
         }
 
         function clearMap(){ mapLayers.forEach(l=>map.removeLayer(l)); mapLayers=[]; }
@@ -655,7 +781,9 @@
                 tabs.querySelectorAll('button').forEach(x=>x.classList.remove('is-active'));
                 btn.classList.add('is-active');
                 state.filterDay=btn.dataset.day==='all'?'all':+btn.dataset.day;
-                focusLegId=null; renderLegList(); renderMap();
+                focusLegId=null;
+                stopRoutePlay();
+                renderLegList(); renderMap();
             });
         }
 
@@ -762,6 +890,7 @@
         $('btn-copy').onclick=copyText;
         $('btn-file').onclick=()=>$('file-input').click();
         $('file-input').onchange=e=>{ const f=e.target.files&&e.target.files[0]; if(f) handleFile(f); e.target.value=''; };
+        $('btn-add-day').onclick=appendDayBlock;
         $('btn-collapse').onclick=()=>{
             const body=$('input-body'); const on=body.classList.toggle('is-collapsed');
             $('btn-collapse').textContent=on?'펼치기':'접기';
