@@ -36,10 +36,17 @@
         *{box-sizing:border-box}
         body{margin:0;font-family:Pretendard,'Noto Sans KR',system-ui,sans-serif;background:var(--bg);color:var(--text);font-size:15px;line-height:1.5}
         a{color:var(--brand);text-decoration:none}
-        .topbar{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:8px 14px}
-        .topbar-inner{max-width:1280px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
-        .brand-link{display:flex;align-items:center;gap:8px;font-weight:800;font-size:13px;color:var(--brand)}
-        .brand-link img{height:28px;width:auto}
+        .topbar{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);border-bottom:1px solid #f1f5f9;box-shadow:0 1px 2px rgba(15,23,42,.06);padding:0 14px;min-height:56px;display:flex;align-items:center}
+        .topbar-inner{max-width:1280px;width:100%;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:8px 0}
+        .brand-link{display:flex;align-items:center;flex-shrink:0}
+        .brand-link img{height:24px;width:auto;object-fit:contain}
+        @media(min-width:768px){.brand-link img{height:32px}}
+        .page-chip{font-weight:800;font-size:12px;color:var(--brand);background:#eff6ff;border:1px solid #bfdbfe;padding:6px 10px;border-radius:999px;white-space:nowrap}
+        .topbar-actions{display:flex;align-items:center;gap:8px;margin-left:auto}
+        .topbar-actions a{font-size:12px;font-weight:700;color:#475569;text-decoration:none;padding:8px 10px;border-radius:10px}
+        .topbar-actions a:hover{color:var(--brand);background:#f8fafc}
+        .btn-kakao{background:#facc15!important;color:#0f172a!important;padding:8px 12px!important;border-radius:10px;box-shadow:0 1px 2px rgba(15,23,42,.08)}
+        .btn-kakao:hover{background:#eab308!important}
         .day-tabs{display:flex;flex-wrap:wrap;gap:6px;flex:1;min-width:0}
         .day-tabs button{min-height:40px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:#fff;font-weight:700;font-size:12px;color:var(--muted);cursor:pointer}
         .day-tabs button.is-active{background:var(--brand);border-color:var(--brand);color:#fff}
@@ -104,11 +111,15 @@
 <body>
     <header class="topbar">
         <div class="topbar-inner">
-            <a href="https://tourmaker.kr/" class="brand-link" data-ga="route_nav_home">
-                <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgHfgIX70O5k6Anuo0UgALIdaG9jSga9auHu3uyz0uEirylGPAJnjN_qQbvEGMUvPqUQf_g9FMNUHRxlDcUBf4vZ3Mpy4TnA9WxbmzWYK11gt2zuy_Irl4wctNFjcjLyPo0GPXV792o_J7L9guRMuDfeC1gy7USwywjYbECZgzcsHybuGRRAXAnO1eNmP8/s320/logo.png" alt="투어메이커" width="120" height="28" />
-                <span>무료 동선 체크</span>
+            <a href="https://tourmaker.kr/" class="brand-link" aria-label="투어메이커 홈" data-ga="route_nav_home">
+                <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgHfgIX70O5k6Anuo0UgALIdaG9jSga9auHu3uyz0uEirylGPAJnjN_qQbvEGMUvPqUQf_g9FMNUHRxlDcUBf4vZ3Mpy4TnA9WxbmzWYK11gt2zuy_Irl4wctNFjcjLyPo0GPXV792o_J7L9guRMuDfeC1gy7USwywjYbECZgzcsHybuGRRAXAnO1eNmP8/s320/logo.png" alt="투어메이커 로고" width="160" height="32" loading="eager" decoding="async" />
             </a>
+            <span class="page-chip">무료 동선 체크</span>
             <div class="day-tabs" id="day-tabs"><button type="button" class="is-active" data-day="all">전체</button></div>
+            <div class="topbar-actions">
+                <a href="https://tourmaker.kr/" data-ga="route_nav_main">홈</a>
+                <a href="https://pf.kakao.com/_fxjxiQn/chat" class="btn-kakao" target="_blank" rel="noopener" data-ga="route_nav_kakao">상담톡</a>
+            </div>
         </div>
     </header>
 
@@ -170,7 +181,7 @@
     </div>
 
     <footer class="site-foot">
-        <p><a href="https://tourmaker.kr/">Powered by TOURMAKER</a> · 스마트 가이드북 · 단체 맞춤 기획</p>
+        <p><strong style="color:var(--brand)">(주)투어메이커</strong> · 단체·학교 맞춤 여행 · 스마트 가이드북 · <a href="https://tourmaker.kr/">tourmaker.kr</a></p>
         <p>지도 © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · 지오코딩 Nominatim · 경로 OSRM</p>
     </footer>
 
