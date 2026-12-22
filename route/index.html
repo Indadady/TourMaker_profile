@@ -9,7 +9,7 @@
       gtag('config', 'G-JLH9GD9SVR', { send_page_view: true });
     </script>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>여행 동선 체크 | TOURMAKER</title>
     <meta name="description" content="일정을 붙여넣으면 OSRM 실제 도로 기준 이동시간·동선을 확인합니다. 무료 · 브라우저 안에서만 처리 · tourmaker.kr" />
     <meta name="robots" content="index,follow" />
@@ -20,12 +20,16 @@
     <meta property="og:description" content="카톡·엑셀 일정을 붙여넣고 실제 도로 동선·이동시간을 한눈에 확인하세요." />
     <meta property="og:url" content="https://tourmaker.kr/route/" />
     <meta property="og:image" content="https://tourmaker.kr/logo_paper.jpg" />
+    <meta property="og:image:secure_url" content="https://tourmaker.kr/logo_paper.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="727" />
     <meta property="og:image:height" content="358" />
+    <meta property="og:image:alt" content="(주)투어메이커" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="여행 동선 체크 | 투어메이커" />
+    <meta name="twitter:title" content="여행동선체크 | 투어메이커" />
     <meta name="twitter:description" content="일정 붙여넣기 → 실제 도로 동선·보수 이동시간 체크" />
     <meta name="twitter:image" content="https://tourmaker.kr/logo_paper.jpg" />
+    <link rel="image_src" href="https://tourmaker.kr/logo_paper.jpg" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
@@ -54,16 +58,10 @@
         .day-add{min-height:40px;min-width:40px;padding:0;border-radius:999px;border:1px dashed var(--brand);background:#fff;font-weight:800;font-size:18px;line-height:1;color:var(--brand);cursor:pointer;flex-shrink:0}
         .day-add:hover{background:#eff6ff}
         .app-layout{max-width:1280px;margin:0 auto;padding:12px 14px 24px;display:flex;flex-direction:column;gap:12px}
-        @media(min-width:960px){
-            .app-layout{display:grid;grid-template-columns:minmax(340px,420px) 1fr;gap:16px;align-items:start}
-            .right-col{position:sticky;top:76px;align-self:start;width:100%}
-            .map-wrap{height:calc(100vh - 96px);min-height:400px;max-height:none}
-        }
         .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;box-shadow:0 1px 2px rgba(15,23,42,.04)}
         .card-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
         .card-head h2{margin:0;font-size:14px;font-weight:800}
         .collapse-btn{display:none;min-height:40px;padding:0 10px;border:1px solid var(--line);border-radius:10px;background:#fff;font-weight:700;font-size:12px;cursor:pointer}
-        @media(max-width:959px){.collapse-btn{display:inline-flex;align-items:center}}
         .input-body.is-collapsed textarea,.input-body.is-collapsed .tool-row,.input-body.is-collapsed .hint-file{display:none}
         textarea{width:100%;min-height:110px;resize:vertical;border:1px solid var(--line);border-radius:12px;padding:12px;font:inherit;line-height:1.55}
         textarea:focus{outline:2px solid #93c5fd;border-color:#93c5fd}
@@ -87,7 +85,7 @@
         .badge.mid{background:#fef3c7;color:#92400e}
         .badge.bad{background:#fee2e2;color:#991b1b}
         .badge.warn{background:#ffedd5;color:#9a3412}
-        .map-wrap{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#dde4ed;height:min(52vh,440px);min-height:280px}
+        .map-wrap{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#dde4ed;height:min(46vh,360px);min-height:240px}
         #map{width:100%;height:100%}
         .map-zoom{position:absolute;left:10px;bottom:10px;z-index:500;display:flex;flex-direction:column;gap:4px}
         .map-zoom button{width:40px;height:40px;border:0;border-radius:10px;background:#fff;font-weight:800;font-size:18px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15)}
@@ -104,14 +102,44 @@
         .fail-item{background:#fff7ed;border:1px solid #fed7aa;border-radius:12px;padding:10px;margin-bottom:8px}
         .fail-item input{width:100%;margin-top:6px;min-height:40px;border:1px solid var(--line);border-radius:8px;padding:8px;font:inherit}
         .hint{font-size:11px;color:var(--muted);margin-top:8px;line-height:1.55}
-        .site-foot{max-width:1280px;margin:0 auto 24px;padding:0 14px;font-size:11px;color:var(--muted);text-align:center;line-height:1.6}
+        .site-foot{max-width:1280px;margin:0 auto;padding:0 14px max(24px, env(safe-area-inset-bottom));font-size:11px;color:var(--muted);text-align:center;line-height:1.6}
         .leaflet-control-zoom{display:none!important}
-        .pin-wrap{position:relative;width:32px;height:32px}
-        .pin-num{width:28px;height:28px;border-radius:999px;background:var(--brand);color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.2);margin:2px auto 0}
-        .pin-emoji-badge{position:absolute;top:0;right:-2px;font-size:11px;line-height:1;background:#fff;border:1px solid #e2e8f0;border-radius:999px;padding:1px 3px;box-shadow:0 1px 3px rgba(15,23,42,.15);pointer-events:none}
-        .pin-fail .pin-num{background:#dc2626}
-        .pin-suspect .pin-num{background:#d97706}
+        .leaflet-div-icon.pin-icon,.leaflet-div-icon.play-marker{background:transparent;border:0}
+        .pin-pill{display:inline-flex;align-items:center;gap:3px;padding:3px 7px;border-radius:999px;background:var(--brand);color:#fff;border:2px solid #fff;font-size:11px;font-weight:800;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.22);line-height:1.2}
+        .pin-pill.pin-fail{background:#dc2626}
+        .pin-pill.pin-suspect{background:#d97706}
         .play-icon{font-size:22px;line-height:1;filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))}
+        @media(min-width:960px){
+            .app-layout{display:grid;grid-template-columns:minmax(340px,420px) 1fr;gap:16px;align-items:start}
+            .right-col{position:sticky;top:76px;align-self:start;width:100%}
+            .map-wrap{height:calc(100vh - 96px);min-height:400px;max-height:none}
+        }
+        @media(max-width:959px){
+            .collapse-btn{display:inline-flex;align-items:center}
+            .page-chip{display:none}
+            .topbar{min-height:0;padding:0 10px}
+            .topbar-inner{padding:6px 0;gap:6px 8px}
+            .topbar-actions{margin-left:auto}
+            .day-tabs-wrap{flex:1 1 100%;order:3;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+            .day-tabs-wrap::-webkit-scrollbar{display:none}
+            .day-tabs{flex-wrap:nowrap}
+            .day-tabs button{flex-shrink:0;min-height:36px}
+            .day-add{min-height:36px;min-width:36px}
+            .left-col,.right-col{display:contents}
+            .input-card{order:1}
+            #map-section{order:2;width:100%}
+            #summary-bar{order:3;margin-top:0}
+            #overseas-hint{order:4}
+            #leg-list-wrap{order:5;margin-top:0}
+            #fail-list{order:6;margin-top:0}
+            .copy-row{order:7;margin-top:0}
+        }
+        @media(max-width:767px){
+            textarea{font-size:16px}
+            .tool-row .btn-primary{flex:1 1 100%;justify-content:center}
+            .map-wrap{height:min(46vh,360px);min-height:220px}
+            .topbar-actions a{padding:6px 8px}
+        }
     </style>
 </head>
 <body>
@@ -134,7 +162,7 @@
 
     <div class="app-layout">
         <div class="left-col">
-            <section class="card" aria-label="일정 입력">
+            <section class="card input-card" aria-label="일정 입력">
                 <div class="card-head">
                     <h2>일정 입력</h2>
                     <button type="button" class="collapse-btn" id="btn-collapse" aria-expanded="true">접기</button>
@@ -173,7 +201,7 @@
 
             <section class="fail-list" id="fail-list"></section>
 
-            <div class="tool-row">
+            <div class="tool-row copy-row">
                 <button type="button" class="btn btn-primary" id="btn-copy">일정 텍스트로 복사</button>
             </div>
         </div>
@@ -551,7 +579,7 @@
             let cls='';
             if(!spot.geocodeOk) cls='pin-fail';
             else if(spot.geocodeSuspect) cls='pin-suspect';
-            return L.divIcon({ className:'', html:`<div class="pin-wrap ${cls}"><div class="pin-num">${num}</div><span class="pin-emoji-badge">${spot.emoji}</span></div>`, iconSize:[36,36], iconAnchor:[18,20] });
+            return L.divIcon({ className:'pin-icon', html:`<div class="pin-pill ${cls}">${num} ${spot.emoji}</div>`, iconSize:null, iconAnchor:[18,14] });
         }
 
         function legTravelEmoji(leg){
@@ -565,7 +593,7 @@
         }
 
         function playIcon(emoji){
-            return L.divIcon({ className:'', html:`<div class="play-icon">${emoji}</div>`, iconSize:[28,28], iconAnchor:[14,14] });
+            return L.divIcon({ className:'play-marker', html:`<div class="play-icon">${emoji}</div>`, iconSize:[28,28], iconAnchor:[14,14] });
         }
 
         function pointAlongPath(path, t){
@@ -822,6 +850,18 @@
             $('progress-label').textContent=label||`${done}/${total}`;
         }
         function hideProgress(){ $('progress-wrap').classList.remove('is-on'); }
+        function isNarrow(){ return window.matchMedia('(max-width:959px)').matches; }
+        function setInputCollapsed(on){
+            const body=$('input-body');
+            body.classList.toggle('is-collapsed', on);
+            $('btn-collapse').textContent=on?'펼치기':'접기';
+            $('btn-collapse').setAttribute('aria-expanded', String(!on));
+        }
+        function collapseInputOnMobile(){
+            if(!isNarrow()) return;
+            setInputCollapsed(true);
+            if(map) setTimeout(()=>map.invalidateSize(), 80);
+        }
 
         async function applyBakedExample(){
             $('schedule-input').value=EXAMPLE;
@@ -834,6 +874,7 @@
             });
             buildDayTabs();
             await recompute(false);
+            collapseInputOnMobile();
         }
 
         async function runPipeline(){
@@ -847,6 +888,7 @@
             buildDayTabs();
             await geocodeAll(state.spotsFlat, setProgress);
             await recompute(true);
+            collapseInputOnMobile();
             $('btn-run').disabled=false;
         }
 
@@ -892,9 +934,8 @@
         $('file-input').onchange=e=>{ const f=e.target.files&&e.target.files[0]; if(f) handleFile(f); e.target.value=''; };
         $('btn-add-day').onclick=appendDayBlock;
         $('btn-collapse').onclick=()=>{
-            const body=$('input-body'); const on=body.classList.toggle('is-collapsed');
-            $('btn-collapse').textContent=on?'펼치기':'접기';
-            $('btn-collapse').setAttribute('aria-expanded', String(!on));
+            setInputCollapsed(!$('input-body').classList.contains('is-collapsed'));
+            if(map) setTimeout(()=>map.invalidateSize(), 80);
         };
         document.querySelectorAll('.toggle-group button').forEach(btn=>btn.onclick=()=>{
             document.querySelectorAll('.toggle-group button').forEach(b=>b.classList.remove('is-active'));
