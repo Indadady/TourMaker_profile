@@ -105,6 +105,13 @@
         .fail-item{background:#fff7ed;border:1px solid #fed7aa;border-radius:12px;padding:10px;margin-bottom:8px}
         .fail-item input{width:100%;margin-top:6px;min-height:40px;border:1px solid var(--line);border-radius:8px;padding:8px;font:inherit}
         .hint{font-size:11px;color:var(--muted);margin-top:8px;line-height:1.55}
+        .result-cta{display:none;margin-top:12px}
+        .result-cta.is-on{display:block}
+        .result-cta p{margin:0 0 10px;font-size:13px;line-height:1.55;color:#334155}
+        .result-cta .btn-kakao{border:0}
+        .result-cta .sample-link{min-height:44px;display:inline-flex;align-items:center;font-size:12px;font-weight:700}
+        .copy-toast{position:fixed;left:50%;bottom:max(18px, env(safe-area-inset-bottom));transform:translateX(-50%) translateY(8px);z-index:80;max-width:min(92vw,360px);padding:10px 14px;border-radius:12px;background:#0f172a;color:#fff;font-size:13px;font-weight:700;line-height:1.45;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+        .copy-toast.is-on{opacity:1;transform:translateX(-50%) translateY(0)}
         .site-foot{max-width:1280px;margin:0 auto;padding:0 14px max(24px, env(safe-area-inset-bottom));font-size:11px;color:var(--muted);text-align:center;line-height:1.6}
         .leaflet-control-zoom{display:none!important}
         .leaflet-div-icon.pin-icon,.leaflet-div-icon.play-marker{background:transparent;border:0}
@@ -136,6 +143,7 @@
             #leg-list-wrap{order:5;margin-top:0}
             #fail-list{order:6;margin-top:0}
             .copy-row{order:7;margin-top:0}
+            .result-cta{order:8;margin-top:0}
         }
         @media(max-width:767px){
             textarea{font-size:16px}
@@ -213,6 +221,14 @@
             <div class="tool-row copy-row">
                 <button type="button" class="btn btn-primary" id="btn-copy">일정 텍스트로 복사</button>
             </div>
+
+            <section class="card result-cta" id="result-cta" hidden>
+                <p>동선은 확인됐습니다. 같은 일정으로 가이드북·운영 상담이 필요하면 남겨 주세요.</p>
+                <div class="tool-row">
+                    <a href="https://pf.kakao.com/_fxjxiQn/chat" class="btn btn-kakao" id="btn-cta-kakao" target="_blank" rel="noopener">이 일정으로 카톡 상담</a>
+                    <a href="https://tourmaker.kr/#guidebook-biz" class="sample-link" id="btn-cta-sample" target="_blank" rel="noopener">스마트 가이드북 샘플 보기</a>
+                </div>
+            </section>
         </div>
 
         <div class="right-col">
@@ -231,6 +247,7 @@
         <p><strong style="color:var(--brand)">(주)투어메이커</strong> · 단체·학교 맞춤 여행 · 스마트 가이드북 · <a href="https://tourmaker.kr/">tourmaker.kr</a></p>
         <p>지도 © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · 지오코딩 Nominatim · 경로 OSRM</p>
     </footer>
+    <div class="copy-toast" id="copy-toast" role="status" aria-live="polite" hidden></div>
 
     <script>
     (function(){
@@ -945,7 +962,7 @@
             });
         }
 
-        function copyText(){
+        function buildSummaryText(){
             let pace='여유'; const cm=Math.round(state.totalConsSec||0)/60;
             if(cm>240) pace='빡빡함'; else if(cm>120) pace='적당';
             const lines=[`[동선 요약] 보수 이동 합 ${formatMin(state.totalConsSec)} (${pace})`];
@@ -957,7 +974,53 @@
                 });
             });
             lines.push('','[동선 체크: 투어메이커] https://tourmaker.kr/route/');
-            navigator.clipboard.writeText(lines.join('\n')).then(()=>{ gaEvent('route_copy'); $('btn-copy').textContent='복사됨 ✓'; setTimeout(()=>$('btn-copy').textContent='일정 텍스트로 복사',2000); });
+            return lines.join('\n');
+        }
+        function fallbackCopy(text){
+            const ta=document.createElement('textarea');
+            ta.value=text; ta.setAttribute('readonly','');
+            ta.style.position='fixed'; ta.style.left='-9999px';
+            document.body.appendChild(ta); ta.select();
+            let ok=false;
+            try{ ok=document.execCommand('copy'); }catch(e){}
+            document.body.removeChild(ta);
+            return ok;
+        }
+        function copySummary(){
+            const text=buildSummaryText();
+            if(navigator.clipboard&&navigator.clipboard.writeText){
+                return navigator.clipboard.writeText(text).then(()=>true).catch(()=>fallbackCopy(text));
+            }
+            return Promise.resolve(fallbackCopy(text));
+        }
+        function showToast(msg){
+            const el=$('copy-toast');
+            el.textContent=msg; el.hidden=false; el.classList.add('is-on');
+            clearTimeout(showToast._t);
+            showToast._t=setTimeout(()=>{ el.classList.remove('is-on'); el.hidden=true; }, 3200);
+        }
+        function copyText(){
+            copySummary().then(ok=>{
+                if(!ok){ showToast('일정 복사에 실패했습니다. 다시 시도해 주세요.'); return; }
+                gaEvent('route_copy');
+                $('btn-copy').textContent='복사됨 ✓';
+                setTimeout(()=>$('btn-copy').textContent='일정 텍스트로 복사',2000);
+            });
+        }
+        function showResultCta(){
+            const el=$('result-cta');
+            const on=!!(state.days&&state.days.some(d=>d.spots&&d.spots.length));
+            el.hidden=!on;
+            el.classList.toggle('is-on', on);
+        }
+        async function consultWithCopiedSchedule(e){
+            e.preventDefault();
+            const popup=window.open('about:blank','_blank');
+            const ok=await copySummary();
+            gaEvent('route_cta_kakao');
+            showToast(ok?'복사된 일정을 카톡에 붙여 넣어 주세요':'일정 복사에 실패했습니다. 아래 복사 버튼을 눌러 주세요');
+            if(popup){ popup.opener=null; popup.location.href='https://pf.kakao.com/_fxjxiQn/chat'; }
+            else window.open('https://pf.kakao.com/_fxjxiQn/chat','_blank','noopener');
         }
 
         async function recompute(gaRun){
@@ -970,7 +1033,7 @@
             }
             hideProgress();
             state.totalConsSec = state.legs.filter(l=>l.mode==='drive').reduce((a,l)=>a+conservativeSec(l.seconds||0),0);
-            updateSummary(); renderFailList(); renderLegList(); renderMap();
+            updateSummary(); renderFailList(); renderLegList(); renderMap(); showResultCta();
             if(gaRun) gaEvent('route_run');
         }
 
@@ -1078,6 +1141,8 @@
         $('btn-run').onclick=runPipeline;
         $('btn-example').onclick=()=>{ $('schedule-input').value=EXAMPLE; };
         $('btn-copy').onclick=copyText;
+        $('btn-cta-kakao').onclick=consultWithCopiedSchedule;
+        $('btn-cta-sample').onclick=()=>gaEvent('route_cta_sample');
         $('btn-file').onclick=()=>$('file-input').click();
         $('file-input').onchange=e=>{ const f=e.target.files&&e.target.files[0]; if(f) handleFile(f); e.target.value=''; };
         $('btn-add-day').onclick=appendDayBlock;
