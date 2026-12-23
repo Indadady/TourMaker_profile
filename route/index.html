@@ -35,6 +35,7 @@
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
     <script src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js" defer></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
     <style>
         :root { --brand:#004098; --bg:#f0f4fa; --line:#e2e8f0; --text:#1e293b; --muted:#64748b; }
         *{box-sizing:border-box}
@@ -63,6 +64,8 @@
         .card-head h2{margin:0;font-size:14px;font-weight:800}
         .collapse-btn{display:none;min-height:40px;padding:0 10px;border:1px solid var(--line);border-radius:10px;background:#fff;font-weight:700;font-size:12px;cursor:pointer}
         .input-body.is-collapsed textarea,.input-body.is-collapsed .tool-row,.input-body.is-collapsed .hint-file{display:none}
+        .input-tips{margin:0 0 8px;padding:8px 10px;border:1px solid #dbeafe;border-radius:10px;background:#f8fbff;color:#334155;font-size:12px;line-height:1.55}
+        .input-tips p{margin:0}
         textarea{width:100%;min-height:110px;resize:vertical;border:1px solid var(--line);border-radius:12px;padding:12px;font:inherit;line-height:1.55}
         textarea:focus{outline:2px solid #93c5fd;border-color:#93c5fd}
         .tool-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
@@ -168,14 +171,20 @@
                     <button type="button" class="collapse-btn" id="btn-collapse" aria-expanded="true">접기</button>
                 </div>
                 <div class="input-body" id="input-body">
+                    <div class="input-tips" aria-label="일정 입력 안내">
+                        <p>· <strong>1일차</strong> / <strong>2일차</strong>로 날짜 구분</p>
+                        <p>· 장소는 <strong>강릉역 → 경포호</strong>처럼 짧은 고유명사로 입력 (식사·메뉴·이동 문구 제외)</p>
+                        <p>· 해외는 <strong>우에노 공원(Ueno Park)</strong>처럼 영문·원어 병기 권장</p>
+                        <p>· 첨부파일은 PDF · 엑셀(.xlsx) · 한글(.hwpx) 지원</p>
+                    </div>
                     <textarea id="schedule-input"></textarea>
                     <div class="tool-row">
                         <button type="button" class="btn" id="btn-file">+ 파일 첨부</button>
-                        <input type="file" id="file-input" class="file-input" accept=".txt,.csv,.xlsx,.xls,.hwpx,text/plain,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" />
+                        <input type="file" id="file-input" class="file-input" accept=".txt,.csv,.xlsx,.xls,.hwpx,.pdf,text/plain,text/csv,application/pdf,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" />
                         <button type="button" class="btn" id="btn-example">예시</button>
                         <button type="button" class="btn btn-primary" id="btn-run">일정 동선 보기</button>
                     </div>
-                    <p class="hint hint-file">.txt · .csv · .xlsx · .hwpx 는 <strong>브라우저 안에서만</strong> 읽습니다(서버 전송 없음). 구형 .hwp는 한글에서 .hwpx로 저장하거나 내용을 복사해 붙여넣어 주세요.</p>
+                    <p class="hint hint-file">PDF(텍스트) · 엑셀(.xlsx) · 한글(.hwpx) 첨부 가능 · 구형 .hwp는 한글에서 .hwpx로 저장 후 업로드</p>
                     <div class="progress-wrap" id="progress-wrap">
                         <div class="progress-track"><div class="progress-bar" id="progress-bar"></div></div>
                         <p class="progress-label" id="progress-label">준비 중…</p>
@@ -1026,6 +1035,24 @@
                 const lines=[];
                 wb.SheetNames.forEach(sn=>{ const sh=wb.Sheets[sn]; lines.push(XLSX.utils.sheet_to_csv(sh)); });
                 $('schedule-input').value=lines.join('\n');
+                return;
+            }
+            if(name.endsWith('.pdf')){
+                await waitDeps(()=>window.pdfjsLib);
+                pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+                const pdf = await pdfjsLib.getDocument({ data: new Uint8Array(await file.arrayBuffer()) }).promise;
+                const pages=[];
+                for(let i=1;i<=pdf.numPages;i++){
+                    const page=await pdf.getPage(i);
+                    const content=await page.getTextContent();
+                    pages.push(content.items.map(it=>it.str).join(' ').replace(/\s+/g,' ').trim());
+                }
+                const text=pages.filter(Boolean).join('\n');
+                if(text.replace(/\s/g,'').length<20){
+                    alert('이미지·스캔 PDF는 글자를 읽을 수 없습니다. 텍스트 PDF나 .hwpx/.xlsx로 올려 주세요.');
+                    return;
+                }
+                $('schedule-input').value=text;
                 return;
             }
             if(name.endsWith('.hwpx')){
